@@ -1,6 +1,8 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+﻿@inject JsonLocalizationService L
+
+@{
+    ViewData["Title"] = L.GetValue("Privacy");
 }
 <h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<p>@L.GetValue("PrivacyMessage")</p>
