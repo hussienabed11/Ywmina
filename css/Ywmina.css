@@ -48,11 +48,32 @@ body {
   gap: 5px;
   transition: color 0.3s ease;
   margin-left: 10px;   
+<<<<<<< HEAD
 }
 
 .logo:hover { color: #4cc4ad; }
 .logo-shape { width: 22px; height: 22px; }
 
+=======
+  text-decoration: none; 
+}
+
+.logo:hover { 
+  color: #4cc4ad; 
+}
+
+.logo:visited,
+.logo:active,
+.logo:focus {
+  color: #5AE0C5;
+}
+
+.logo-shape { 
+  width: 22px; 
+  height: 22px; 
+}
+.logo:hover { color: #4cc4ad; }
+>>>>>>> origin/main
 .navbar .navbar-nav {
   display: flex;
   gap: 25px;
@@ -85,9 +106,72 @@ body {
 
 .btn-login:hover {
   background-color: #579285;
+<<<<<<< HEAD
   transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
 }
+=======
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+.language-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.lang-btn img {
+  width: 38px;
+  height: 38px;
+}
+
+.lang-menu {
+  display: none;
+  position: absolute;
+  top: 120%; 
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  min-width: 150px;
+  z-index: 10;
+}
+
+.lang-menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.lang-menu a:hover {
+  background-color: #68AD9E;
+  color: #fff;
+}
+
+.flag {
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+
+.language-dropdown:focus-within .lang-menu {
+  display: block;
+}
+>>>>>>> origin/main
 
 .hero-content {
   position: relative;
