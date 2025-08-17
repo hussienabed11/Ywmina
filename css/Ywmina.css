@@ -334,7 +334,8 @@ body {
 }
 
 .service-box {
-  width: px;       
+  width: 100%;              /* يخليه ياخد عرض العمود بتاع البوتستراب */
+  max-width: 350px;         /* أقصى عرض على الديسكتوب */
   aspect-ratio: 1 / 0.8; 
   padding: 20px;
   background-color: #fff;
@@ -345,8 +346,8 @@ body {
   justify-content: start;
   align-items: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: auto;             /* عشان يتوسّط جوه العمود */
 }
-
 .service-box:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
@@ -711,6 +712,7 @@ body {
 }
 
 /* Responsive */
+
 @media (max-width: 992px) {
   .values-subtitle {
     font-size: 16px;

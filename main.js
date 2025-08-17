@@ -18,3 +18,4 @@ document.addEventListener("click", () => {
     duration: 1000, // مدة الانيميشن بالمللي ثانية
     once: true // يشغل الانيميشن مرة واحدة فقط عند النزول
   });
+  
