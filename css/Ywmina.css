@@ -326,8 +326,8 @@ body {
 }
 
 .service-box {
-  width: px;       /* عرض أصغر */
-  aspect-ratio: 1 / 0.8; /* نفس النسبة القديمة */
+  width: px;       
+  aspect-ratio: 1 / 0.8; 
   padding: 20px;
   background-color: #fff;
   border-radius: 20px;
@@ -344,7 +344,7 @@ body {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
-/* Icon box style */
+
 .icon-box {
   width: 70px;
   height: 70px;
@@ -356,7 +356,7 @@ body {
   margin-bottom: 15px;
 }
 
-/* كل ايكون لها gradient مختلف */
+
 .talent-sourcing-icon {
   background: linear-gradient(90deg, #314158 0%, #009689 100%);
 }
@@ -381,18 +381,18 @@ body {
   background: linear-gradient(90deg, #FFD230 0%, #FB923C 100%);
 }
 .icon-box i {
-  font-size: 2.5rem; /* زوّدي الحجم هنا */
+  font-size: 2.5rem; 
 }
 
 .service-title {
   font-size: 1.25rem;
   font-weight: 600;
   margin-bottom: 10px;
-  color: #14573A; /* لون العناوين */
+  color: #14573A; 
 }
 
 .service-description {
   font-size: 0.95rem;
   line-height: 1.4;
-  color: #627085; /* لون الدسكربشن */
+  color: #627085; 
 }
