@@ -14,10 +14,7 @@ options.forEach(option => {
 document.addEventListener("click", () => {
   menu.classList.remove("show");
 });
-  AOS.init({
-    duration: 1000, 
-    once: true 
-  });
+
     const swiper = new Swiper(".myPartnersSwiper", {
        centeredSlides: true,
        slidesPerView: 1,
@@ -38,3 +35,11 @@ document.addEventListener("click", () => {
       1024: { slidesPerView: 3 },
     },
   });
+
+  AOS.init({
+  duration: 1500, 
+  easing: 'ease-in-out', 
+  delay: 100, 
+  once: false, 
+  mirror: false,
+});
