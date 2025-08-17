@@ -14,3 +14,7 @@ options.forEach(option => {
 document.addEventListener("click", () => {
   menu.classList.remove("show");
 });
+  AOS.init({
+    duration: 1000, // مدة الانيميشن بالمللي ثانية
+    once: true // يشغل الانيميشن مرة واحدة فقط عند النزول
+  });
