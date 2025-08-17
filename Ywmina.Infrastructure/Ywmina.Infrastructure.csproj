@@ -8,8 +8,6 @@
 
   <ItemGroup>
     <Folder Include="Enum\" />
-    <Folder Include="DTOS\" />
-    <Folder Include="Services\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -24,6 +22,10 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ywmina.Core\Ywmina.Core.csproj" />
   </ItemGroup>
 
 </Project>
