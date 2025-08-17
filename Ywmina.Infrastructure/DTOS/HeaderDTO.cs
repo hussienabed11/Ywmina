@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Ywmina.Core.DTOS
+namespace Ywmina.Infrastructure.DTOS
 {
     public class HeaderDTO
     {

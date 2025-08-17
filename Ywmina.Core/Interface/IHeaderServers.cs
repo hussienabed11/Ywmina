@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Ywmina.Core.DTOS;
+using Ywmina.Infrastructure.DTOS;
 
 namespace Ywmina.Core.Interface
 {

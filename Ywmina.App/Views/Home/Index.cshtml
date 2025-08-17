@@ -13,4 +13,69 @@
 </div>
 
 
-<h1>@L.GetValue("NameFahmy")</h1>
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.11/jquery.validate.unobtrusive.min.js"></script>
+
+<form id="subscriptionForm">
+    <input type="email" 
+           id="email" 
+           name="Email" 
+           placeholder="@L.GetValue("EnterYourEmailAddress")"
+           required />
+    
+    <!-- رسالة التحقق من الإدخال -->
+    <span id="email-error" class="text-danger"></span>
+
+    <button type="submit">@L.GetValue("JoinEarlyAccess")</button>
+</form>
+
+<div id="message"></div>
+
+<script>
+    $("#subscriptionForm").on("submit", async function (e) {
+        e.preventDefault();
+
+        const email = $("#email").val();
+        const $form = $(this);
+        const $errorSpan = $("#email-error");
+        const $messageDiv = $("#message");
+
+        $errorSpan.text("");
+        $messageDiv.html("");
+
+        const emailRegex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+        if (!email) {
+            $errorSpan.text("Email is required.");
+            return;
+        } else if (!emailRegex.test(email)) {
+            $errorSpan.text("Please enter a valid email address.");
+            return;
+        }
+
+        try {
+            const response = await $.ajax({
+                url: '/Home/AddSubscription',
+                type: 'POST',
+                data: { Email: email } 
+            });
+
+            if (response.success) {
+                $messageDiv.html(`<p style="color: green;">${response.message}</p>`);
+                $form[0].reset(); 
+            } else {
+                $messageDiv.html(`<p style="color: red;">${response.message}</p>`);
+            }
+        } catch (err) {
+            const responseJSON = err.responseJSON;
+            if (responseJSON && responseJSON.message) {
+                $messageDiv.html(`<p style="color: red;">${responseJSON.message}</p>`);
+            } else {
+                $messageDiv.html('<p style="color: red;">An error occurred. Please try again.</p>');
+            }
+        }
+    });
+</script>

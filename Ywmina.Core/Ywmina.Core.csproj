@@ -8,11 +8,14 @@
 
   <ItemGroup>
     <Folder Include="Helper\Mail\" />
-    <Folder Include="Seeds\" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="AutoMapper" Version="15.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ywmina.Infrastructure\Ywmina.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

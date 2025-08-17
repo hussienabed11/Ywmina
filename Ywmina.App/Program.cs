@@ -1,10 +1,16 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 using System.Globalization;
 using Ywmina.App;
+using Ywmina.App.Seeds;
+using Ywmina.Core.Interface;
 using Ywmina.Core.Mapper;
+using Ywmina.Core.Services;
 using Ywmina.Infrastructure.Data;
+using Ywmina.Infrastructure.Entites;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +21,10 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("YwminaDB")));
 
+builder.Services.AddIdentity<AppUser, AppRole>()
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddDefaultTokenProviders();
+
 builder.Services.AddAutoMapper(x => x.AddProfile(new DomainProfile()));
 
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
@@ -22,7 +32,36 @@ builder.Services.AddSingleton<JsonLocalizationService>();
 builder.Services.AddControllersWithViews();
 
 
+
+// Services
+
+builder.Services.AddScoped<IHeaderServers, HeaderServers>();
+
+
+
+
+var wwwrootPath = Path.Combine(builder.Environment.ContentRootPath, "wwwroot");
+
+if (!Directory.Exists(wwwrootPath))
+{
+    Directory.CreateDirectory(wwwrootPath);
+}
+
+builder.Services.AddSingleton<IFileProvider>(new PhysicalFileProvider(wwwrootPath));
+
+
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    await SeedRoles.SeedRolesAsync(services);
+}
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    await DbUserSeeder.SeedAdminAsync(services);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -34,9 +73,9 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
+app.UseAuthentication();
 app.UseAuthorization();
-
+app.UseStaticFiles();
 app.MapStaticAssets();
 
 app.MapControllerRoute(

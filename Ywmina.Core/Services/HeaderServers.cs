@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Ywmina.Core.Interface;
-using Ywmina.Core.DTOS;
+using Ywmina.Infrastructure.DTOS;
 
-namespace Ywmina.Infrastructure.Services
+namespace Ywmina.Core.Services
 {
     public class HeaderServers : IHeaderServers
     {
