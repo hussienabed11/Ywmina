@@ -949,6 +949,106 @@ body {
   left: 0;
 }
 
+
+.contact-title {
+  color: #569084;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.contact-title-2 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #28433E;
+}
+
+
+.custom-input {
+  border: 1px solid #627085 !important;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: #627085;
+}
+
+.custom-input::placeholder {
+  color: #627085;
+  font-size: 0.9rem; 
+  opacity: 1;
+}
+
+
+.date-box {
+  position: relative;
+}
+
+.date-box .form-control {
+  padding-right: 40px;
+}
+
+.date-box .calendar-icon {
+  position: absolute;
+  right: 12px;
+  color: #627085;
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+
+.form-label{
+  color: #34564F;
+}
+.upload-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border: 1px solid #627085;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #28433E;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.upload-box:hover {
+  background-color: #f8fdfd;
+  border-color: #627085;
+  color: #424D5E;
+}
+
+
+.custom-btn {
+  background-color: #45736A;
+  color: #fff;
+  font-size: 18px;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.custom-btn i {
+  font-size: 18px;
+}
+
+
+
+.footer {
+  background-color: #34564F;
+  min-height: 500px; 
+  position: relative;
+  color: #fff;
+}
+.footer-bottom {
+  background-color: #28433E;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 20px 0;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+.footer-copyright {
+  background-color: #28433E;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
 @media (max-width: 768px) {
   .early-access-form input {
     width: 60% !important; 
