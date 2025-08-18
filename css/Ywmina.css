@@ -672,7 +672,9 @@ body {
   color: #F1F9F7;
 }
 /* partner say */
-
+.partners-section{
+  background: radial-gradient(80% 80% at 50% -20%, rgba(56, 248, 210, 0.00) 67.79%, rgba(44, 172, 116, 0.12) 100%), #FFF;
+}
 .partners-title {
   color: #34564f;
   font-family: Poppins, sans-serif;
@@ -773,17 +775,7 @@ body {
   color: #333;
 }
 
-/* responsive fix */
-@media (max-width: 768px) {
-  .partner-card,
-  .swiper-slide-active .partner-card {
-    width: 100% !important;
-    height: auto !important;
-  }
-    .ywmina-image {
-    display: none;
-  }
-}
+
 .swiper-slide .testimonial-card {
   border-radius: 16px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
@@ -948,6 +940,144 @@ body {
   bottom: 0;
   left: 0;
 }
+.contact-section {
+  background: var(--Foundation-Green-Light, #F1F9F7);
+  padding: 60px 15px;
+}
+.contact-title {
+  color: #569084;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.contact-title-2 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #28433E;
+}
+
+
+.custom-input {
+  border: 1px solid #627085 !important;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: #627085;
+}
+
+.custom-input::placeholder {
+  color: #627085;
+  font-size: 0.9rem; 
+  opacity: 1;
+}
+
+
+.date-box {
+  position: relative;
+}
+
+.date-box .form-control {
+  padding-right: 40px;
+}
+
+.date-box .calendar-icon {
+  position: absolute;
+  right: 12px;
+  color: #627085;
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+
+.form-label{
+  color: #34564F;
+}
+.upload-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border: 1px solid #627085;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #28433E;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.upload-box:hover {
+  background-color: #f8fdfd;
+  border-color: #627085;
+  color: #424D5E;
+}
+
+
+.custom-btn {
+  background-color: #45736A;
+  color: #fff;
+  font-size: 18px;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.custom-btn i {
+  font-size: 18px;
+}
+/* footer */
+.footer {
+  background-color: #34564F;
+  color: #fff;
+  padding-top: 60px;
+  position: relative;
+}
+
+.footer h5 {
+  color: #fff;
+  font-weight: bold;
+}
+
+.footer a {
+  color: #fff;
+  transition: color 0.3s;
+}
+
+.footer a:hover {
+  color: #ccc;
+}
+
+.footer-bottom {
+  background-color: #28433E;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 20px 0;
+  width: 100%;
+  position: relative;
+}
+
+.footer-bottom .social-icons a:hover {
+  color: #569084;
+}
+
+.logo-shape {
+  width: 40px;
+  height: auto;
+}
+
+/* Responsive adjustments */
+/* responsive fix */
+@media (max-width: 768px) {
+
+}
+@media (max-width: 991px) {
+  .footer .contact-info {
+    padding-left: 0;
+    margin-top: 30px;
+  }
+  .footer-bottom {
+    text-align: center;
+  }
+  .footer-bottom .container {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
 
 
 .contact-title {
@@ -1061,11 +1191,16 @@ body {
     max-width: 300px;
     height: 80px !important;
   }
+    .partner-card,
+  .swiper-slide-active .partner-card {
+    width: 100% !important;
+    height: auto !important;
+  }
+    .ywmina-image {
+    display: none;
+  }
 }
 
-
-
-/* Responsive */
 @media (min-width: 1200px) {
   .custom-img {
     width: 568px;
@@ -1097,14 +1232,6 @@ body {
     font-size: 28px;
   }
 }
-
-
-@media (max-width: 991px) {
-  .col-lg-8, .col-lg-4 {
-    flex: 0 0 100%;
-    max-width: 100%;
-  }
-}
 @media (max-width: 992px) {
   .values-subtitle {
     font-size: 16px;
@@ -1127,6 +1254,10 @@ body {
   }
   .ywmina-paragraph {
     text-align: center;
+  }
+    .col-lg-8, .col-lg-4 {
+    flex: 0 0 100%;
+    max-width: 100%;
   }
 }
 
