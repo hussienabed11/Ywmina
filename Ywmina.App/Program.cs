@@ -21,6 +21,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("YwminaDB")));
 
+
 builder.Services.AddIdentity<AppUser, AppRole>()
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
@@ -36,7 +37,7 @@ builder.Services.AddControllersWithViews();
 // Services
 
 builder.Services.AddScoped<IHeaderServers, HeaderServers>();
-
+builder.Services.AddScoped<IContactService, ContactService>();
 
 
 

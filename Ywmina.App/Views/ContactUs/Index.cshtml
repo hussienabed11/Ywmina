@@ -1,0 +1,15 @@
+﻿@using Ywmina.Infrastructure.DTOS
+@model List<ContactDTO>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+@foreach(var x in Model)
+{
+   @x.Email
+   @x.Phone
+   @x.Name
+   @x.PersonType
+}
