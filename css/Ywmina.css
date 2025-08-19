@@ -23,6 +23,29 @@ body {
   );
   z-index: 1;
 }
+.floating-btn {
+  position: fixed;
+  bottom: 30px;   
+  right: 30px;  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 55px;
+  height: 55px;
+  padding: 13px;
+  border-radius: 50px;
+  border: 1px solid #02ED85;
+  background: #5C9A8D; 
+  box-shadow: 0 0 13.2px 0 #00C950;
+  cursor: pointer;
+  z-index: 999; 
+}
+.floating-btn img {
+  width: 30px;
+  height: 30px;
+}
+
+
 
 .navbar {
   position: relative;
@@ -1074,9 +1097,7 @@ box-shadow: 0 0 10.4px 0 #00C950;
 
 /* Responsive adjustments */
 /* responsive fix */
-@media (max-width: 768px) {
 
-}
 @media (max-width: 991px) {
   .footer .contact-info {
     padding-left: 0;
@@ -1113,6 +1134,18 @@ box-shadow: 0 0 10.4px 0 #00C950;
     .ywmina-image {
     display: none;
   }
+    .floating-btn {
+    width: 50px;
+    height: 50px;
+    padding: 8px;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .floating-btn img {
+    width: 22px;
+    height: 22px;
+  }
 }
 
 @media (min-width: 1200px) {
@@ -1121,29 +1154,6 @@ box-shadow: 0 0 10.4px 0 #00C950;
     height: 600px;
     flex-shrink: 0;
     max-height: none;
-  }
-}
-@media (max-width: 576px) {
-  .values-title {
-    font-size: 28px;
-  }
-  .value-card {
-    padding: 20px 10px;
-  }
-  .value-icon {
-    width: 50px;
-    height: 50px;
-  }
-    .hero {
-    height: auto;
-    padding-bottom: 60px;
-  }
-  .hero-content { padding-top: 80px; }
-  .hero-title { font-size: 28px; line-height: 38px; }
-  .hero-description { font-size: 16px; }
-  .hero-buttons { flex-direction: column; gap: 12px; }
-  .ywmina-title {
-    font-size: 28px;
   }
 }
 @media (max-width: 992px) {
@@ -1174,9 +1184,29 @@ box-shadow: 0 0 10.4px 0 #00C950;
     max-width: 100%;
   }
 }
-
-
-
+@media (max-width: 576px) {
+  .values-title {
+    font-size: 28px;
+  }
+  .value-card {
+    padding: 20px 10px;
+  }
+  .value-icon {
+    width: 50px;
+    height: 50px;
+  }
+    .hero {
+    height: auto;
+    padding-bottom: 60px;
+  }
+  .hero-content { padding-top: 80px; }
+  .hero-title { font-size: 28px; line-height: 38px; }
+  .hero-description { font-size: 16px; }
+  .hero-buttons { flex-direction: column; gap: 12px; }
+  .ywmina-title {
+    font-size: 28px;
+  }
+}
 
 
 
