@@ -537,7 +537,7 @@ body {
 
 /* Section: Ywmina */
 .ywmina-section {
-  background-color: #fff;
+  background: var(--foundation-green-light-hover, #EAF6F3);
   padding-top: 60px;
   padding-bottom: 60px;
 }
@@ -563,6 +563,10 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+  border-radius: 16px;
+border: 2px solid #02ED85;
+background: linear-gradient(93deg, #45736A 14.75%, #53B9A5 95.88%);
+box-shadow: 0 0 10.4px 0 #00C950;
 }
 
 .ywmina-btn svg {
@@ -1012,13 +1016,19 @@ body {
 }
 
 
-.custom-btn {
-  background-color: #45736A;
-  color: #fff;
-  font-size: 18px;
-  padding: 14px;
-  border-radius: 8px;
+.custom-btn,
+.custom-btn:hover,
+.custom-btn:focus,
+.custom-btn:active {
+  background-color: #45736A !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  border: none !important;
+  transform: none !important;
+  padding: 20px;
+  
 }
+
 
 .custom-btn i {
   font-size: 18px;
