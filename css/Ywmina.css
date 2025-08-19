@@ -57,7 +57,7 @@ body {
 }
 .logo {
   font-family: "Inter", sans-serif;
-  color: #5AE0C5;
+  color: #5AE0C5 !important; 
   font-weight: 700;
   font-size: 22px;   
   display: flex;
