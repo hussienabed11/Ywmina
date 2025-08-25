@@ -24,6 +24,7 @@
         <img src="images/Vector.png" alt="Ywmina logo" class="logo-shape">
         YWMINA
       </a>
+
       <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
         <span class="fa fa-bars"></span>
       </button>
@@ -36,9 +37,20 @@
           <li class="nav-item"><a class="nav-link" href="#Agent benefits">Agent benefits</a></li>
           <li class="nav-item"><a class="nav-link" href="#Services">Services</a></li>
           <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+
+          <li class="nav-item d-lg-none">
+            <a class="btn btn-login w-100 my-2" href="#">Login</a>
+          </li>
+
+          <li class="nav-item d-lg-none">
+            <a class="nav-link text-center" href="#">
+              <img src="images/material-symbols_language.svg" width="28" alt="Language">
+            </a>
+          </li>
         </ul>
       </div>
-      <div class="d-flex align-items-center gap-3">
+
+      <div class="d-none d-lg-flex align-items-center gap-3">
         <div class="language-dropdown">
           <button class="lang-btn" id="langToggle">
             <img src="images/material-symbols_language.svg" alt="Language" />
@@ -59,22 +71,22 @@
 
   <div class="hero-content">
     <h2 class="hero-subtitle">Recruiting. Reinvented.</h2>
-    <h1 class="hero-title">Hire Multilingual Talent — Faster, Smarter.</h1>
-    <p class="hero-description">
+    <h1 class="hero-title" style="font-size: 32px;">Hire Multilingual Talent — Faster, Smarter.</h1>
+    <p class="hero-description" style="font-size: 18px;">
       Tap into a trusted network of freelance hiring agents who specialize in 
       finding German and English-speaking professionals. Fill your roles in days 
       — and pay only when you hire.
     </p>
 
     <div class="hero-buttons">
-      <button class="btn-job">join as Company</button>
+      <button class="btn-job">Join as Company</button>
       <button class="btn-agent">Join as Agent</button>
     </div>
   </div>
 </section>
 
-<!--scrollToTop Button  -->
-<button class="floating-btn"onclick="scrollToTop()">
+<!--scrollToTop Button-->
+<button class="floating-btn" onclick="scrollToTop()">
   <img src="images/ri_arrow-up-line.svg" alt="arrow" />
 </button>
 
@@ -316,7 +328,7 @@
       </div>
     </div>
     <div class="col-lg-6">
-      <h2 class="section-title">Empowered Agents, Exceptional Results</h3>
+      <h2 class="section-title text-start">Empowered Agents, Exceptional Results</h3>
       <p class="section-subtitle">
         We attract and retain the best talent by creating an environment built for success.
       </p>
@@ -701,8 +713,8 @@
 </section>
 
 <!--early-access  -->
-<section  class="early-access">
-  <div data-aos="fade-up" class="container">
+<section class="early-access ">
+  <div data-aos="fade-up" class="container p-1">
     <h2>Be the First to Revolutionize Hiring</h2>
     <p>
       Join our early access program and be among the first to connect with 
@@ -719,22 +731,21 @@
 
 <!-- footer -->
 <footer class="footer text-white">
-  <div class="container py-5">
-    <div class="row gx-lg-5">
+  <div class="container py-5 text-center">
+    <div class="row gx-lg-5 justify-content-center">
       
       <!-- Logo & About -->
       <div class="col-lg-5 col-md-6 mb-4 mb-md-0 pe-lg-5">
-      <a href="#" class="d-flex align-items-center mb-3 text-decoration-none">
-        <img src="images/ion_language white.svg" alt="Ywmina logo" class="me-3 logo-shape" style="width: 40px;">
-        <h4 class="m-0 fw-bold text-white">YWMINA</h4>
-      </a>
-
+        <a href="#" class="d-flex justify-content-center align-items-center mb-3 text-decoration-none">
+          <img src="images/ion_language white.svg" alt="Ywmina logo" class="me-3 logo-shape" style="width: 40px;">
+          <h4 class="m-0 fw-bold text-white">YWMINA</h4>
+        </a>
         <p class="small mb-0">
           Empowering companies and agents to connect, hire, and grow globally.
         </p>
       </div>
 
-  
+      <!-- Quick Links -->
       <div class="col-lg-2 col-md-6 mb-4 mb-md-0 ps-lg-5 pe-lg-5">
         <h5 class="mb-4">Quick Links</h5>
         <ul class="list-unstyled">
@@ -749,17 +760,17 @@
       <!-- Contact Info -->
       <div class="col-lg-5 col-md-12 contact-info ps-lg-5">
         <h5 class="mb-4">Contact us</h5>
-        <div class="d-flex align-items-center mb-3">
+        <div class="d-flex justify-content-center align-items-center mb-3">
           <img src="images/footer icons/loc icon.svg" alt="" class="me-3" style="width:20px;">
           <span>Greyson Lane 6212-848 Palami</span>
         </div>
-        <div class="d-flex align-items-center mb-3">
+        <div class="d-flex justify-content-center align-items-center mb-3">
           <img src="images/footer icons/mail.svg" alt="" class="me-3" style="width:20px;">
           <a href="https://www.ywmina.com" target="_blank" class="text-white text-decoration-none">
             www.Ywmina.com
           </a>
         </div>
-        <div class="d-flex align-items-center">
+        <div class="d-flex justify-content-center align-items-center">
           <img src="images/footer icons/phone.svg" alt="" class="me-3" style="width:20px;">
           <span>(610) 945-7986</span>
         </div>
@@ -769,19 +780,19 @@
   </div>
 
   <!-- Footer Bottom -->
-<div class="footer-bottom">
-  <div class="container d-flex justify-content-between align-items-center flex-wrap">
-    <p class="m-0 small">© Copyright 2028, All Rights Reserved by Ywmina</p>
-    <div class="media-icons d-flex align-items-center gap-3">
-      <img src="images/media/Frame.svg" alt="">
-      <img src="images/media/Frame (1).svg" alt="">
-      <img src="images/media/Frame (2).svg" alt="">
-      <img src="images/media/Frame (3).svg" alt="">
+  <div class="footer-bottom text-center">
+    <div class="container">
+      <div class="media-icons d-flex justify-content-center align-items-center gap-3 mb-3">
+        <img src="images/media/Frame.svg" alt="">
+        <img src="images/media/Frame (1).svg" alt="">
+        <img src="images/media/Frame (2).svg" alt="">
+        <img src="images/media/Frame (3).svg" alt="">
+      </div>
+      <p class="m-0 small">© Copyright 2028, All Rights Reserved by Ywmina</p>
     </div>
   </div>
-</div>
-
 </footer>
+
 
 
 
