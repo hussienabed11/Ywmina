@@ -1094,14 +1094,40 @@ p { font-size: 16px; }
     height: auto;
     padding-bottom: 60px;
   }
-  .hero-content { padding-top: 80px; }
-  .hero-title { font-size: 28px; line-height: 38px; }
+  .hero-content { padding-top: 150px; }
+  .hero-title { font-size: 32px; line-height: 38px; }
   .hero-description { font-size: 16px; }
   .hero-buttons { flex-direction: column; gap: 12px; }
   .ywmina-title {
     font-size: 28px;
   }
 }
+@media (max-width: 768px) {
+    .floating-btn {
+        width: 50px;
+        height: 50px;
+        padding: 8px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
 
-
+.floating-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex
+;
+    justify-content: center;
+    align-items: center;
+    width: 55px;
+    height: 55px;
+    padding: 13px;
+    border-radius: 50px;
+    border: 1px solid #02ED85;
+    background: #5C9A8D;
+    box-shadow: 0 0 13.2px 0 #00C950;
+    cursor: pointer;
+    z-index: 999;
+}
 
