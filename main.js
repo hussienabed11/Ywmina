@@ -15,26 +15,22 @@
         menu.classList.remove("show");
       });
 
-    const swiper = new Swiper(".myPartnersSwiper", {
-       centeredSlides: true,
-       slidesPerView: 1,
-       slidesPerView: "auto",  
-       spaceBetween: 20,
-       centeredSlides: true,    
-       loop: true, 
-       pagination: {
-       el: ".swiper-pagination",
-       clickable: true,
-      },
-      navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
-    breakpoints: {
-      768: { slidesPerView: 2 },
-      1024: { slidesPerView: 3 },
-    },
-  });
+const swiper = new Swiper(".myPartnersSwiper", {
+  loop: true,
+  centeredSlides: true,
+  spaceBetween: 30,
+  slidesPerView: 1, // الموبايل
+  breakpoints: {
+    768: { slidesPerView: 2 },
+    1024: { slidesPerView: 3 },
+  },
+  pagination: {
+    el: ".swiper-pagination",
+    clickable: true,
+    dynamicBullets: true, // عشان النقطة الـ active تبقى في النص
+  },
+});
+
 
   AOS.init({
   duration: 1500, 
