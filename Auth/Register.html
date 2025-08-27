@@ -406,11 +406,13 @@
   }
 @media (max-width: 768px) {
   .left-image {
-    display: none; /* اخفاء الصورة */
+    display: none !important;
   }
+}
+
 
   .page-container {
-    flex-direction: column; /* الفورم يبقى واخد الشاشة كلها */
+    flex-direction: column;
     height: auto;
   }
 
@@ -418,7 +420,7 @@
     width: 100%;
     padding: 15px;
   }
-}
+
 </style>
 
 
