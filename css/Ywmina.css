@@ -1047,7 +1047,60 @@ p { font-size: 16px; }
   }
 }
 @media (max-width: 768px) {
-  .early-access-form input {
+  .faq-title {
+    color: #fff;
+    font-family: Poppins, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+}
+  .partners-title {
+    color: #34564f;
+    font-family: Poppins, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+}
+.section-title2 {
+    color: #FFF;
+    text-align: center;
+    font-family: Poppins;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.step-description {
+    color: rgb(98, 112, 133);
+    font-size: 14PX;
+    line-height: 1.4;
+}
+.step-title {
+    color: rgb(40, 67, 62);
+    font-size: 20PX;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+.services-title {
+    font-size: 28PX;
+    font-weight: 700;
+    color: #fff;
+}
+.section-subtitle2 {
+    color: #94A3B8;
+    text-align: center;
+    font-family: Poppins;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+.early-access h2 {
+    color: #166E5E;
+    font-family: Poppins, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;}
+  
+.early-access-form input {
     width: 60% !important; 
     max-width: 500px;      
     height: 80px !important;
