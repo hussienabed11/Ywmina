@@ -196,11 +196,13 @@ body {
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.3s ease;
+   text-decoration: none;
 }
 .btn-agent {
   background: transparent;
   border: 2px solid #73C0B0;
   color: white;
+   text-decoration: none;
 }
 .btn-agent:hover { background-color: #73C0B0; color: #fff; }
 .btn-job {
@@ -343,14 +345,8 @@ body {
 .verified-agents-icon {
   background: linear-gradient(90deg, #FB923C 0%, #F87171 100%);
 }
-.smart-matching-icon {
-  background: linear-gradient(90deg, #9C4BEC 0%, #ED419B 100%);
-}
 .end-to-end-icon {
   background: linear-gradient(90deg, #00AD89 0%, #73C0B0 100%);
-}
-.global-reach-icon {
-  background: linear-gradient(90deg, #34D399 0%, #14573A 100%);
 }
 .performance-icon {
   background: linear-gradient(90deg, #FFD230 0%, #FB923C 100%);
@@ -359,7 +355,7 @@ body {
   font-size: 2.5rem; 
 }
 .service-title {
-  font-size:24px;
+  font-size:20px;
   font-weight: 600;
   margin-bottom: 10px;
   color: #14573A; 
@@ -605,6 +601,7 @@ body {
   padding-top: 80px;
   padding-bottom: 80px;
   color: #FFF;
+  
 }
 .values-title {
   font-family: Poppins, sans-serif;
@@ -972,7 +969,7 @@ body {
   color: #fff;
   padding-top: 60px;
   position: relative;
-
+  text-align: center;
 }
 
 .footer h4 {
@@ -1083,14 +1080,15 @@ body {
     line-height: 38px;
   }
 
-  .subtitle, .step-title ,.service-title,.section-subtitle1,.section-subtitle2,.feature-header h5
-  ,.partners-subtitle,.contact-title,.Be-the-pharagraph{
+  .subtitle ,.section-subtitle1,.section-subtitle2
+  ,.partners-subtitle,.contact-title,.Be-the-pharagraph,.step-description, .service-description,.feature-text{
     font-size: 16px;
     line-height: 150%;
   }
-  .step-description,.service-description,.feature-card p{
-    font-size: 14px;
+  .step-title,.service-title,.feature-title,.feature-header{
+    font-size: 20px;
   }
+
   .early-access h2 {
   color: #166E5E;
   font-family: Poppins, sans-serif;
@@ -1193,6 +1191,7 @@ body {
   }
   .value-card {
     padding: 25px 15px;
+    
   }
 }
 
@@ -1245,21 +1244,23 @@ body {
     height: auto;
     padding-bottom: 60px;
   }
+  .hero-content { padding-top: 80px; }
+  .hero-title { font-size: 28px; line-height: 38px; }
+  .hero-description { font-size: 16px; }
   .hero-buttons { flex-direction: column; gap: 12px; }
   .ywmina-title {
     font-size: 28px;
   }
 }
 @media (max-width: 767px) {
-  .value-card {
-    text-align: center !important;
-  }
-  .value-card .value-icon {
-    display: block;
-    margin: 0 auto 15px;
-  }
   .value-card-title,
   .value-card-text {
-    text-align: center !important;
+    text-align: center;
+  }
+
+  .value-icon {
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
   }
 }
