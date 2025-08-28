@@ -1347,15 +1347,12 @@ p { font-size: 16px; }
     flex: 0 0 50%;
     max-width: 50%;
   }
-
   .ywmina-section .ywmina-title {
-    font-size: 2.5rem; /* اضبط الخط زي الديسكتوب */
+    font-size: 2.5rem; 
   }
-
   .ywmina-section .ywmina-paragraph {
     font-size: 1.1rem;
   }
-
   .ywmina-section img {
     max-width: 100%;
     height: auto;
@@ -1364,5 +1361,35 @@ p { font-size: 16px; }
 @media (min-width: 992px) {
   .ywmina-image {
     display: block !important;
+  }
+}
+@media (max-width: 1024px) {
+  .hero-content {
+    min-height: calc(100vh - 80px); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+}
+@media (max-width: 1180px) {
+  .hero-content {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+}
+@media (max-width: 1366px) {
+  .hero-content {
+    min-height: calc(100vh - 300px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
   }
 }

@@ -19,7 +19,7 @@ const swiper = new Swiper(".myPartnersSwiper", {
   loop: true,
   centeredSlides: true,
   spaceBetween: 30,
-  slidesPerView: 1, // الموبايل
+  slidesPerView: 1, 
   breakpoints: {
     768: { slidesPerView: 2 },
     1024: { slidesPerView: 3 },
@@ -27,7 +27,7 @@ const swiper = new Swiper(".myPartnersSwiper", {
   pagination: {
     el: ".swiper-pagination",
     clickable: true,
-    dynamicBullets: true, // عشان النقطة الـ active تبقى في النص
+    dynamicBullets: true, 
   },
 });
 
