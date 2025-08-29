@@ -27,11 +27,11 @@
       </svg>
       Ywmina
     </a>
-    <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+    <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#SecondNav">
       <span class="fa fa-bars"></span>
     </button>
 
-      <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+      <div class="collapse navbar-collapse justify-content-center" id="SecondNav">
         <ul class="navbar-nav mb-2 mb-lg-0">
           <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="../index.html#services">Services</a></li>
@@ -40,12 +40,22 @@
           <li class="nav-item"><a class="nav-link" href="../index.html#Agent benefits">Agent benefits</a></li>
           <li class="nav-item"><a class="nav-link" href="../index.html#contact">Contact</a></li>
           <li class="nav-item d-lg-none">
-            <a class="btn btn-login w-100 my-2" href="Auth/Login.html">Login</a>
+            <a class="btn btn-login w-100 my-2" href="../Auth/Login.html">Login</a>
           </li>
           <li class="nav-item d-lg-none">
-            <a class="nav-link text-center" href="#">
-              <img src="../images/material-symbols_language.svg" width="28" alt="Language">
-            </a>
+            <div class="language-dropdown">
+              <button class="lang-btn" id="langToggleMobile">
+              <img src="../images/material-symbols_language.svg" alt="Language" />
+              </button>
+              <div class="lang-menu" id="langMenuMobile">
+                <a href="#" class="lang-option">
+                <img src="https://flagcdn.com/us.svg" alt="English" class="flag"> English (US)
+                </a>
+                <a href="#" class="lang-option">
+                <img src="https://flagcdn.com/de.svg" alt="Deutsch" class="flag"> Deutsch
+                </a>
+              </div>
+            </div>
           </li>
         </ul>
       </div>
@@ -290,19 +300,27 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const langToggle = document.getElementById("langToggle");
-    const langMenu = document.getElementById("langMenu");
+document.addEventListener("DOMContentLoaded", function () {
+  function setupDropdown(toggleId, menuId) {
+    const langToggle = document.getElementById(toggleId);
+    const langMenu = document.getElementById(menuId);
 
-    langToggle.addEventListener("click", function (e) {
-      e.stopPropagation();
-      langMenu.classList.toggle("show");
-    });
+    if (langToggle) {
+      langToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        langMenu.classList.toggle("show");
+      });
 
-    document.addEventListener("click", function () {
-      langMenu.classList.remove("show");
-    });
-  });
+      document.addEventListener("click", function () {
+        langMenu.classList.remove("show");
+      });
+    }
+  }
+
+  setupDropdown("langToggle", "langMenu");           // desktop
+  setupDropdown("langToggleMobile", "langMenuMobile"); // mobile
+});
+
 </script>
 </body>
 </html>

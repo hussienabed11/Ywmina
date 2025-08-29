@@ -1264,3 +1264,20 @@ body {
     display: block;
   }
 }
+@media (max-width: 991.98px) { /* أقل من lg */
+  #mainNav {
+    text-align: center; /* النصوص نفسها سنتر */
+  }
+  #mainNav .navbar-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* يخلي العناصر في النص */
+  }
+  #mainNav .nav-item {
+    width: 100%; /* يخلي الزرار login و اللغات ياخدو عرض مناسب */
+  }
+  #mainNav .btn-login {
+    width: 75%; /* يخلي زرار login centered مش ماخد الشاشة كلها */
+  }
+}

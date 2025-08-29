@@ -41,9 +41,19 @@
             <a class="btn btn-login w-100 my-2" href="Auth/Login.html">Login</a>
           </li>
           <li class="nav-item d-lg-none">
-            <a class="nav-link text-center" href="#">
-              <img src="images/material-symbols_language.svg" width="28" alt="Language">
-            </a>
+            <div class="language-dropdown">
+              <button class="lang-btn" id="langToggleMobile">
+              <img src="images/material-symbols_language.svg" alt="Language" />
+              </button>
+              <div class="lang-menu" id="langMenuMobile">
+                <a href="#" class="lang-option">
+                <img src="https://flagcdn.com/us.svg" alt="English" class="flag"> English (US)
+                </a>
+                <a href="#" class="lang-option">
+                <img src="https://flagcdn.com/de.svg" alt="Deutsch" class="flag"> Deutsch
+                </a>
+              </div>
+            </div>
           </li>
         </ul>
       </div>
