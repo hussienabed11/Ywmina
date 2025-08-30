@@ -14,6 +14,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="meet.css">
+  
 </head>
 <body>
 
@@ -60,25 +61,6 @@
         </ul>
       </div>
 
-      <div class="d-none d-lg-flex align-items-center gap-3">
-        <div class="language-dropdown">
-          <button class="lang-btn" id="langToggle">
-            <img src="../images/material-symbols_language.svg" alt="Language" />
-          </button>
-          <div class="lang-menu" id="langMenu">
-            <a href="#" class="lang-option">
-              <img src="https://flagcdn.com/us.svg" alt="English" class="flag"> English (US)
-            </a>
-            <a href="#" class="lang-option">
-              <img src="https://flagcdn.com/de.svg" alt="Deutsch" class="flag"> Deutsch
-            </a>
-          </div>
-        </div>
-        
-        <button type="button" class="btn-login" onclick="window.location.href='../Auth/Login.html'">
-          Login
-        </button>
-      </div>
       </div>
   </nav>
 
@@ -93,6 +75,9 @@
     </div>
   </div>
   </section>
+  <button class="floating-btn" onclick="scrollToTop()" fdprocessedid="oidklb">
+  <img src="../images/ri_arrow-up-line.svg" alt="arrow">
+</button>
 <!-- Booking Section -->
 <div id="book" class="page-wrapper">
   <div class="booking-outer-container">
@@ -320,6 +305,13 @@ document.addEventListener("DOMContentLoaded", function () {
       behavior: 'smooth' 
     });
   });
+    function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth' 
+    });
+  }
+  
 </script>
 </body>
 </html>
