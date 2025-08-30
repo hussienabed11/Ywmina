@@ -33,7 +33,7 @@
 
       <div class="collapse navbar-collapse justify-content-center" id="SecondNav">
         <ul class="navbar-nav mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="../index.html#services">Services</a></li>
           <li class="nav-item"><a class="nav-link" href="../index.html#What We Offer">What We Offer</a></li>
           <li class="nav-item"><a class="nav-link" href="../index.html#Our_values">Our Values</a></li>
@@ -89,15 +89,12 @@
     </p>
 
     <div class="hero-buttons">
-      <button class="btn-book">Book a Consultation</button>
+      <button class="btn-book ">Book a Consultation</button>
     </div>
   </div>
   </section>
-
-
-
 <!-- Booking Section -->
-<div class="page-wrapper">
+<div id="book" class="page-wrapper">
   <div class="booking-outer-container">
     <div class="booking-wrapper">
       <div class="booking-left">
@@ -159,10 +156,6 @@
     </div>
   </div>
 </div>
-
-
-
-
 <!-- Notes Section -->
 <div class="outer-box">
   <div class="notes-container">
@@ -221,8 +214,6 @@
 </div> <br>
   </div>
 </div>
-
-
 <!-- footer -->
 <footer class="footer text-white">
   <div class="container py-5">
@@ -321,6 +312,14 @@ document.addEventListener("DOMContentLoaded", function () {
   setupDropdown("langToggleMobile", "langMenuMobile"); // mobile
 });
 
+    document.addEventListener("click", function () {
+      langMenu.classList.remove("show");
+    });
+    document.querySelector('.btn-book').addEventListener('click', function() {
+    document.querySelector('#book').scrollIntoView({ 
+      behavior: 'smooth' 
+    });
+  });
 </script>
 </body>
 </html>

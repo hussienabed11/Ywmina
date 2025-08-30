@@ -1,0 +1,264 @@
+/* Variables */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* يمنع أي Scroll أفقي */
+}
+
+:root {
+  --foundation-green-light-active: #D4EBE7;
+  --foundation-green-dark: #569084;
+  --foundation-green-dark-active: #34564F;
+  --foundation-green-darker: #28433E;
+  --gray: #627085;
+}
+.top-header {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end; 
+  padding: 16px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* مسافة بين الاسم والصورة */
+  margin-right: 44px; /* مسافة إضافية من يمين الصفحة */
+}
+
+.user-name {
+  color: var(--Light-Version-Type-Dark, #050F24);
+  font-family: Poppins, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.user-img {
+  width: 32px;   /* ممكن تزود أو تقلل حسب مقاس الصورة */
+  height: 32px;
+  border-radius: 50%; /* يخليها دايرة */
+  object-fit: cover;
+}
+
+/* Dashboard layout */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: var(--foundation-green-light-active);
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Drawer */
+.drawer {
+  display: flex;
+  flex-direction: column;
+  width: 218px;
+  padding: 52px 34px;
+  border-radius: 16px;
+  background: #fff;
+  gap: 51px;
+  flex-shrink: 0;
+}
+
+.top-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between; /* اللوجو شمال و user info يمين */
+  align-items: center; /* يخليهم على نفس الخط رأسيًا */
+  padding: 16px 32px; /* مسافات من الجناب */
+  box-sizing: border-box;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* مسافة بين الأيقونة والنص */
+}
+
+.logo-text {
+  font-family: Poppins, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #050F24;
+}
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.user-name {
+  color: var(--Light-Version-Type-Dark, #050F24);
+  font-family: Poppins, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+.user-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.logo-text {
+  font-family: Inter, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--foundation-green-dark);
+}
+
+/* Main content */
+.content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.content-card {
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 0 4px 0 rgba(255, 142, 41, 0.10);
+  padding: 30px 32px 72px 32px;
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Title + Subtitle */
+.content-title {
+  font-family: Poppins, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--foundation-green-dark-active);
+  margin-bottom: 10px;
+}
+
+.content-subtitle {
+  font-family: Poppins, sans-serif;
+  font-size: 16px;
+  color: var(--gray);
+  margin-bottom: 30px;
+}
+
+/* Steps */
+.steps { 
+padding: 20px;
+display: flex;
+border-radius: 10px;
+background: var(--foundation-green-light-active, #D4EBE7);
+box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.15);
+}
+
+.step.active span {
+  font-weight: 600;
+}
+
+.step p{
+    color: var(--Foundation-Green-Darker, #28433E);
+
+/* Body Base */
+ font-family: Poppins, sans-serif;
+font-size: 16px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+}
+.profile-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  background: var(--foundation-green-dark-hover, #45736A);
+  color: var(--Foundation-Green-Light, #F1F9F7);
+  font-family: Poppins, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+}
+
+.form-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+input::placeholder {
+  font-family: Poppins, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gray, #627085);
+}
+input[type="date"] {
+  font-family: Poppins, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gray, #627085);
+}
+
+
+input, select {
+  border-radius: 8px;
+  border: 1px solid var(--Light-Version-Surface-Border, #E1E1E1);
+  background: #F2FBFA;
+  padding: 10px 12px;
+  margin: 5px;
+  font-family: Poppins;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+.next-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: var(--Foundation-Green-Dark, #569084);
+  color: var(--Light-Version-Surface-White, #FFF);
+  font-family: Poppins 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .dashboard {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .drawer {
+    flex-direction: row;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .steps-card {
+    flex-direction: column;
+  }
+
+  .step-line {
+    display: none;
+  }
+}

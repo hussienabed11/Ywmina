@@ -7,7 +7,7 @@ body {
 .hero {
   position: relative;
   min-height: 100vh;
-  background: url("../images/22f754a081ce24da9a03c52058eb8c78b134d2ab.png") 
+  background: url("22f754a081ce24da9a03c52058eb8c78b134d2ab.png") 
   no-repeat center center/cover;
 }
 
@@ -312,44 +312,6 @@ body {
 .review-box button:hover {
   background: #009e87;
 }
-@media (max-width: 768px) {
-  /* أساسيات الريسبونسيف */
-@media (max-width: 768px) {
-  .page-wrapper {
-    padding: 20px;
-  }
-
-  .booking-outer-container {
-    padding: 20px;
-  }
-
-  .booking-wrapper {
-    flex-direction: column; /* خلي الأعمدة فوق بعض */
-    gap: 20px;
-    padding: 20px;
-  }
-
-  .booking-left,
-  .booking-right {
-    flex: unset; /* كل واحد بياخد full width */
-    width: 100%;
-  }
-
-  .booking-wrapper input,
-  .booking-wrapper select,
-  .booking-wrapper textarea,
-  .booking-wrapper button {
-    font-size: 14px;
-    padding: 10px;
-  }
-
-  .review-box {
-    padding: 20px;
-    margin-top: 15px;
-  }
-}
-
-}
 .booking-outer-container {
   background: #fff;
   border-radius: 16px;
@@ -580,21 +542,155 @@ body {
     justify-content: center;
   }
 }
-@media (max-width: 991.98px) { /* أقل من lg */
-  #SecondNav {
-    text-align: center; /* النصوص نفسها سنتر */
-  }
-  #SecondNav .navbar-nav {
-    width: 100%;
-    display: flex;
+
+
+
+@media (max-width: 1366px)  {
+  .hero {
     flex-direction: column;
-    align-items: center; /* يخلي العناصر في النص */
+    text-align: center;
+    padding: 2rem 5%;
+
   }
-  #SecondNav .nav-item {
-    width: 100%; /* يخلي الزرار login و اللغات ياخدو عرض مناسب */
+  .hero-content{
+    position: relative;
+    top: 20px;
   }
-  #SecondNav .btn-login {
-    width: 75%; /* يخلي زرار login centered مش ماخد الشاشة كلها */
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .hero-image {
+    margin-top: 2rem;
   }
 }
 
+@media (max-width: 600px) {
+  .hero {
+    padding: 2rem;
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+
+  }
+
+  .btn-book {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
+/*  Responsive Styles */
+
+@media (max-width: 1024px) {
+  .booking-wrapper {
+    flex-direction: column;   
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .booking-outer-container {
+    padding: 20px 30px;
+  }
+
+  .review-box {
+    padding: 20px;
+  }
+
+  .notes-title {
+    font-size: 28px;
+  }
+  .notes-subtitle {
+    font-size: 16px;
+  }
+}
+@media (max-width: 768px) {
+.notes-container {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 70px 20px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.25);
+  margin: 8px 16px;
+  width: 100%;
+  margin: auto;
+}
+  .page-wrapper {
+    padding: 20px;
+  }
+
+  .booking-outer-container {
+    padding: 15px;
+  }
+
+  .booking-wrapper {
+    padding: 20px;
+  }
+
+ .booking-outer-container {
+    padding: 20px;         
+    max-width: 100%;      
+  }
+
+  .booking-wrapper {
+    flex-direction: column;
+    padding: 15px;
+    gap: 20px;
+  }
+
+  /* Notes Section */
+  .outer-box {
+    padding: 20px; 
+  }
+
+  .notes-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .notes-subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .notes-box {
+    padding: 15px;
+  }
+
+  .note-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .note-card p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+/* موبايل صغير (480px ↓) */
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding: 10px;
+  }
+
+  .booking-outer-container {
+    padding: 10px;
+  }
+
+  .booking-wrapper {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .review-box {
+    padding: 15px;
+  }
+}
