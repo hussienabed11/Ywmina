@@ -2,18 +2,26 @@
       const menu = document.getElementById("langMenu");
       const options = document.querySelectorAll(".lang-option");
       
-      toggleBtn.addEventListener("click", (e) => {
-        e.stopPropagation(); 
-        menu.classList.toggle("show");
+    document.addEventListener("DOMContentLoaded", function () {
+  function setupDropdown(toggleId, menuId) {
+    const langToggle = document.getElementById(toggleId);
+    const langMenu = document.getElementById(menuId);
+
+    if (langToggle) {
+      langToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        langMenu.classList.toggle("show");
       });
-      options.forEach(option => {
-        option.addEventListener("click", () => {
-          menu.classList.remove("show");
-        });
+
+      document.addEventListener("click", function () {
+        langMenu.classList.remove("show");
       });
-      document.addEventListener("click", () => {
-        menu.classList.remove("show");
-      });
+    }
+  }
+
+  setupDropdown("langToggle", "langMenu");           // desktop
+  setupDropdown("langToggleMobile", "langMenuMobile"); // mobile
+});
 
 const swiper = new Swiper(".myPartnersSwiper", {
   loop: true,
