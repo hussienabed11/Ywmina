@@ -2,7 +2,7 @@
       const menu = document.getElementById("langMenu");
       const options = document.querySelectorAll(".lang-option");
       
-    document.addEventListener("DOMContentLoaded", function () {
+   document.addEventListener("DOMContentLoaded", function () {
   function setupDropdown(toggleId, menuId) {
     const langToggle = document.getElementById(toggleId);
     const langMenu = document.getElementById(menuId);
@@ -27,19 +27,40 @@ const swiper = new Swiper(".myPartnersSwiper", {
   loop: true,
   centeredSlides: true,
   spaceBetween: 30,
-  slidesPerView: 1, // الموبايل
-  breakpoints: {
-    768: { slidesPerView: 2 },
-    1024: { slidesPerView: 3 },
-  },
+  slidesPerView: 1, 
+  watchOverflow: true, 
   pagination: {
     el: ".swiper-pagination",
     clickable: true,
-    dynamicBullets: true, // عشان النقطة الـ active تبقى في النص
+    dynamicBullets: true,
   },
+  breakpoints: {
+    // موبايل صغير
+    0: {
+      slidesPerView: 1,
+      spaceBetween: 20
+    },
+    // موبايل كبير / تابلت صغير
+    768: {
+      slidesPerView: 2,
+      spaceBetween: 24
+    },
+
+    1024: {
+      slidesPerView: 3,
+      spaceBetween: 30
+    },
+    1180: {
+      slidesPerView: 3,
+      spaceBetween: 36
+    },
+    1366: {
+      slidesPerView: 3,
+      spaceBetween: 40
+    }
+
+  }
 });
-
-
   AOS.init({
   duration: 1500, 
   easing: 'ease-in-out', 
