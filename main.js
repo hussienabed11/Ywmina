@@ -35,12 +35,10 @@ const swiper = new Swiper(".myPartnersSwiper", {
     dynamicBullets: true,
   },
   breakpoints: {
-    // موبايل صغير
     0: {
       slidesPerView: 1,
       spaceBetween: 20
     },
-    // موبايل كبير / تابلت صغير
     768: {
       slidesPerView: 2,
       spaceBetween: 24
