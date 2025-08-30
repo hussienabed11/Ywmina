@@ -1,7 +1,6 @@
       const toggleBtn = document.getElementById("langToggle");
       const menu = document.getElementById("langMenu");
-      const options = document.querySelectorAll(".lang-option");
-      
+    const options = document.querySelectorAll(".lang-option");  
    document.addEventListener("DOMContentLoaded", function () {
   function setupDropdown(toggleId, menuId) {
     const langToggle = document.getElementById(toggleId);
