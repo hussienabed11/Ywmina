@@ -804,6 +804,22 @@ body {
   color: #314158;
   padding: 15px 20px;
 }
+.early-access .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;    
+  justify-content: center; 
+  text-align: center;    
+  padding: 0 20px;      
+}
+
+.early-access-form {
+  flex-direction: row; 
+  max-width: 750px;
+  width: 100%;
+  margin-top: 20px;
+}
+
 .early-access {
   position: relative;
   background: #F3FFFD;
@@ -1191,7 +1207,6 @@ body {
   }
   .value-card {
     padding: 25px 15px;
-    
   }
 }
 
@@ -1211,7 +1226,6 @@ body {
   line-height: 160%;
   text-align: center;
 }
-
   .btn-agent, .btn-job { width: 100%; }
   .ywmina-title {
     font-size: 28px;
@@ -1257,16 +1271,15 @@ body {
   .value-card-text {
     text-align: center;
   }
-
   .value-icon {
     margin-left: auto;
     margin-right: auto;
     display: block;
   }
 }
-@media (max-width: 991.98px) { /* أقل من lg */
+@media (max-width: 991.98px) { 
   #mainNav {
-    text-align: center; /* النصوص نفسها سنتر */
+    text-align: center; 
   }
   #mainNav .navbar-nav {
     width: 100%;
@@ -1289,64 +1302,44 @@ body {
     max-width: 100%;
   }
 }
-
-/* للتابلت: كل 2 في الصف */
 @media (max-width: 1024px) and (min-width: 768px) {
   #services .row > [class*="col-"] {
     flex: 0 0 50%;
     max-width: 50%;
   }
 }
-
-/* للموبايل: كل عنصر في صف لوحده */
 @media (max-width: 767px) {
   #services .row > [class*="col-"] {
     flex: 0 0 100%;
     max-width: 100%;
   }
 }
-
-/* نخلي السلايد يوسّط الكارد ويمنع تغييرات مفاجئة */
 .myPartnersSwiper .swiper-slide {
   display: flex;
   justify-content: center;
   align-items: center;
 }
-
-/* نثبّت مقاس الكارد في المقاسات اللي انت مركز عليها */
 @media (min-width: 1024px) and (max-width: 1366px) {
   .partner-card {
-    width: 384px !important;   /* نفس عرض الدسكتوب */
-    height: 310px !important;  /* نفس الارتفاع */
+    width: 384px !important;   
+    height: 310px !important; 
   }
   .swiper-slide-active .partner-card {
     width: 403px !important;
     height: 337px !important;
   }
 }
-
-/* تأكد إن مفيش قواعد بتخلي الكارد full-width في المقاسات دي */
 @media (max-width: 1366px) {
   .partner-card {
     max-width: none !important;
   }
 }
 @media (min-width: 768px) and (max-width: 1366px) {
-  .hero {
-    position: relative;
-    min-height: 100vh; /* الطول كله */
-  }
-
-  .hero-content {
-    position: absolute;
-    top: 40%; 
-    left: 50%;
-    transform: translate(-50%, -50%); /* يظبطه في النص تمام */
-    text-align: center;
-    width: 100%;
-  }
+.hero-content {
+  position: relative;
+  top: 50px;
 }
-
+}
 @media (min-width: 1180px) {
   .early-access {
     display: flex !important;
@@ -1354,11 +1347,9 @@ body {
     justify-content: space-between !important;
     text-align: left !important;
   }
-
   .ywmina-image {
     display: block !important;
   }
-
   .early-access-form {
     max-width: 500px !important;
     margin: 0 !important;
@@ -1369,20 +1360,17 @@ body {
     display: none;
   }
 }
-/* Mobile phones */
-@media (max-width: 414px) { /* iPhone Plus, large phones */
+@media (max-width: 414px) {
   .partners-section .partner-text {
     font-size: 16px;
   }
 }
-
-@media (max-width: 375px) { /* iPhone X/11/12/13/14 */
+@media (max-width: 375px) {
   .partners-section .partner-text {
     font-size: 16px;
   }
 }
-
-@media (max-width: 360px) { /* common Android phones */
+@media (max-width: 360px) { 
   .partners-section .partner-text {
     font-size: 16px;
   }
