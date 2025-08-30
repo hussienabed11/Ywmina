@@ -27,17 +27,41 @@ const swiper = new Swiper(".myPartnersSwiper", {
   loop: true,
   centeredSlides: true,
   spaceBetween: 30,
-  slidesPerView: 1, // الموبايل
-  breakpoints: {
-    768: { slidesPerView: 2 },
-    1024: { slidesPerView: 3 },
-  },
+  slidesPerView: 1, // افتراضي للموبايل
+  watchOverflow: true, // لو عدد السلايدات قليل يخليه يتوقف
   pagination: {
     el: ".swiper-pagination",
     clickable: true,
-    dynamicBullets: true, // عشان النقطة الـ active تبقى في النص
+    dynamicBullets: true,
   },
+  breakpoints: {
+    // موبايل صغير
+    0: {
+      slidesPerView: 1,
+      spaceBetween: 20
+    },
+    // موبايل كبير / تابلت صغير
+    768: {
+      slidesPerView: 2,
+      spaceBetween: 24
+    },
+    // من 1024 وطالع نعتبره "دسكتوب" ونطبق نفس السلوك على 1024, 1180, 1366
+    1024: {
+      slidesPerView: 3,
+      spaceBetween: 30
+    },
+    1180: {
+      slidesPerView: 3,
+      spaceBetween: 36
+    },
+    1366: {
+      slidesPerView: 3,
+      spaceBetween: 40
+    }
+    // لو حبيت تضيف 1400+ ممكن تزود هنا
+  }
 });
+
 
 
   AOS.init({

@@ -215,10 +215,7 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(0,0,0,0.2);
 }
-
-
-
-
+/*two flows  */
 .how-it-works-container {
   background-color: #fff;
   padding: 35px 20px;
@@ -300,6 +297,8 @@ body {
   font-size: 16px;
   line-height: 1.4;
 }
+
+/* services */
 .services-section {
   background: linear-gradient(113.68deg, #10715D 37.98%, #2F8775 67.66%);
 }
@@ -605,7 +604,7 @@ body {
 }
 .values-title {
   font-family: Poppins, sans-serif;
-  font-size: 36px;
+  font-size: 28px;
   font-weight: 700;
   line-height: normal;
   color: #FFF;
@@ -753,6 +752,7 @@ body {
   border-radius: 16px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
+/* faq */
 .faq-section {
   background: linear-gradient(180deg, #28433E 0%, #166E5E 100%);
 }
@@ -1272,12 +1272,123 @@ body {
     width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center; /* يخلي العناصر في النص */
+    align-items: center;
   }
   #mainNav .nav-item {
-    width: 100%; /* يخلي الزرار login و اللغات ياخدو عرض مناسب */
+    width: 100%; 
   }
   #mainNav .btn-login {
-    width: 75%; /* يخلي زرار login centered مش ماخد الشاشة كلها */
+    width: 75%; 
+  }
+}
+@media (max-width: 1366px) and (min-width: 1025px),
+       (max-width: 1180px),
+       (max-width: 1024px) {
+  .how-it-works-container .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+/* للتابلت: كل 2 في الصف */
+@media (max-width: 1024px) and (min-width: 768px) {
+  #services .row > [class*="col-"] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+/* للموبايل: كل عنصر في صف لوحده */
+@media (max-width: 767px) {
+  #services .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+/* نخلي السلايد يوسّط الكارد ويمنع تغييرات مفاجئة */
+.myPartnersSwiper .swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* نثبّت مقاس الكارد في المقاسات اللي انت مركز عليها */
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .partner-card {
+    width: 384px !important;   /* نفس عرض الدسكتوب */
+    height: 310px !important;  /* نفس الارتفاع */
+  }
+  .swiper-slide-active .partner-card {
+    width: 403px !important;
+    height: 337px !important;
+  }
+}
+
+/* تأكد إن مفيش قواعد بتخلي الكارد full-width في المقاسات دي */
+@media (max-width: 1366px) {
+  .partner-card {
+    max-width: none !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1366px) {
+  .hero {
+    position: relative;
+    min-height: 100vh; /* الطول كله */
+  }
+
+  .hero-content {
+    position: absolute;
+    top: 40%; 
+    left: 50%;
+    transform: translate(-50%, -50%); /* يظبطه في النص تمام */
+    text-align: center;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1180px) {
+  .early-access {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+  }
+
+  .ywmina-image {
+    display: block !important;
+  }
+
+  .early-access-form {
+    max-width: 500px !important;
+    margin: 0 !important;
+  }
+}
+@media (max-width: 820px) {
+  .ywmina-image {
+    display: none;
+  }
+}
+/* Mobile phones */
+@media (max-width: 414px) { /* iPhone Plus, large phones */
+  .partners-section .partner-text {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 375px) { /* iPhone X/11/12/13/14 */
+  .partners-section .partner-text {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) { /* common Android phones */
+  .partners-section .partner-text {
+    font-size: 16px;
+  }
+}
+@media (max-width :1044){
+  .text_content{
+    align-items: center;
   }
 }
