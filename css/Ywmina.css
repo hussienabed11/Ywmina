@@ -375,13 +375,11 @@ body {
 
 
 /* Section: Custom Image */
-
 .custom-img {
-  width: 100%;
-  height: auto;
-  max-height: 400px;   
-  object-fit: cover;
-  border-radius: 8px;
+width: 568px;
+height: 600px;
+flex-shrink: 0;
+background: linear-gradient(0deg, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.00) 100%);
 }
 .image-caption {
   position: absolute;
@@ -488,8 +486,7 @@ body {
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.20);
   backdrop-filter: blur(6px);
   height: 100%;
-  position: relative;
-  top: 40px;
+ 
 }
 .feature-header {
   display: flex;
@@ -534,7 +531,6 @@ body {
 /* Section: Ywmina */
 .ywmina-section {
   background: var(--foundation-green-light-hover, #EAF6F3);
-  padding-top: 60px;
   padding-bottom: 60px;
 }
 .ywmina-title {
