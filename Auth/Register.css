@@ -1,5 +1,5 @@
 .form-title {
-  color: #14573A; /* Foundation-primary-Normal */
+  color: #14573A;
   font-family: Poppins, sans-serif;
   font-size: 34px;
   font-style: normal;
@@ -8,9 +8,7 @@
   margin-bottom: 10px;
 }
 .forget{
-  color: var(--gray, #627085);
-
-/* Body Base */
+color: var(--gray, #627085);
 font-family: Poppins;
 font-size: 16px;
 font-style: normal;
@@ -18,12 +16,12 @@ font-weight: 400;
 line-height: normal;
 }
 .form-subtitle {
-  color: #627085; /* gray */
+  color: #627085; 
   font-family: Poppins, sans-serif;
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
-  line-height: 170%; /* 27.2px */
+  line-height: 170%;
   margin-bottom: 30px;
 }
 
@@ -63,7 +61,6 @@ line-height: normal;
   outline: none;
   resize: none;
 }
-/* Button */
 .btn.confirm {
   display: flex;
   align-items: center;
@@ -146,7 +143,7 @@ line-height: normal;
     font-family: Tajawal, sans-serif;
     font-size: 18px;
     font-weight: 400;
-    line-height: 150%; /* 27px */
+    line-height: 150%; 
     text-align: center;
   }
 
@@ -191,23 +188,22 @@ line-height: normal;
 }
 
 .upload-text .click-upload {
-  color: #009883; /* foundation-green-normal-hover */
+  color: #009883; 
   font-weight: 400;
 }
 
 .upload-text .drag-drop {
-  color: #525252; /* Neutral-500 */
+  color: #525252;
   font-weight: 400;
 }
 
 .upload-info {
   margin-top: 8px;
-  color: #A3A3A3; /* Neutral-300 */
+  color: #A3A3A3; 
   font-family: Poppins, sans-serif;
   font-size: 12px;
   font-weight: 400;
 }
-    /* Success Icon Container */
     .success-icon {
       border-radius: 28px;
       border: 8px solid #ECFDF3;
@@ -220,7 +216,6 @@ line-height: normal;
       margin: 0 auto 16px;
     }
 
-    /* Heading */
     .popup-title {
       color: #16A34A;
       font-family: Poppins, sans-serif;
@@ -229,7 +224,6 @@ line-height: normal;
       margin-bottom: 12px;
     }
 
-    /* Paragraphs */
     .popup-text {
       color: #627085;
       font-family: Poppins, sans-serif;
@@ -238,7 +232,6 @@ line-height: normal;
       margin-bottom: 16px;
     }
 
-    /* Next Step */
     .next-step {
       display: flex;
       align-items: center;
@@ -250,7 +243,7 @@ line-height: normal;
       margin: 16px 0;
     }
 
-    /* Button */
+
     .popup-btn {
       color: #FFF;
       font-family: Poppins, sans-serif;
@@ -266,7 +259,6 @@ line-height: normal;
   a{
       text-decoration: none;
      }
-      /* container: left fixed image, right inline-flex form */
   .page-wrapper {
     display: flex;
     flex-wrap: nowrap;
@@ -275,7 +267,6 @@ line-height: normal;
     min-height: 100vh;
   }
 
-  /* LEFT IMAGE: exactly as you gave */
   .left-image {
     width: 649px;
     height: 100vh;
@@ -336,7 +327,7 @@ line-height: normal;
   margin: 0;
   color: #fff;
 }
-  /* RIGHT FORM SIDE: inline-flex + exact dimensions */
+
   .form-side {
     display: inline-flex; 
     width: 1440px;
@@ -349,13 +340,12 @@ line-height: normal;
     box-sizing: border-box;
   }
 
-  /* inner wrapper to constrain form */
+
   .form-inner {
     width: 100%;
     max-width: 1100px; 
   }
 
-  /* Basic form layout */
   .details-form {
     display: flex;
     flex-direction: column;
@@ -392,31 +382,6 @@ line-height: normal;
   }
 
   textarea { resize: vertical; min-height: 100px; }
-
-  /* Upload styles (as you defined) */
-  .upload-group { display: flex; flex-direction: column; gap: 8px; }
-  .upload-label {
-    display: block;
-    border: 2px dashed #A3A3A3;
-    border-radius: 8px;
-    padding: 22px;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color .2s ease, background .2s ease;
-    background: rgba(255,255,255,0.0);
-  }
-  .upload-label.dragover { border-color: #009883; background: rgba(0,152,131,0.03); }
-
-  .upload-box { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .upload-icon svg { display: block; }
-  .upload-text { font-family: Poppins, sans-serif; font-size: 14px; margin: 0; }
-  .upload-text .click-upload { color: #009883; font-weight: 400; }
-  .upload-text .drag-drop { color: #525252; }
-  .upload-info { color: #A3A3A3; font-size: 12px; margin: 0; }
-
-  .file-name { font-size: 13px; color: #45556C; }
-
-  /* Create Account button (from your figma) */
   .create-account-btn {
     color: #fff;
     text-align: right;
@@ -437,7 +402,6 @@ line-height: normal;
     margin-top: 8px;
   }
 
-  /* Login text */
   .login-text {
     margin-top: 12px;
     color: #45556C;
@@ -477,7 +441,6 @@ line-height: normal;
 .back-home-btn:hover {
   background: rgba(178, 255, 186, 0.9);
 }
-  /* Responsive fallback: if viewport is smaller than combined width, allow stacking */
   @media (max-width: 1400px) {
     .page-wrapper { flex-direction: column; }
     .left-image {
@@ -522,7 +485,6 @@ line-height: normal;
     flex-direction: column;
   }
 }
-
 @media (max-width: 768px) {
   body {
     height: 1100px;

@@ -1109,7 +1109,6 @@ background: linear-gradient(0deg, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.00) 10
   margin-bottom: 20px;
 }
 }
-
 @media (max-width: 768px) {
   .early-access-form input {
     width: 60% !important; 
