@@ -17,7 +17,8 @@
 </head>
 <body>
 <div class="page-wrapper">
-  <!-- Left image -->
+    
+  <!-- Left image (gradient + image) -->
  <div class="left-image">
   <div class="overlay-content">
     <h3 class="why-title">Why YWMINA</h3>
@@ -44,216 +45,46 @@
     </div>
   </div>
 </div>
-  <!-- Right form side -->
-     <a href="../index.html" class="back-home-btn">
+
+  <!-- Right form area -->
+  <a href="../index.html" class="back-home-btn">
     Back Home
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
       <path fill-rule="evenodd" clip-rule="evenodd" d="M13.5583 5.53405C13.1393 5.13191 12.5811 4.90736 12.0003 4.90736C11.4196 4.90736 10.8613 5.13191 10.4423 5.53405L5.81631 9.97405C5.70302 10.0829 5.62676 10.2245 5.59831 10.379C5.04345 13.4005 5.00254 16.494 5.47731 19.529L5.58931 20.25H8.56631V14.039C8.56631 13.8401 8.64532 13.6494 8.78598 13.5087C8.92663 13.3681 9.11739 13.289 9.31631 13.289H14.6843C14.8832 13.289 15.074 13.3681 15.2146 13.5087C15.3553 13.6494 15.4343 13.8401 15.4343 14.039V20.25H18.4113L18.5233 19.53C18.9985 16.4947 18.9579 13.4009 18.4033 10.379C18.3746 10.2244 18.298 10.0827 18.1843 9.97405L13.5583 5.53405ZM9.40431 4.45205C10.1026 3.78221 11.0327 3.4082 12.0003 3.4082C12.9679 3.4082 13.898 3.78221 14.5963 4.45205L19.2233 8.89205C19.5633 9.21805 19.7933 9.64405 19.8783 10.108C20.4616 13.2958 20.5045 16.559 20.0053 19.761L19.8253 20.918C19.7898 21.1502 19.6722 21.3619 19.4938 21.5146C19.3154 21.6673 19.0881 21.7508 18.8533 21.75H14.6843C14.4854 21.75 14.2946 21.671 14.154 21.5304C14.0133 21.3897 13.9343 21.199 13.9343 21V14.789H10.0663V21C10.0663 21.199 9.98729 21.3897 9.84664 21.5304C9.70598 21.671 9.51522 21.75 9.31631 21.75H5.14731C4.91249 21.7508 4.68519 21.6673 4.5068 21.5146C4.3284 21.3619 4.21077 21.1502 4.17531 20.918L3.99531 19.761C3.49612 16.559 3.53905 13.2958 4.12231 10.108C4.20731 9.64405 4.43731 9.21805 4.77731 8.89105L9.40431 4.45205Z" fill="#34564F"/>
     </svg>
   </a>
+
   <div class="form-side">
+    
     <div class="form-inner">
-      <form class="details-form">
-        <h2 class="form-title">Welcome Back</h2>
-        <p class="form-subtitle">
-          Log in to continue hiring smarter or managing your referrals.
-        </p>
-
-        <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="text" id="email" name="email" required />
+        <form class="details-form">
+          <h2 class="form-title">Welcome Back</h2>
+            <p class="form-subtitle">
+              Your journey starts here. Log in to hire smarter, grow your network, and unlock opportunities.
+            </p>
+        <!-- Company details -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="companyName">Email Address</label>
+            <input type="text" id="companyName" name="companyName" required />
+          </div>
+          <div class="form-group">
+            <label for="companyName">Password *</label> 
+            <input type="text" id="companyName" name="companyName" required />
+          </div>
+          <a class="forget" href="">Forgot your password?</a>
         </div>
-
-        <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" required />
-        </div>
-
+        <!-- Create Account button -->
         <button type="submit" class="create-account-btn">Login</button>
-        <p class="login-text">Don’t have an account? <a href="Register.html">Register</a></p>
+
+        <p class="login-text">Don’t have an account? <br>  <a href="Register.html">Register as Company</a> <br><a href="Agent.html">Register as Agent</a></p>
       </form>
     </div>
   </div>
 </div>
 
-<style>
-  body, html {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    overflow: hidden; 
-  }
-
-  .page-wrapper {
-    display: flex;
-    width: 100%;
-    height: 100vh; 
-  }
 
 
-.left-image {
-  width: 649px;                 
-  height: 100vh;               
-  flex-shrink: 0;
-  background: 
-    linear-gradient(
-      180deg, 
-      rgba(5, 84, 50, 0.70) 0.02%, 
-      rgba(4, 18, 15, 0.70) 78.46%
-    ),
-    url('authimg.png');       
-  background-size: cover;      
-  background-position: center;  
-  background-repeat: no-repeat;
-}
-.left-image {
-  width: 649px;                 
-  height: 100vh;                
-  flex-shrink: 0;
-  background: 
-    linear-gradient(
-      180deg, 
-      rgba(5, 84, 50, 0.70) 0.02%, 
-      rgba(4, 18, 15, 0.70) 78.46%
-    ),
-    url('authimg.png');
-  background-size: cover;       
-  background-position: center;  
-  background-repeat: no-repeat;
-  position: relative; 
-}
-
-.overlay-content {
-  position: absolute;
-  bottom: 30px;
-  left: 20px;
-  right: 20px;
-  color: #fff;
-  font-family: Poppins, sans-serif;
-}
-
-.why-title {
-  font-size: 20px;
-  font-weight: 700;
-  margin-bottom: 16px;
-}
-
-.feature {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.feature p {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 170%;
-  margin: 0;
-  color: #fff;
-}
-
-
-  .form-side {
-    flex: 1;
-    display: flex;
-    justify-content: center; 
-    align-items: center; 
-    background: #fff;
-
-  }
-
-  .form-inner {
-    width: 70%;
-  }
-
-  .details-form {
-    
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    font-family: Poppins, sans-serif;
-  }
-
-  .form-title {
-    color: #14573A;
-    font-size: 36px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  .form-subtitle {
-    color: #627085;
-    font-size: 16px;
-    line-height: 170%;
-    margin-bottom: 24px;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-  }
-
-  input {
-    padding: 24px 24px;
-    border: 1px solid #E5E7EB;
-    border-radius: 8px;
-    font-size: 14px;
-  }
-
-  .create-account-btn {
-    margin-top: 10px;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background: #14573A;
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .login-text {
-    margin-top: 12px;
-    text-align: center;
-    font-size: 16px;
-    color: #45556C;
-  }
-
-  .login-text a {
-    color: #16A34A;
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-
-.back-home-btn {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 4px;
-  background: rgba(178, 255, 186, 0.70);
-  font-size: 14px;
-  font-weight: 500;
-  color: #34564F;
-  text-decoration: none;
-  transition: background 0.2s ease-in-out;
-}
-
-.back-home-btn:hover {
-  background: rgba(178, 255, 186, 0.9);
-}
-@media (max-width: 768px) {
-  .left-image {
-    display: none !important;
-  }
-}
-
-</style>
 
 
 
