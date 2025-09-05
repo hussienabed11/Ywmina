@@ -1,7 +1,7 @@
-      const toggleBtn = document.getElementById("langToggle");
-      const menu = document.getElementById("langMenu");
-    const options = document.querySelectorAll(".lang-option");  
-   document.addEventListener("DOMContentLoaded", function () {
+const toggleBtn = document.getElementById("langToggle");
+const menu = document.getElementById("langMenu");
+const options = document.querySelectorAll(".lang-option");  
+document.addEventListener("DOMContentLoaded", function () {
   function setupDropdown(toggleId, menuId) {
     const langToggle = document.getElementById(toggleId);
     const langMenu = document.getElementById(menuId);
@@ -58,6 +58,7 @@ const swiper = new Swiper(".myPartnersSwiper", {
 
   }
 });
+// anmiate
   AOS.init({
   duration: 1500, 
   easing: 'ease-in-out', 
@@ -66,9 +67,78 @@ const swiper = new Swiper(".myPartnersSwiper", {
   mirror: false,
 });
   function scrollToTop() {
-    window.scrollTo({
+    window.scrollTo({ 
       top: 0,
       behavior: 'smooth' 
     });
   }
-  
+    document.addEventListener("DOMContentLoaded", function () {
+    const btnOffshore = document.querySelector(".btn-circle-1");
+    const btnHiring = document.querySelector(".btn-circle-2");
+
+    const offshoreCards = document.getElementById("offshore-cards");
+    const hiringCards = document.getElementById("hiring-cards");
+
+    function showSection(sectionToShow, sectionToHide, activeBtn, inactiveBtn) {
+      sectionToHide.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+      sectionToHide.style.opacity = "0";
+      sectionToHide.style.transform = "scale(0.9)";
+
+      setTimeout(() => {
+        sectionToHide.classList.add("d-none");
+        sectionToShow.classList.remove("d-none");
+        sectionToShow.style.transition = "none"; 
+        sectionToShow.style.opacity = "0";
+        sectionToShow.style.transform = "scale(0.9)";
+        setTimeout(() => {
+          sectionToShow.style.transition =
+            "opacity 0.8s ease, transform 0.8s ease";
+          sectionToShow.style.opacity = "1";
+          sectionToShow.style.transform = "scale(1)";
+        }, 50);
+        activeBtn.classList.add("active");
+        inactiveBtn.classList.remove("active");
+        AOS.refreshHard();
+      }, 400);
+    }
+
+    btnOffshore.addEventListener("click", () => {
+      showSection(offshoreCards, hiringCards, btnOffshore, btnHiring);
+    });
+
+    btnHiring.addEventListener("click", () => {
+      showSection(hiringCards, offshoreCards, btnHiring, btnOffshore);
+    });
+    offshoreCards.classList.remove("d-none");
+    offshoreCards.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+    offshoreCards.style.opacity = "1";
+    offshoreCards.style.transform = "scale(1)";
+    btnOffshore.classList.add("active");
+  });
+document.addEventListener("DOMContentLoaded", function () {
+  const btnOffshore = document.querySelector(".btn-circle-1");
+  const btnHiring = document.querySelector(".btn-circle-2");
+
+  const offshoreCards = document.getElementById("offshore-cards");
+  const hiringCards = document.getElementById("hiring-cards");
+
+  function showOffshore() {
+    offshoreCards.classList.remove("d-none");
+    hiringCards.classList.add("d-none");
+    btnOffshore.classList.add("active");
+    btnHiring.classList.remove("active");
+  }
+
+  function showHiring() {
+    hiringCards.classList.remove("d-none");
+    offshoreCards.classList.add("d-none");
+    btnHiring.classList.add("active");
+    btnOffshore.classList.remove("active");
+  }
+
+  btnOffshore.addEventListener("click", showOffshore);
+  btnHiring.addEventListener("click", showHiring);
+  showOffshore();
+});
+
+

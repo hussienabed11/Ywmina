@@ -464,12 +464,12 @@
       offshore team.
     </p>
 <div class="btn-circle-wrapper d-flex justify-content-center gap-2 mb-5">
-  <button class="btn-circle btn-circle-1">Offshore Operation</button>
-  <button class="btn-circle btn-circle-2">Hiring Journey</button>
+  <button class="btn-circle btn-circle-1"id="btn-offshore">Offshore Operation</button>
+  <button class="btn-circle btn-circle-2"id="btn-hiring">Hiring Journey</button>
 </div>
 
-    <div class="row g-4 justify-content-center">
-      <div data-aos="zoom-in" class="col-12 col-md-6">
+    <div class="row g-4 justify-content-center" id="offshore-cards">
+      <div data-aos="zoom-in" class="col-12 col-md-6"id="offshore-card-1">
         <div class="card-custom d-flex flex-column flex-md-row align-items-center gap-3 p-4">
           <div class="icon-wrapper mb-3 mb-md-0">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
@@ -496,7 +496,7 @@
           </div>
         </div>
       </div>
-      <div data-aos="zoom-in" class="col-12 col-md-6">
+      <div data-aos="zoom-in" class="col-12 col-md-6"id="offshore-card-2">
         <div class="card-custom d-flex flex-column flex-md-row align-items-center gap-3 p-4">
           <div class="icon-wrapper mb-3 mb-md-0"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"
               viewBox="0 0 28 28" fill="none">
@@ -522,7 +522,7 @@
           </div>
         </div>
       </div>
-      <div data-aos="zoom-in" class="col-12 col-md-6">
+      <div data-aos="zoom-in" class="col-12 col-md-6"id="offshore-card-3">
         <div class="card-custom d-flex flex-column flex-md-row align-items-center gap-3 p-4">
           <div class="icon-wrapper mb-3 mb-md-0"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"
               viewBox="0 0 28 28" fill="none">
@@ -543,7 +543,7 @@
           </div>
         </div>
       </div>
-      <div data-aos="zoom-in" class="col-12 col-md-6">
+      <div data-aos="zoom-in" class="col-12 col-md-6"id="offshore-card-4">
         <div class="card-custom d-flex flex-column flex-md-row align-items-center gap-3 p-4">
           <div class="icon-wrapper mb-3 mb-md-0"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"
               viewBox="0 0 28 28" fill="none">
@@ -571,7 +571,53 @@
         </div>
       </div>
     </div>
-
+    <div class="cards-container"  id="hiring-cards" >
+      <!-- Card 1 -->
+      <div data-aos="zoom-in"class="custom-card" id="hiring-card-1">
+        <div class="icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 4 3" fill="none">
+            <path d="M1.66667 1.66667H1.68" stroke="#12A994" stroke-width="2.66667" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="card-title">Share Preferences</h3>
+        <p class="card-text">Tell us the role, skills, and experience you're looking for.</p>
+      </div>
+      <!-- Card 2 -->
+      <div data-aos="zoom-in"class="custom-card" id="hiring-card-2">
+        <div class="icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 4 3" fill="none">
+            <path d="M1.66667 1.66667H1.68" stroke="#12A994" stroke-width="2.66667" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="card-title">Receive Vetted Referrals</h3>
+        <p class="card-text">Get a shortlist of top candidates from our global talent pool.</p>
+      </div>
+      <!-- Card 3 -->
+      <div data-aos="zoom-in"class="custom-card" id="hiring-card-3">
+        <div class="icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 4 3" fill="none">
+            <path d="M1.66667 1.66667H1.68" stroke="#12A994" stroke-width="2.66667" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="card-title">Interview & Hire</h3>
+        <p class="card-text">Conduct interviews and select the perfect fit for your team.</p>
+      </div>
+      <!-- Card 4 -->
+      <div data-aos="zoom-in" class="custom-card" id="hiring-card-4">
+        <div class="icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 4 3" fill="none">
+            <path d="M1.66667 1.66667H1.68" stroke="#12A994" stroke-width="2.66667" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="card-title">Pay on Success</h3>
+        <p class="card-text">No upfront costs. You only pay when
+          you make a successful hire.</p>
+      </div>
+    </div>
     <div class="text-center mt-5">
       <h2 class="section-subtitle">Start Smart. Scale Big.</h2>
       <p class="section-paragraph mb-4">Ready to build your dream team? Let's get started.</p>
@@ -616,7 +662,7 @@
           We quickly connected with recruiters who understood our needs perfectly.
         </p>
         <div class="partner-footer d-flex align-items-center">
-          <img src="images/Clients/C3.png" alt="Anna" class="partner-img" />
+          <img src="images/Clients/C2.png" alt="Anna" class="partner-img" />
           <div class="text-start ms-3">
             <h6 class="partner-name">Laura Schmidt</h6>
             <p class="partner-role">Talent Acquisition Lead</p>
@@ -646,14 +692,13 @@
       <div class="partner-card">
         <img src="images/msg2.svg" alt="msg" class="msg-icon" />
         <p class="partner-text">
-          As a freelance recruiter, I value transparency. 
-          The platform’s reward system and clear communication gave me confidence in every project.
+The platform made hiring seamless. We quickly found multilingual agents who perfectly matched our requirements and delivered results.
         </p>
         <div class="partner-footer d-flex align-items-center">
-          <img src="images/Clients/C1.jpg" alt="Anna" class="partner-img" />
+          <img src="images/Clients/c4.png" alt="Anna" class="partner-img" />
           <div class="text-start ms-3">
-            <h6 class="partner-name">Sophia Lee</h6>
-            <p class="partner-role">Freelance Recruiter</p>
+            <h6 class="partner-name">Esther Howard</h6>
+            <p class="partner-role">Talent Acquisition Lead</p>
           </div>
         </div>
       </div>
@@ -663,14 +708,26 @@
       <div class="partner-card">
         <img src="images/msg2.svg" alt="msg" class="msg-icon" />
         <p class="partner-text">
-          Our company was expanding to new markets, and this platform made it possible to hire 
-          skilled bilingual candidates quickly and effectively.
-        </p>
+Working as an agent has never been easier. I can focus on referrals while the system matches me with the right companies.        </p>
         <div class="partner-footer d-flex align-items-center">
-          <img src="images/Clients/C2.png" alt="Anna" class="partner-img" />
+          <img src="images/Clients/C5.png" alt="Anna" class="partner-img" />
           <div class="text-start ms-3">
-            <h6 class="partner-name">Daniel Rossi</h6>
-            <p class="partner-role">CEO, GlobalTech</p>
+            <h6 class="partner-name">Jenny Wilson</h6>
+            <p class="partner-role">HR Manager</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 6 -->
+    <div class="swiper-slide">
+      <div class="partner-card">
+        <img src="images/msg2.svg" alt="msg" class="msg-icon" />
+        <p class="partner-text">
+We scaled our team faster than expected. The process was simple, transparent, and gave us access to qualified talent instantly.        <div class="partner-footer d-flex align-items-center">
+          <img src="images/Clients/C5.png" alt="Anna" class="partner-img" />
+          <div class="text-start ms-3">
+            <h6 class="partner-name">Theresa Webb</h6>
+            <p class="partner-role">Independent Recruitment</p>
           </div>
         </div>
       </div>
