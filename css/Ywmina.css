@@ -1630,6 +1630,7 @@ textarea {
   .partners-section .partner-text {
     font-size: 16px;
   }
+
 }
 
 @media (max-width: 360px) {
@@ -1736,6 +1737,7 @@ textarea {
     text-align: center;
 
   }
+
 }
 
 .card-custom {
@@ -1822,8 +1824,22 @@ a {
   .btn-circle {
     height: 50px;
     padding: 0 15px;
-    font-size: 14px;/
+    font-size: 14px;
   }
+  .section-subtitle {
+  font-family: Poppins, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: normal;
+  color: var(--foundation-green-dark-active, #34564F);
+
+}
+.card-paragraph{
+  font-size: 16px;
+}
+.section-paragraph{
+  font-size: 16px;
+}
 }
 
 .cards-container {
@@ -1869,7 +1885,6 @@ a {
 
 /* Icon Wrapper */
 .icon-wrapper {
-
   border-radius: 8px;
   border: 1px solid rgba(0, 187, 167, 0.20);
   background: rgba(0, 187, 167, 0.10);
@@ -1880,7 +1895,7 @@ a {
 .card-title {
   color: var(--foundation-green-dark-active, #34564F);
   font-family: Poppins, sans-serif;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   margin-bottom: 10px;
 }
@@ -1889,7 +1904,7 @@ a {
 .card-text {
   color: #99A1AF;
   font-family: Poppins, sans-serif;
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 400;
   line-height: normal;
 }
