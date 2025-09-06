@@ -142,3 +142,63 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+ const form = document.getElementById("contactForm");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    let isValid = true;
+
+    // Reset كل رسائل الأخطاء
+    document.querySelectorAll(".error-text").forEach(el => el.textContent = "");
+
+    // Full Name
+    const name = document.getElementById("fullName");
+    if (name.value.trim().length < 3) {
+      name.nextElementSibling.textContent = "Name must be at least 3 characters.";
+      isValid = false;
+    }
+
+    // Email
+    const email = document.getElementById("email");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value)) {
+      email.nextElementSibling.textContent = "Please enter a valid email.";
+      isValid = false;
+    }
+
+    // Phone
+    const phone = document.getElementById("phone");
+    const phonePattern = /^[0-9]{10,15}$/;
+    if (!phonePattern.test(phone.value)) {
+      phone.nextElementSibling.textContent = "Phone number must be 10-15 digits.";
+      isValid = false;
+    }
+
+    // Date
+    const date = document.getElementById("date");
+    if (!date.value) {
+      date.parentElement.nextElementSibling.textContent = "Please select a date.";
+      isValid = false;
+    }
+
+    // Role
+    const role = document.getElementById("role");
+    if (!role.value) {
+      role.nextElementSibling.textContent = "Please select a role.";
+      isValid = false;
+    }
+
+    // Message
+    const message = document.getElementById("message");
+    if (message.value.trim().length < 10) {
+      message.nextElementSibling.textContent = "Message must be at least 10 characters.";
+      isValid = false;
+    }
+
+    // لو كله صح
+    if (isValid) {
+      alert("Form submitted successfully!");
+      form.reset();
+    }
+  });
+  

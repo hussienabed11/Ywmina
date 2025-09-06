@@ -744,38 +744,47 @@ We scaled our team faster than expected. The process was simple, transparent, an
     <h5 class="contact-title mb-3">CONTACT US</h5>
     <h2 class="contact-title-2 fw-bold mb-4">Let's Talk</h2>
 
-    <form>
+    <form id="contactForm" novalidate>
       <div class="row mb-4">
         <div class="col-md-6 mb-3 mb-md-0">
-          <input placeholder="Full Name" class="form-control custom-input" type="text">
+          <input id="fullName" placeholder="Full Name" class="form-control custom-input" type="text">
+          <small class="error-text text-danger"></small>
         </div>
         <div class="col-md-6">
-          <input placeholder="Email" class="form-control custom-input" type="email">
+          <input id="email" placeholder="Email" class="form-control custom-input" type="email">
+          <small class="error-text text-danger"></small>
         </div>
       </div>
 
       <div class="row mb-4">
         <div class="col-md-6 mb-3 mb-md-0">
-          <input placeholder="Phone Number" class="form-control custom-input" type="tel">
+          <input id="phone" placeholder="Phone Number" class="form-control custom-input" type="tel">
+          <small class="error-text text-danger"></small>
         </div>
         <div class="col-md-6">
           <div class="date-box d-flex align-items-center">
-            <input type="text" class="form-control custom-input" placeholder="Select Date" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'">
+            <input id="date" type="text" class="form-control custom-input" placeholder="Select Date"
+                   onfocus="this.type='date'" 
+                   onblur="if(!this.value)this.type='text'">
             <i class="bi bi-calendar calendar-icon"></i>
           </div>
+          <small class="error-text text-danger"></small>
         </div>
       </div>
 
       <div class="mb-4">
         <label class="form-label">Role</label>
-        <select class="form-select custom-input">
-          <option selected>Company</option>
-          <option value="1">Agent</option>
+        <select id="role" class="form-select custom-input">
+          <option value="">Choose...</option>
+          <option value="Company">Company</option>
+          <option value="Agent">Agent</option>
         </select>
+        <small class="error-text text-danger"></small>
       </div>
 
       <div class="mb-4">
-        <textarea placeholder="Write Message ..." rows="5" class="form-control custom-input"></textarea>
+        <textarea id="message" placeholder="Write Message ..." rows="5" class="form-control custom-input"></textarea>
+        <small class="error-text text-danger"></small>
       </div>
 
       <div class="col-12">
@@ -941,6 +950,7 @@ We scaled our team faster than expected. The process was simple, transparent, an
 
 </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
