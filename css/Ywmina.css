@@ -344,7 +344,7 @@ body {
   position: absolute;
   left: -40px;
   top: 0;
-  background-color: #73C0B0;
+  background: #D1FAE5;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1849,6 +1849,7 @@ a {
   /* Desktop */
   margin: 20px auto;
   max-width: 1200px;
+  
 }
 
 /* Tablet */
@@ -1883,11 +1884,14 @@ a {
 }
 
 /* Icon Wrapper */
-.icon-wrapper {
+.icon-wrapper2 {
   border-radius: 8px;
   border: 1px solid rgba(0, 187, 167, 0.20);
   background: rgba(0, 187, 167, 0.10);
-  padding: 12px;
+  padding: 5px ;
+  max-width: 20%;
+  margin: auto;
+  margin-bottom: 12px;
 }
 
 /* Title */

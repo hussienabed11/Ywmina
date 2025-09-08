@@ -490,3 +490,9 @@ line-height: normal;
     height: 1100px;
   }
 }
+  .error-text {
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+    display: block;
+  }

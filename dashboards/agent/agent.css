@@ -262,3 +262,146 @@ input, select {
     display: none;
   }
 }
+.voice-intro .voice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.voice-title {
+  color: #28433E; /* Foundation-Green-Darker */
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: normal;
+  
+}
+
+.record-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* المسافة بين كلمة Record والاكون */
+  padding: 6px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #F1F9F7; /* Foundation-Green-Light */
+  background: #569084; /* Foundation-Green-Dark */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.voice-desc {
+  color: #627085; /* gray */
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 6px;
+  text-align: left;
+}
+.notes-textarea {
+display: flex;
+height: 221px;
+padding: 12px 20px;
+flex-direction: column;
+align-items: flex-start;
+gap: 10px;
+align-self: stretch;
+border-radius: 8px;
+border: 1px solid var(--Light-Version-Surface-Border, #E1E1E1);
+background: #F2FBFA;
+}
+
+.upload-cv-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  height: 120px;
+  padding: 20px 132px;
+  border-radius: 12px;
+  background: var(--foundation-green-light-active, #D4EBE7);
+  cursor: pointer;
+}
+
+.upload-cv-label img {
+  display: block;
+  margin: 0 auto;
+}
+
+.upload-cv-label span {
+  color: var(--gray, #627085);
+  font-family: "DM Sans";
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.upload-cv-input {
+  display: none;
+}
+.upload-cv-title {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--foundation-green-dark-active, #34564F);
+  font-family: "DM Sans";
+  font-size: 14px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: normal;
+  text-align: left;
+}
+
+.upload-cv-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  height: 120px;
+  padding: 20px 132px;
+  border-radius: 12px;
+  background: var(--foundation-green-light-active, #D4EBE7);
+  cursor: pointer;
+}
+
+.upload-cv-label img {
+  display: block;
+  margin: 0 auto;
+}
+
+.upload-cv-desc {
+color: var(--foundation-green-dark-active, #34564F);
+font-family: "DM Sans";
+font-size: 14px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+}
+
+.upload-cv-input {
+  display: none;
+}
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 150px;
+  height: 40px;
+  padding: 8px 32px 8px 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-top: auto; /* يضمن انه يكون في الاسفل */
+}
+.logout{
+  color: #FF1313;
+font-family: Poppins;
+font-size: 20px;
+font-style: normal;
+font-weight: 500;
+line-height: normal;
+
+}
