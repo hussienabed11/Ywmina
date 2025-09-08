@@ -101,64 +101,55 @@
     <div class="booking-wrapper">
       <div class="booking-left">
         <h3>Select Time Zone</h3>
-        <select>
-          <option>(GMT-05:00) Eastern Time - Auto-detect</option>
+        <select id="timeZone">
+          <option value="">(GMT-05:00) Eastern Time - Auto-detect</option>
         </select>
 
         <h3>Choose Date & Time</h3>
-        <input type="datetime-local">
+        <input type="datetime-local" id="dateTime">
+        <small class="error-text" id="dateTimeError"></small>
       </div>
 
       <div class="booking-right">
         <h3>Enter Details</h3>
-        <form>
+        <form id="bookingForm">
           <div class="form-group">
             <label>Full Name*</label>
-            <input type="text">
+            <input type="text" id="fullName">
+            <small class="error-text" id="fullNameError"></small>
           </div>
 
           <div class="form-group">
-            <label>Company Name* </label>
-            <input type="text">
+            <label>Company Name*</label>
+            <input type="text" id="companyName">
+            <small class="error-text" id="companyError"></small>
           </div>
 
           <div class="form-group">
-            <label>Industry* </label>
-            <input type="text">
+            <label>Industry*</label>
+            <input type="text" id="industry">
+            <small class="error-text" id="industryError"></small>
           </div>
 
           <div class="form-group">
             <label>Phone*</label>
-            <input type="text">
+            <input type="text" id="phone">
+            <small class="error-text" id="phoneError"></small>
           </div>
 
           <div class="form-group">
             <label>Email*</label>
-            <input type="text">
+            <input type="text" id="email">
+            <small class="error-text" id="emailError"></small>
           </div>
 
           <div class="form-group">
             <label>Notes (Optional)</label>
-            <textarea></textarea>
+            <textarea id="notes"></textarea>
           </div>
-        </form>
 
-        <div class="review-box">
-          <h3>Review & Confirm</h3>
-          <div class="review-item">
-            <span class="label">Date & Time:</span>
-            <span class="value">Oct 8, 2024 at 10:30 AM</span>
-          </div>
-          <div class="review-item">
-            <span class="label">Duration:</span>
-            <span class="value">30 minutes</span>
-          </div>
-          <div class="review-item">
-            <span class="label">Time Zone:</span>
-            <span class="value">Eastern Time</span>
-          </div>
-          <button>Confirm Booking</button>
-        </div>
+          <button type="submit">Confirm Booking</button>
+        </form>
       </div>
     </div>
   </div>
@@ -246,31 +237,24 @@
       <div class="col-md-4 mb-4">
         <h5 class="mb-4">Quick Links</h5>
         <ul class="list-unstyled">
-          <li class="mb-3"><a class="nav-link" href="#">Home</a></li>
-          <li class="mb-3"><a class="nav-link" href="#services">Services</a></li>
-          <li class="mb-3"><a class="nav-link" href="#What We Offer">What We Offer</a></li>
-          <li class="mb-3"><a class="nav-link" href="#Our_values">Our Values</a></li>
-          <li class="mb-3"><a class="nav-link" href="#Agent benefits">Agent benefits</a></li>
-          <li class="mb-3"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="mb-3"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="mb-3"><a class="nav-link" href="../index.html#services">Services</a></li>
+          <li class="mb-3"><a class="nav-link" href="../index.html#Agent benefits">Agent benefits</a></li>
+          <li class="mb-3"><a class="nav-link" href="../index.html#What We Offer">What We Offer</a></li>
+          <li class="mb-3"><a class="nav-link" href="../index.html#Our_values">Our Values</a></li>
+          <li class="mb-3"><a class="nav-link" href="../index.html#contact">Contact</a></li>
         </ul>
       </div>
 
       <!-- Contact Info -->
       <div class="col-md-4 mb-4">
         <h5 class="mb-4">Contact us</h5>
-        <div class="d-flex  mb-3">
-          <img src="../images/footer icons/loc icon.svg" alt="" class="me-3" style="width:20px;">
-          <span>Greyson Lane 6212-848 Palami</span>
-        </div>
+
         <div class="d-flex mb-3">
           <img src="../images/footer icons/mail.svg" alt="" class="me-3" style="width:20px;">
           <a href="https://www.ywmina.com" target="_blank" class="text-white text-decoration-none">
             www.Ywmina.com
           </a>
-        </div>
-        <div class="d-flex ">
-          <img src="../images/footer icons/phone.svg" alt="" class="me-3" style="width:20px;">
-          <span>(610) 945-7986</span>
         </div>
       </div>
 
@@ -281,7 +265,7 @@
 <div class="footer-bottom">
   <div class="container d-flex justify-content-between align-items-center flex-wrap">
     
-    <p class="m-0 small">© Copyright 2028, All Rights Reserved by Ywmina</p>
+    <p class="m-0 small">© Copyright 2028, All Rights Reserved by YWMINA</p>
     <div class="media-icons d-flex align-items-center gap-3">
       <img src="../images/media/Frame.svg" alt="">
       <img src="../images/media/Frame (1).svg" alt="">
@@ -296,6 +280,7 @@
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
   <script>
 document.addEventListener("DOMContentLoaded", function () {
   function setupDropdown(toggleId, menuId) {
@@ -346,7 +331,60 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   
-  
+  const form = document.getElementById("bookingForm");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    document.querySelectorAll(".error-text").forEach(el => el.textContent = "");
+
+    const fullName = document.getElementById("fullName");
+    if (fullName.value.trim() === "") {
+      document.getElementById("fullNameError").textContent = "Full Name is required.";
+      valid = false;
+    }
+
+    const companyName = document.getElementById("companyName");
+    if (companyName.value.trim() === "") {
+      document.getElementById("companyError").textContent = "Company Name is required.";
+      valid = false;
+    }
+
+    const industry = document.getElementById("industry");
+    if (industry.value.trim() === "") {
+      document.getElementById("industryError").textContent = "Industry is required.";
+      valid = false;
+    }
+
+    const phone = document.getElementById("phone");
+    const phonePattern = /^[0-9]{10,15}$/;
+    if (!phone.value.match(phonePattern)) {
+      document.getElementById("phoneError").textContent = "Phone must be 10-15 digits.";
+      valid = false;
+    }
+
+    const email = document.getElementById("email");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email.value.match(emailPattern)) {
+      document.getElementById("emailError").textContent = "Please enter a valid email.";
+      valid = false;
+    }
+
+    const dateTime = document.getElementById("dateTime");
+    if (!dateTime.value) {
+      document.getElementById("dateTimeError").textContent = "Please select date & time.";
+      valid = false;
+    }
+
+    if (valid) {
+      alert("Booking confirmed ");
+      form.reset();
+      document.getElementById("dateTime").value = "";
+      document.getElementById("timeZone").value = "";
+    }
+  });
 </script>
 </body>
 </html>
