@@ -1,0 +1,355 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.Extensions.Localization
+@using Ywmina.App
+@inject JsonLocalizationService L
+@{
+    ViewData["Title"] = L.GetValue("BookMeeting");
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="@L.GetValue("BookMeetingDescription")">
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- For Apple devices -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/Vector.png">
+
+    <!-- For multiple sizes -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/Vector.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/Vector.png">
+
+    <!-- Manifest (للـ PWA) -->
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="stylesheet" href="~/meet/meet.css">
+    <link rel="stylesheet" href="css/Ywmina.css">
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <nav class="navbar navbar-expand-xxl">
+            <div class="container-fluid">
+                <a href="/" class="navbar-brand logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="36" viewBox="0 0 35 36" fill="none">
+                        <path d="M32.6983 30.1406L26.546 15.2383C26.4324 14.9631 26.2396 14.7278 25.9921 14.5622C25.7447 14.3967 25.4536 14.3083 25.1559 14.3083C24.8582 14.3083 24.5671 14.3967 24.3197 14.5622C24.0722 14.7278 23.8794 14.9631 23.7658 15.2383L17.6135 30.1406C17.537 30.3234 17.4973 30.5194 17.4968 30.7176C17.4963 30.9157 17.535 31.1119 17.6106 31.2951C17.6862 31.4782 17.7972 31.6446 17.9373 31.7847C18.0773 31.9248 18.2437 32.0359 18.4269 32.1115C18.61 32.1871 18.8062 32.2257 19.0044 32.2253C19.2025 32.2248 19.3986 32.1852 19.5813 32.1087C19.7641 32.0322 19.9299 31.9204 20.0693 31.7796C20.2087 31.6388 20.319 31.4719 20.3937 31.2884L21.6467 28.2539H28.6651L29.9182 31.2884C30.0317 31.5637 30.2245 31.7991 30.4721 31.9647C30.7196 32.1304 31.0108 32.2188 31.3086 32.2188C31.5557 32.2186 31.799 32.1576 32.0169 32.041C32.2348 31.9245 32.4207 31.756 32.558 31.5506C32.6953 31.3451 32.7799 31.109 32.8043 30.8631C32.8286 30.6172 32.792 30.369 32.6977 30.1406H32.6983ZM22.8888 25.2461L25.1562 19.7534L27.4237 25.2461H22.8888ZM18.3094 23.9418C18.543 23.6191 18.639 23.2168 18.5764 22.8233C18.5137 22.4299 18.2974 22.0773 17.9751 21.8432C17.9614 21.8329 16.9497 21.0823 15.4807 19.469C18.1911 15.7995 19.7265 11.6248 20.3526 9.66016H22.5586C22.9575 9.66016 23.34 9.50171 23.622 9.21967C23.9041 8.93764 24.0625 8.55511 24.0625 8.15625C24.0625 7.75739 23.9041 7.37486 23.622 7.09283C23.34 6.81079 22.9575 6.65234 22.5586 6.65234H14.6289V5.28516C14.6289 4.8863 14.4705 4.50377 14.1884 4.22173C13.9064 3.9397 13.5239 3.78125 13.125 3.78125C12.7261 3.78125 12.3436 3.9397 12.0616 4.22173C11.7795 4.50377 11.6211 4.8863 11.6211 5.28516V6.65234H3.69141C3.29255 6.65234 2.91002 6.81079 2.62798 7.09283C2.34595 7.37486 2.1875 7.75739 2.1875 8.15625C2.1875 8.55511 2.34595 8.93764 2.62798 9.21967C2.91002 9.50171 3.29255 9.66016 3.69141 9.66016H17.1753C16.5245 11.5024 15.3262 14.4111 13.4982 17.0676C11.3511 14.2184 10.5533 12.3747 10.5472 12.3597C10.39 11.9964 10.0959 11.7097 9.72874 11.5619C9.36158 11.414 8.95092 11.4169 8.58584 11.5698C8.22076 11.7227 7.9307 12.0134 7.77856 12.3789C7.62642 12.7443 7.62447 13.1549 7.77314 13.5218C7.81279 13.6161 8.76777 15.8617 11.3866 19.2592C11.4495 19.3405 11.5117 19.4198 11.5739 19.4991C8.8915 22.5309 6.25967 24.4114 5.1584 25.0185C4.80822 25.2095 4.54825 25.5317 4.43569 25.9144C4.32314 26.2971 4.3672 26.7088 4.5582 27.059C4.7492 27.4092 5.07149 27.6691 5.45416 27.7817C5.83684 27.8942 6.24855 27.8502 6.59873 27.6592C6.74639 27.5785 9.921 25.821 13.5461 21.8083C15.0855 23.4544 16.1438 24.231 16.2073 24.2761C16.3673 24.3923 16.5486 24.4758 16.7408 24.5218C16.9331 24.5679 17.1326 24.5756 17.3278 24.5444C17.523 24.5133 17.7102 24.444 17.8787 24.3405C18.0471 24.237 18.1934 24.1013 18.3094 23.9411V23.9418Z" fill="#5AE0C5" />
+                    </svg>
+                    Ywmina
+                </a>
+                <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#SecondNav">
+                    <span class="fa fa-bars"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-center" id="SecondNav">
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#services">@L.GetValue("Services")</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#What We Offer">@L.GetValue("WhatWeOffer")</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#Our_values">@L.GetValue("OurValues")</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#Agent benefits">@L.GetValue("AgentBenefits")</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#contact">@L.GetValue("Contact")</a></li>
+                        <li class="nav-item d-lg-none">
+                            <a class="btn btn-login w-100 my-2" asp-controller="Auth" asp-action="Login">@L.GetValue("Login")</a>
+                        </li>
+                        <li class="nav-item d-lg-none">
+                            <div class="language-dropdown">
+                                <button class="lang-btn" id="langToggleMobile">
+                                    <img src="../images/material-symbols_language.svg" alt="@L.GetValue("ChangeLanguage")" />
+                                </button>
+                                <div class="lang-menu" id="langMenuMobile">
+                                    <a class="lang-option" asp-action="SetLanguage" asp-controller="Home"
+                                       asp-route-culture="en" asp-route-returnUrl="@Context.Request.Path">
+                                        <img src="https://flagcdn.com/us.svg" alt="English" class="flag"> English (US)
+                                    </a>
+
+                                    <a class="lang-option" asp-action="SetLanguage" asp-controller="Home"
+                                       asp-route-culture="de" asp-route-returnUrl="@Context.Request.Path">
+                                        <img src="https://flagcdn.com/de.svg" alt="Deutsch" class="flag"> Deutsch
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="d-none d-lg-flex align-items-center gap-3">
+                    <div class="language-dropdown">
+                        <button class="lang-btn" id="langToggle">
+                            <img src="../images/material-symbols_language.svg" alt="@L.GetValue("ChangeLanguage")" />
+                        </button>
+                        <div class="lang-menu" id="langMenu">
+                            <a class="lang-option" asp-action="SetLanguage" asp-controller="Home"
+                               asp-route-culture="en" asp-route-returnUrl="@Context.Request.Path">
+                                <img src="https://flagcdn.com/us.svg" alt="English" class="flag"> English (US)
+                            </a>
+
+                            <a class="lang-option" asp-action="SetLanguage" asp-controller="Home"
+                               asp-route-culture="de" asp-route-returnUrl="@Context.Request.Path">
+                                <img src="https://flagcdn.com/de.svg" alt="Deutsch" class="flag"> Deutsch
+                            </a>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-login" onclick="window.location.href='/Auth/Login'">
+                        @L.GetValue("Login")
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <h1 class="hero-title">@L.GetValue("BookMeeting")</h1>
+            <p class="hero-description">
+                @L.GetValue("BookMeetingDescription")
+            </p>
+
+            <div class="hero-buttons">
+                <button class="btn-book" onclick="document.getElementById('book').scrollIntoView({ behavior: 'smooth' })">
+                    @L.GetValue("BookConsultation")
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- scrollToTop Button -->
+    <button class="floating-btn" onclick="scrollToTop()" fdprocessedid="oidklb">
+        <img src="../images/ri_arrow-up-line.svg" alt="@L.GetValue("ScrollToTop")">
+    </button>
+
+    <!-- Booking Form Section -->
+    <div data-aos="fade-up" id="book" class="page-wrapper">
+        <div class="booking-outer-container">
+            <div class="booking-wrapper">
+                <div class="booking-left">
+                    <h3>@L.GetValue("SelectTimeZone")</h3>
+                    <select id="timeZone">
+                        <option value="">(GMT-05:00) Eastern Time - Auto-detect</option>
+                    </select>
+
+                    <h3>@L.GetValue("ChooseDateTime")</h3>
+                    <input type="datetime-local" id="dateTime">
+                    <small class="error-text" id="dateTimeError"></small>
+                </div>
+
+                <div class="booking-right">
+                    <h3>@L.GetValue("EnterDetails")</h3>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label>@L.GetValue("FullName")*</label>
+                            <input type="text" id="fullName">
+                            <small class="error-text" id="fullNameError"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>@L.GetValue("CompanyName")*</label>
+                            <input type="text" id="companyName">
+                            <small class="error-text" id="companyError"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>@L.GetValue("Industry")*</label>
+                            <input type="text" id="industry">
+                            <small class="error-text" id="industryError"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>@L.GetValue("Phone")*</label>
+                            <input type="text" id="phone">
+                            <small class="error-text" id="phoneError"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>@L.GetValue("Email")*</label>
+                            <input type="text" id="email">
+                            <small class="error-text" id="emailError"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>@L.GetValue("NotesOptional")</label>
+                            <textarea id="notes"></textarea>
+                        </div>
+
+                        <button type="submit">@L.GetValue("ConfirmBooking")</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Section -->
+    <div class="outer-box">
+        <div class="notes-container">
+            <div>
+                <h3 class="notes-title">@L.GetValue("ImportantNotes")</h3>
+                <p class="notes-subtitle">@L.GetValue("NotesSubtitle")</p>
+            </div>
+
+            <div data-aos="fade-up" class="notes-box">
+                <div class="notes-list">
+                    <div class="note-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <path d="M13.101 3.50002L22.627 20C22.7147 20.152 22.7609 20.3245 22.7609 20.5C22.7609 20.6755 22.7147 20.848 22.627 21C22.5392 21.152 22.413 21.2783 22.261 21.366C22.1089 21.4538 21.9365 21.5 21.761 21.5H2.70896C2.53342 21.5 2.36098 21.4538 2.20897 21.366C2.05695 21.2783 1.93072 21.152 1.84295 21C1.75519 20.848 1.70898 20.6755 1.70899 20.5C1.70899 20.3245 1.75519 20.152 1.84296 20L11.369 3.50002C11.4567 3.34801 11.583 3.22178 11.735 3.13402C11.887 3.04626 12.0594 3.00006 12.235 3.00006C12.4105 3.00006 12.5829 3.04626 12.7349 3.13402C12.887 3.22178 13.0132 3.34801 13.101 3.50002ZM4.44096 19.5H20.029L12.235 6.00002L4.44096 19.5ZM11.235 16.5H13.235V18.5H11.235V16.5ZM11.235 9.50002H13.235V14.5H11.235V9.50002Z" fill="#CB822A" />
+                        </svg>
+                        <p>@L.GetValue("Note1")</p>
+                    </div>
+
+                    <div class="note-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <path d="M13.101 3.50002L22.627 20C22.7147 20.152 22.7609 20.3245 22.7609 20.5C22.7609 20.6755 22.7147 20.848 22.627 21C22.5392 21.152 22.413 21.2783 22.261 21.366C22.1089 21.4538 21.9365 21.5 21.761 21.5H2.70896C2.53342 21.5 2.36098 21.4538 2.20897 21.366C2.05695 21.2783 1.93072 21.152 1.84295 21C1.75519 20.848 1.70898 20.6755 1.70899 20.5C1.70899 20.3245 1.75519 20.152 1.84296 20L11.369 3.50002C11.4567 3.34801 11.583 3.22178 11.735 3.13402C11.887 3.04626 12.0594 3.00006 12.235 3.00006C12.4105 3.00006 12.5829 3.04626 12.7349 3.13402C12.887 3.22178 13.0132 3.34801 13.101 3.50002ZM4.44096 19.5H20.029L12.235 6.00002L4.44096 19.5ZM11.235 16.5H13.235V18.5H11.235V16.5ZM11.235 9.50002H13.235V14.5H11.235V9.50002Z" fill="#CB822A" />
+                        </svg>
+                        <p>@L.GetValue("Note2")</p>
+                    </div>
+
+                    <div class="note-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <path d="M13.101 3.50002L22.627 20C22.7147 20.152 22.7609 20.3245 22.7609 20.5C22.7609 20.6755 22.7147 20.848 22.627 21C22.5392 21.152 22.413 21.2783 22.261 21.366C22.1089 21.4538 21.9365 21.5 21.761 21.5H2.70896C2.53342 21.5 2.36098 21.4538 2.20897 21.366C2.05695 21.2783 1.93072 21.152 1.84295 21C1.75519 20.848 1.70898 20.6755 1.70899 20.5C1.70899 20.3245 1.75519 20.152 1.84296 20L11.369 3.50002C11.4567 3.34801 11.583 3.22178 11.735 3.13402C11.887 3.04626 12.0594 3.00006 12.235 3.00006C12.4105 3.00006 12.5829 3.04626 12.7349 3.13402C12.887 3.22178 13.0132 3.34801 13.101 3.50002ZM4.44096 19.5H20.029L12.235 6.00002L4.44096 19.5ZM11.235 16.5H13.235V18.5H11.235V16.5ZM11.235 9.50002H13.235V14.5H11.235V9.50002Z" fill="#CB822A" />
+                        </svg>
+                        <p>@L.GetValue("Note3")</p>
+                    </div>
+
+                    <div class="note-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <path d="M13.101 3.50002L22.627 20C22.7147 20.152 22.7609 20.3245 22.7609 20.5C22.7609 20.6755 22.7147 20.848 22.627 21C22.5392 21.152 22.413 21.2783 22.261 21.366C22.1089 21.4538 21.9365 21.5 21.761 21.5H2.70896C2.53342 21.5 2.36098 21.4538 2.20897 21.366C2.05695 21.2783 1.93072 21.152 1.84295 21C1.75519 20.848 1.70898 20.6755 1.70899 20.5C1.70899 20.3245 1.75519 20.152 1.84296 20L11.369 3.50002C11.4567 3.34801 11.583 3.22178 11.735 3.13402C11.887 3.04626 12.0594 3.00006 12.235 3.00006C12.4105 3.00006 12.5829 3.04626 12.7349 3.13402C12.887 3.22178 13.0132 3.34801 13.101 3.50002ZM4.44096 19.5H20.029L12.235 6.00002L4.44096 19.5ZM11.235 16.5H13.235V18.5H11.235V16.5ZM11.235 9.50002H13.235V14.5H11.235V9.50002Z" fill="#CB822A" />
+                        </svg>
+                        <p>@L.GetValue("Note4")</p>
+                    </div>
+
+                    <div class="note-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <path d="M13.101 3.50002L22.627 20C22.7147 20.152 22.7609 20.3245 22.7609 20.5C22.7609 20.6755 22.7147 20.848 22.627 21C22.5392 21.152 22.413 21.2783 22.261 21.366C22.1089 21.4538 21.9365 21.5 21.761 21.5H2.70896C2.53342 21.5 2.36098 21.4538 2.20897 21.366C2.05695 21.2783 1.93072 21.152 1.84295 21C1.75519 20.848 1.70898 20.6755 1.70899 20.5C1.70899 20.3245 1.75519 20.152 1.84296 20L11.369 3.50002C11.4567 3.34801 11.583 3.22178 11.735 3.13402C11.887 3.04626 12.0594 3.00006 12.235 3.00006C12.4105 3.00006 12.5829 3.04626 12.7349 3.13402C12.887 3.22178 13.0132 3.34801 13.101 3.50002ZM4.44096 19.5H20.029L12.235 6.00002L4.44096 19.5ZM11.235 16.5H13.235V18.5H11.235V16.5ZM11.235 9.50002H13.235V14.5H11.235V9.50002Z" fill="#CB822A" />
+                        </svg>
+                        <p>@L.GetValue("Note5")</p>
+                    </div>
+
+                    <div class="note-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                            <path d="M13.101 3.50002L22.627 20C22.7147 20.152 22.7609 20.3245 22.7609 20.5C22.7609 20.6755 22.7147 20.848 22.627 21C22.5392 21.152 22.413 21.2783 22.261 21.366C22.1089 21.4538 21.9365 21.5 21.761 21.5H2.70896C2.53342 21.5 2.36098 21.4538 2.20897 21.366C2.05695 21.2783 1.93072 21.152 1.84295 21C1.75519 20.848 1.70898 20.6755 1.70899 20.5C1.70899 20.3245 1.75519 20.152 1.84296 20L11.369 3.50002C11.4567 3.34801 11.583 3.22178 11.735 3.13402C11.887 3.04626 12.0594 3.00006 12.235 3.00006C12.4105 3.00006 12.5829 3.04626 12.7349 3.13402C12.887 3.22178 13.0132 3.34801 13.101 3.50002ZM4.44096 19.5H20.029L12.235 6.00002L4.44096 19.5ZM11.235 16.5H13.235V18.5H11.235V16.5ZM11.235 9.50002H13.235V14.5H11.235V9.50002Z" fill="#CB822A" />
+                        </svg>
+                        <p>@L.GetValue("Note6")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          function setupDropdown(toggleId, menuId) {
+            const langToggle = document.getElementById(toggleId);
+            const langMenu = document.getElementById(menuId);
+
+            if (langToggle) {
+              langToggle.addEventListener("click", function (e) {
+                e.stopPropagation();
+                langMenu.classList.toggle("show");
+              });
+
+              document.addEventListener("click", function () {
+                langMenu.classList.remove("show");
+              });
+            }
+          }
+
+          setupDropdown("langToggle", "langMenu");
+          setupDropdown("langToggleMobile", "langMenuMobile");
+
+          // Language switcher functionality
+          document.querySelectorAll('.lang-option').forEach(option => {
+            option.addEventListener('click', function(e) {
+              e.preventDefault();
+              const lang = this.getAttribute('data-lang');
+              localStorage.setItem('preferredLanguage', lang);
+              window.location.reload();
+            });
+          });
+
+          // Scroll to top
+          function scrollToTop() {
+            window.scrollTo({
+              top: 0,
+              behavior: 'smooth'
+            });
+          }
+
+          // Booking form validation
+          const form = document.getElementById("bookingForm");
+          form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let valid = true;
+            document.querySelectorAll(".error-text").forEach(el => el.textContent = "");
+
+            const fullName = document.getElementById("fullName");
+            if (fullName.value.trim() === "") {
+              document.getElementById("fullNameError").textContent = "@L.GetValue("ValidationFullNameRequired")";
+              valid = false;
+            }
+
+            const companyName = document.getElementById("companyName");
+            if (companyName.value.trim() === "") {
+              document.getElementById("companyError").textContent = "@L.GetValue("ValidationCompanyNameRequired")";
+              valid = false;
+            }
+
+            const industry = document.getElementById("industry");
+            if (industry.value.trim() === "") {
+              document.getElementById("industryError").textContent = "@L.GetValue("ValidationIndustryRequired")";
+              valid = false;
+            }
+
+            const phone = document.getElementById("phone");
+            const phonePattern = /^[0-9]{10,15}$/;
+            if (!phone.value.match(phonePattern)) {
+              document.getElementById("phoneError").textContent = "@L.GetValue("ValidationPhoneInvalid")";
+              valid = false;
+            }
+
+            const email = document.getElementById("email");
+            const emailPattern = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+            if (!email.value.match(emailPattern)) {
+              document.getElementById("emailError").textContent = "@L.GetValue("ValidationEmailInvalid")";
+              valid = false;
+            }
+
+            const dateTime = document.getElementById("dateTime");
+            if (!dateTime.value) {
+              document.getElementById("dateTimeError").textContent = "@L.GetValue("ValidationDateTimeRequired")";
+              valid = false;
+            }
+
+            if (valid) {
+              alert("@L.GetValue("BookingConfirmed")");
+              form.reset();
+              document.getElementById("dateTime").value = "";
+              document.getElementById("timeZone").value = "";
+            }
+          });
+
+          // Smooth scroll for button
+          document.querySelector('.btn-book').addEventListener('click', function() {
+            document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+          });
+
+          AOS.init({
+            duration: 1500,
+            easing: 'ease-in-out',
+            delay: 100,
+            once: false,
+            mirror: false
+          });
+        });
+    </script>
+</body>
+</html>

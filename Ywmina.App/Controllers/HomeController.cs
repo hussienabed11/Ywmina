@@ -22,7 +22,11 @@ namespace Ywmina.App.Controllers
             _db = db;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
+        {
+            return View();
+        }
+        public async Task<IActionResult> Meet()
         {
             return View();
         }
