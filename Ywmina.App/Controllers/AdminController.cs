@@ -23,12 +23,12 @@ namespace Ywmina.App.Controllers
         [HttpGet]
         public IActionResult All() => Ok(_db.AgentProfiles.Include(a => a.AppUser).ToList());
 
-        [HttpPost("{userId}/status")]
-        public async Task<IActionResult> SetStatus(string userId, [FromQuery] AgentStatus status)
-        {
-            await _agentService.SetStatusAsync(userId, status);
-            return Ok(new { message = "Status updated" });
-        }
+        //[HttpPost("{userId}/status")]
+        //public async Task<IActionResult> SetStatus(string userId, [FromQuery] AgentStatus status)
+        //{
+        //    await _agentService.SetStatusAsync(userId, status);
+        //    return Ok(new { message = "Status updated" });
+        //}
     }
 
 }

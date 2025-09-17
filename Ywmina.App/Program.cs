@@ -9,7 +9,6 @@ using Ywmina.App.Seeds;
 using Ywmina.Core.Interface;
 using Ywmina.Core.Mapper;
 using Ywmina.Core.Services;
-using Ywmina.Core.Services.Ywmina.Core.Services;
 using Ywmina.Infrastructure.Data;
 using Ywmina.Infrastructure.Entites;
 
@@ -33,7 +32,12 @@ builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddSingleton<JsonLocalizationService>();
 builder.Services.AddControllersWithViews();
 
-
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 
 // Services
 
@@ -88,6 +92,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseStaticFiles();
 app.MapStaticAssets();
+
+app.UseSession(); 
+
 
 app.MapControllerRoute(
     name: "default",

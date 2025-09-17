@@ -11,11 +11,13 @@ namespace Ywmina.App.Controllers
 
         private readonly IAuthService _authService;
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly UserManager<AppUser> _userManager;
 
-        public AuthController(IAuthService authService, SignInManager<AppUser> signInManager)
+        public AuthController(IAuthService authService, SignInManager<AppUser> signInManager, UserManager<AppUser> userManager)
         {
             _authService = authService;
             _signInManager = signInManager;
+            _userManager = userManager;
         }
 
         [HttpGet]
@@ -25,16 +27,35 @@ namespace Ywmina.App.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Login([FromBody] LoginDto dto)
+        public async Task<IActionResult> Login(LoginDto dto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
 
-            var signIn = await _signInManager.PasswordSignInAsync(dto.Email, dto.Password, isPersistent: false, lockoutOnFailure: false);
-            if (!signIn.Succeeded) return Unauthorized();
+            var signIn = await _signInManager.PasswordSignInAsync(
+                dto.Email,
+                dto.Password,
+                isPersistent: false,
+                lockoutOnFailure: false
+            );
 
-            var user = await _authService.FindByEmailAsync(dto.Email);
+            if (!signIn.Succeeded)
+                return Unauthorized();
+
+            var user = await _userManager.FindByEmailAsync(dto.Email);
+            if (user == null)
+                return Unauthorized();
+
+            // Check role
+            if (await _userManager.IsInRoleAsync(user, "Agent"))
+            {
+                return RedirectToAction("Index", "AgentProfile");
+            }
+
+            // Default redirect if not agent
             return RedirectToAction("Index", "Home");
         }
+
 
         [HttpGet]
         public async Task<IActionResult> RegisterAgent()

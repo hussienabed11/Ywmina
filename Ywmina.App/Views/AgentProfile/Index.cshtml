@@ -1,0 +1,610 @@
+﻿<!-- Views/AgentProfile/Index.cshtml -->
+@{
+    ViewData["Title"] = "Build Your Profile";
+    Layout = "~/Views/Shared/_DashboardAgent.cshtml";
+}
+
+<section class="dashboard">
+    <aside class="drawer">
+        <button class="profile-btn">
+            <span>Profile</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <!-- نفس الأيقونة -->
+            </svg>
+        </button>
+        <button class="logout-btn" onclick="window.location.href='/index.html'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M19 21C19.55 21 20.0207 20.8043 20.412 20.413C20.8033 20.0217 20.9993 19.5507 21 19V5C21 4.45 20.804 3.97933 20.412 3.588C20.02 3.19667 19.5493 3.00067 19 3H12V5H19V19H12V21H19ZM8 17L9.375 15.55L6.825 13H15V11H6.825L9.375 8.45L8 7L3 12L8 17Z" fill="#FF1313" />
+            </svg>
+            <span class="logout">Logout</span>
+        </button>
+    </aside>
+
+    <main class="content">
+        <div class="content-card">
+            <h1 class="content-title">Build your profile</h1>
+            <p class="content-subtitle">This information will let us know more about you.</p>
+
+            <!-- Progress Steps -->
+            <div class="steps-wrapper">
+                <div class="steps">
+                    <div id="step1-indicator" class="step active">
+                        <div class="step-dot"></div>
+                        <p>Personal Information</p>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="259" height="3" viewBox="0 0 259 3" fill="none">
+                        <path d="M0.5 1.5H258.5" stroke="#28433E" stroke-width="1.5" />
+                    </svg>
+                    <div id="step2-indicator" class="step">
+                        <div class="step-dot"></div>
+                        <p>Professional Information</p>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="259" height="3" viewBox="0 0 259 3" fill="none">
+                        <path d="M0.5 1.5H258.5" stroke="#28433E" stroke-width="1.5" />
+                    </svg>
+                    <div id="step3-indicator" class="step">
+                        <div class="step-dot"></div>
+                        <p>Additional Details</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 1 FORM -->
+            <div id="step1" class="form-step active">
+                <form id="form-step1">
+                    <div class="profile-image-container">
+                        <img src="/dashboards/agent/Ellipse 4.svg" alt="Profile" class="profile-img" />
+                        <button type="button" class="edit-profile-btn">Edit</button>
+                    </div>
+
+                    <div class="form-group">
+                        <input name="FullName" class="form-control" placeholder="Full name" value="@ViewBag.FullName" />
+                        <div class="text-danger field-validation" data-valmsg-for="FullName"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input name="Email" type="email" class="form-control" placeholder="Email Address" value="@ViewBag.Email" />
+                        <div class="text-danger field-validation" data-valmsg-for="Email"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input name="Phone" type="tel" class="form-control" placeholder="Phone Number" />
+                        <div class="text-danger field-validation" data-valmsg-for="Phone"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input name="DateOfBirth" type="date" class="form-control" placeholder="MM/DD/YYYY" />
+                        <div class="text-danger field-validation" data-valmsg-for="DateOfBirth"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <select name="Nationality" class="form-control">
+                                <option value="">Nationality</option>
+                                <option value="Egyptian">Egyptian</option>
+                                <option value="American">American</option>
+                                <option value="German">German</option>
+                            </select>
+                            <div class="text-danger field-validation" data-valmsg-for="Nationality"></div>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <select name="Country" class="form-control">
+                                <option value="">Country</option>
+                                <option value="Egypt">Egypt</option>
+                                <option value="USA">USA</option>
+                                <option value="Germany">Germany</option>
+                            </select>
+                            <div class="text-danger field-validation" data-valmsg-for="Country"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <input name="City" class="form-control" placeholder="City" />
+                        <div class="text-danger field-validation" data-valmsg-for="City"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input name="Address" class="form-control" placeholder="Address" />
+                        <div class="text-danger field-validation" data-valmsg-for="Address"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <input name="EducationLevel" class="form-control" placeholder="Level of Education" />
+                            <div class="text-danger field-validation" data-valmsg-for="EducationLevel"></div>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <input name="FieldOfStudy" class="form-control" placeholder="Field of Study" />
+                            <div class="text-danger field-validation" data-valmsg-for="FieldOfStudy"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <input name="Institution" class="form-control" placeholder="Institution" />
+                            <div class="text-danger field-validation" data-valmsg-for="Institution"></div>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <input name="InstitutionUrl" type="url" class="form-control" placeholder="Institution URL" />
+                            <div class="text-danger field-validation" data-valmsg-for="InstitutionUrl"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <input name="StartDate" type="date" class="form-control" placeholder="Start Date" />
+                            <div class="text-danger field-validation" data-valmsg-for="StartDate"></div>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <input name="EndDate" type="date" class="form-control" placeholder="End Date" />
+                            <div class="text-danger field-validation" data-valmsg-for="EndDate"></div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="next-btn" onclick="saveStep(1)">Next</button>
+                </form>
+            </div>
+
+            <!-- STEP 2 FORM -->
+            <div id="step2" class="form-step" style="display:none;">
+                <form id="form-step2" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <input name="CurrentJobTitle" class="form-control" placeholder="Current Job Title" />
+                        <div class="text-danger field-validation" data-valmsg-for="CurrentJobTitle"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input name="YearsOfExperience" type="number" class="form-control" placeholder="Years of Experience" />
+                        <div class="text-danger field-validation" data-valmsg-for="YearsOfExperience"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input name="Skills" class="form-control" placeholder="Skills" />
+                        <div class="text-danger field-validation" data-valmsg-for="Skills"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Languages</label>
+                        <select name="Language" class="form-control">
+                            <option value="">Select Language</option>
+                            <option value="English">English</option>
+                            <option value="German">German</option>
+                            <option value="Arabic">Arabic</option>
+                        </select>
+                        <div class="text-danger field-validation" data-valmsg-for="Language"></div>
+                    </div>
+
+                    <!-- Voice Introduction -->
+                    <div class="form-group voice-intro">
+                        <div class="voice-header">
+                            <span class="voice-title">Voice Introduction</span>
+                            <button type="button" id="recordBtn" class="record-btn">
+                                <span id="recordBtnText">Record</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
+                                    <path d="M7.17847 5.10713C7.17847 4.1694 7.55098 3.27007 8.21405 2.607C8.87713 1.94392 9.77645 1.57141 10.7142 1.57141C11.6519 1.57141 12.5512 1.94392 13.2143 2.607C13.8774 3.27007 14.2499 4.1694 14.2499 5.10713V10.7046C13.3837 11.083 12.6211 11.664 12.0263 12.3987C11.4315 13.1334 11.0219 14.0002 10.832 14.9262L10.7142 14.9286C9.77645 14.9286 8.87713 14.556 8.21405 13.893C7.55098 13.2299 7.17847 12.3306 7.17847 11.3928V5.10713ZM10.7268 16.5H10.7142C9.35968 16.5 8.06066 15.9619 7.10289 15.0041C6.14511 14.0464 5.60704 12.7473 5.60704 11.3928V10.8036C5.60704 10.6473 5.54495 10.4974 5.43444 10.3869C5.32393 10.2764 5.17404 10.2143 5.01775 10.2143C4.86146 10.2143 4.71158 10.2764 4.60106 10.3869C4.49055 10.4974 4.42847 10.6473 4.42847 10.8036V11.3928C4.42842 12.9579 5.01225 14.4667 6.06577 15.6242C7.11929 16.7816 8.5667 17.5043 10.1249 17.6511V19.8393C10.1249 19.9956 10.187 20.1454 10.2975 20.256C10.408 20.3665 10.5579 20.4286 10.7142 20.4286C10.8705 20.4286 11.0204 20.3665 11.1309 20.256C11.2414 20.1454 11.3035 19.9956 11.3035 19.8393V18.6788C10.9728 17.9964 10.777 17.2566 10.7268 16.5ZM16.607 20.0357C15.5651 20.0357 14.5659 19.6218 13.8291 18.885C13.0924 18.1483 12.6785 17.149 12.6785 16.1071C12.6785 15.0652 13.0924 14.066 13.8291 13.3292C14.5659 12.5925 15.5651 12.1786 16.607 12.1786C17.649 12.1786 18.6482 12.5925 19.385 13.3292C20.1217 14.066 20.5356 15.0652 20.5356 16.1071C20.5356 17.149 20.1217 18.1483 19.385 18.885C18.6482 19.6218 17.649 20.0357 16.607 20.0357ZM16.607 21.2143C17.9615 21.2143 19.2606 20.6762 20.2183 19.7184C21.1761 18.7606 21.7142 17.4616 21.7142 16.1071C21.7142 14.7526 21.1761 13.4536 20.2183 12.4958C19.2606 11.5381 17.9615 11 16.607 11C15.2525 11 13.9535 11.5381 12.9957 12.4958C12.038 13.4536 11.4999 14.7526 11.4999 16.1071C11.4999 17.4616 12.038 18.7606 12.9957 19.7184C13.9535 20.6762 15.2525 21.2143 16.607 21.2143ZM16.607 18.8571C17.3364 18.8571 18.0359 18.5674 18.5516 18.0517C19.0673 17.5359 19.357 16.8365 19.357 16.1071C19.357 15.3778 19.0673 14.6783 18.5516 14.1626C18.0359 13.6469 17.3364 13.3571 16.607 13.3571C15.8777 13.3571 15.1782 13.6469 14.6625 14.1626C14.1468 13.6469 13.857 15.3778 13.857 16.1071C13.857 16.8365 14.1468 17.5359 14.6625 18.0517C15.1782 18.5674 15.8777 18.8571 16.607 18.8571Z" fill="#F1F9F7" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="voice-desc">Record a short introduction in your preferred language.</p>
+
+                        <!-- Audio Player -->
+                        <audio id="audioPlayer" controls style="display:none; margin-top: 10px; width: 100%;"></audio>
+                        <input type="hidden" name="VoiceFileBase64" id="VoiceFileBase64" />
+                        <div id="recordingStatus" class="mt-2" style="color: #28433E; font-weight: bold;"></div>
+                    </div>
+
+                    <button type="button" class="prev-btn" onclick="showStep(1)">Previous</button>
+                    <button type="button" class="next-btn" onclick="saveStep(2)">Next</button>
+                </form>
+            </div>
+
+            <!-- STEP 3 FORM -->
+            <div id="step3" class="form-step" style="display:none;">
+                <form id="form-step3" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label class="form-label">Employment Type</label>
+                        <select name="EmploymentType" class="form-control">
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Part-Time">Part-Time</option>
+                        </select>
+                        <div class="text-danger field-validation" data-valmsg-for="EmploymentType"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input name="ExpectedSalary" type="number" step="0.01" class="form-control" placeholder="Expected Salary / Hourly Rate" />
+                        <div class="text-danger field-validation" data-valmsg-for="ExpectedSalary"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea name="CoverLetter" class="form-control notes-textarea" placeholder="Notes / Cover Letter"></textarea>
+                        <div class="text-danger field-validation" data-valmsg-for="CoverLetter"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input name="Skills" class="form-control" placeholder="Additional Skills" />
+                        <div class="text-danger field-validation" data-valmsg-for="Skills"></div>
+                    </div>
+
+                    <!-- Upload CV -->
+                    <div class="form-group">
+                        <label class="upload-cv-title">Upload CV</label>
+                        <input name="CvFile" type="file" accept=".pdf,.doc,.docx" class="form-control" id="cvFileInput" onchange="showFileName(this)" />
+                        <div class="text-danger field-validation" data-valmsg-for="CvFile"></div>
+                        <div id="fileNameDisplay" class="mt-2" style="color: #28433E;"></div>
+                    </div>
+
+                    <button type="button" class="prev-btn" onclick="showStep(2)">Previous</button>
+                    <button type="button" class="next-btn" onclick="saveStep(3)">Submit</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</section>
+
+<style>
+    .content-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .steps-wrapper {
+        margin-bottom: 30px;
+        background: #e8f5e8;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .steps {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        color: #666;
+        font-size: 0.875rem;
+    }
+
+        .step.active {
+            color: #28433E;
+        }
+
+        .step.completed {
+            color: #4CAF50;
+        }
+
+    .step-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ccc;
+        margin-bottom: 8px;
+    }
+
+    .step.active .step-dot,
+    .step.completed .step-dot {
+        background: #28433E;
+    }
+
+    .step.completed .step-dot {
+        background: #4CAF50;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s ease;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #28433E;
+            box-shadow: 0 0 0 2px rgba(40, 67, 56, 0.2);
+        }
+
+    .row {
+        display: flex;
+        gap: 15px;
+    }
+
+    .col-md-6 {
+        flex: 1;
+    }
+
+    .profile-image-container {
+        position: relative;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .profile-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .edit-profile-btn {
+        position: absolute;
+        bottom: -10px;
+        right: -10px;
+        background: #28433E;
+        color: white;
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .next-btn {
+        background: #28433E;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+        .next-btn:hover {
+            background: #1e332e;
+        }
+
+    .prev-btn {
+        background: transparent;
+        color: #28433E;
+        border: 1px solid #28433E;
+        padding: 12px 30px;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-right: 10px;
+    }
+
+        .prev-btn:hover {
+            background: #f0f0f0;
+        }
+
+    .validation-summary {
+        background: #f8d7da;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+    }
+
+    .field-validation {
+        font-size: 0.875em;
+        margin-top: 0.25rem;
+        color: #dc3545;
+    }
+
+    .record-btn {
+        background: #28433E;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .record-btn:hover {
+            background: #1e332e;
+        }
+
+    #audioPlayer {
+        margin-top: 15px;
+    }
+
+    #recordingStatus {
+        margin-top: 10px;
+    }
+
+    .upload-cv-title {
+        font-size: 0.875rem;
+        color: #666;
+        margin-bottom: 8px;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        let mediaRecorder;
+        let audioChunks = [];
+        let isRecording = false;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadFormData();
+        });
+
+        // ===== Voice Recording =====
+        document.getElementById('recordBtn').addEventListener('click', toggleRecording);
+
+        async function toggleRecording() {
+            const recordBtn = document.getElementById('recordBtn');
+            const recordBtnText = document.getElementById('recordBtnText');
+            const audioPlayer = document.getElementById('audioPlayer');
+            const statusDiv = document.getElementById('recordingStatus');
+
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+
+                    audioChunks = [];
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                        const audioUrl = URL.createObjectURL(audioBlob);
+                        audioPlayer.src = audioUrl;
+                        audioPlayer.style.display = 'block';
+                        statusDiv.textContent = "Recording saved. You can play it now.";
+
+                        // Convert to Base64 and store in hidden input
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                            document.getElementById('VoiceFileBase64').value = reader.result.split(',')[1]; // remove data:audio/wav;base64,
+                        };
+                        reader.readAsDataURL(audioBlob);
+                    };
+
+                    mediaRecorder.start();
+                    isRecording = true;
+                    recordBtnText.textContent = "Stop Recording";
+                    statusDiv.textContent = "Recording... Speak now.";
+                    recordBtn.style.background = "#d32f2f";
+                } catch (err) {
+                    alert("Microphone access denied. Please allow mic access.");
+                    console.error(err);
+                }
+            } else {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                isRecording = false;
+                recordBtnText.textContent = "Record Again";
+                recordBtn.style.background = "#28433E";
+            }
+        }
+
+        // ===== Show CV File Name =====
+        function showFileName(input) {
+            const fileNameDisplay = document.getElementById('fileNameDisplay');
+            if (input.files.length > 0) {
+                fileNameDisplay.textContent = `Selected file: ${input.files[0].name}`;
+            } else {
+                fileNameDisplay.textContent = '';
+            }
+        }
+
+        // ===== Navigation & Save =====
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active', 'completed'));
+
+            document.getElementById('step' + step).style.display = 'block';
+            document.getElementById('step' + step + '-indicator').classList.add('active');
+
+            for (let i = 1; i < step; i++) {
+                document.getElementById('step' + i + '-indicator').classList.add('completed');
+            }
+        }
+
+        async function saveStep(step) {
+            const form = document.getElementById('form-step' + step);
+            const formData = new FormData(form);
+            const url = `/AgentProfile/SaveStep${step}`;
+
+            // For Step 2, if we have base64 audio, convert it to Blob and append as file
+            if (step === 2) {
+                const base64Audio = document.getElementById('VoiceFileBase64').value;
+                if (base64Audio) {
+                    const byteCharacters = atob(base64Audio);
+                    const byteNumbers = new Array(byteCharacters.length);
+                    for (let i = 0; i < byteCharacters.length; i++) {
+                        byteNumbers[i] = byteCharacters.charCodeAt(i);
+                    }
+                    const byteArray = new Uint8Array(byteNumbers);
+                    const blob = new Blob([byteArray], { type: 'audio/wav' });
+                    formData.set('VoiceFile', blob, 'recording.wav');
+                }
+            }
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    body: step === 1 ? JSON.stringify(Object.fromEntries(formData)) : formData,
+                    headers: step === 1 ? { 'Content-Type': 'application/json' } : {}
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    saveFormData(step, Object.fromEntries(formData));
+
+                    if (step < 3) {
+                        showStep(step + 1);
+                    } else {
+                        if (result.redirectUrl) {
+                            window.location.href = result.redirectUrl;
+                        }
+                    }
+                } else {
+                    displayErrors(result.errors);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('حدث خطأ أثناء الحفظ.');
+            }
+        }
+
+        function saveFormData(step, data) {
+            // Remove base64 from saved data to avoid bloat
+            if (data.VoiceFileBase64) delete data.VoiceFileBase64;
+            sessionStorage.setItem('step' + step + 'Data', JSON.stringify(data));
+        }
+
+        function loadFormData() {
+            for (let step = 1; step <= 3; step++) {
+                const saved = sessionStorage.getItem('step' + step + 'Data');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    const form = document.getElementById('form-step' + step);
+                    if (form) {
+                        for (const [key, value] of Object.entries(data)) {
+                            const input = form.querySelector(`[name="${key}"]`);
+                            if (input) {
+                                if (input.type === 'checkbox' || input.type === 'radio') {
+                                    input.checked = value === 'true';
+                                } else if (input.tagName === 'SELECT') {
+                                    input.value = value;
+                                } else {
+                                    input.value = value;
+                                }
+                            }
+                        }
+
+                        // خاص بـ Step 3: عرض اسم الملف لو موجود
+                        if (step === 3 && data.CvFile_name) {
+                            document.getElementById('fileNameDisplay').textContent = `Selected file: ${data.CvFile_name}`;
+                        }
+                    }
+                }
+            }
+        }
+
+        function displayErrors(errors) {
+            document.querySelectorAll('.validation-summary').forEach(el => el.innerHTML = '');
+            document.querySelectorAll('.field-validation').forEach(el => el.innerHTML = '');
+
+            if (errors && errors.length) {
+                const summary = document.querySelector('.validation-summary');
+                summary.innerHTML = '<ul>' + errors.map(e => `<li>${e}</li>`).join('') + '</ul>';
+            }
+        }
+    </script>
+}

@@ -8,9 +8,13 @@ namespace Ywmina.Core.Interface
     public interface IAgentService
     {
         Task<AgentProfile?> GetProfileAsync(string userId);
+      //  Task UpdatePersonalInfoAsync(string userId, PersonalInfoDto dto);
+    //    Task UpdateProfessionalInfoAsync(string userId, ProfessionalInfoDto dto, IFormFile? voiceFile = null);
+      //  Task UpdateAdditionalInfoAsync(string userId, AdditionalInfoDto dto, IFormFile? cvFile = null);
+     //   Task SetStatusAsync(string userId, AgentStatus status);
+
         Task UpdatePersonalInfoAsync(string userId, PersonalInfoDto dto);
         Task UpdateProfessionalInfoAsync(string userId, ProfessionalInfoDto dto, IFormFile? voiceFile = null);
         Task UpdateAdditionalInfoAsync(string userId, AdditionalInfoDto dto, IFormFile? cvFile = null);
-        Task SetStatusAsync(string userId, AgentStatus status);
     }
 }
