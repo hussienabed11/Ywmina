@@ -8,8 +8,14 @@
 
 @foreach(var x in Model)
 {
-   @x.Email
-   @x.Phone
-   @x.Name
-   @x.PersonType
+    <h1>@x.Email </h1>
+    <h1>
+        @x.Phone
+    </h1>
+    <h1>
+        @x.Name
+    </h1>
+    @x.PersonType
+    <h1>@x.Message </h1>
+
 }

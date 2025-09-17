@@ -9,6 +9,7 @@ using Ywmina.App.Seeds;
 using Ywmina.Core.Interface;
 using Ywmina.Core.Mapper;
 using Ywmina.Core.Services;
+using Ywmina.Core.Services.Ywmina.Core.Services;
 using Ywmina.Infrastructure.Data;
 using Ywmina.Infrastructure.Entites;
 
@@ -38,7 +39,16 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<IHeaderServers, HeaderServers>();
 builder.Services.AddScoped<IContactService, ContactService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IAgentService, AgentService>();
 
+
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/auth/login";
+    options.Cookie.HttpOnly = true;
+});
 
 
 var wwwrootPath = Path.Combine(builder.Environment.ContentRootPath, "wwwroot");

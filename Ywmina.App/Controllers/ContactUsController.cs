@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Ywmina.Core.Interface;
+using Ywmina.Infrastructure.DTOS;
 
 namespace Ywmina.App.Controllers
 {
@@ -14,6 +15,12 @@ namespace Ywmina.App.Controllers
         {
            var allData = await _service.GetAllContacts();
             return View(allData);
+        }
+        [HttpPost]
+        public async Task<IActionResult> Add(ContactDTO dTO)
+        {
+            var allData = await _service.AddContact(dTO);
+            return Json(new { success = true, message = allData });
         }
     }
 }

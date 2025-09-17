@@ -76,6 +76,15 @@
       </p>
 
       <!-- Company details -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required />
+                            <small class="error-text" id="fullNameError"></small>
+                        </div>
+                    </div>
+
+
       <div class="form-row">
         <div class="form-group">
           <label for="email">Email Address *</label>
@@ -101,36 +110,61 @@
 </div>
 <script>
   const form = document.getElementById("registerForm");
+  const fullName = document.getElementById("fullName");
   const email = document.getElementById("email");
   const password = document.getElementById("password");
+  const fullNameError = document.getElementById("fullNameError");
   const emailError = document.getElementById("emailError");
   const passwordError = document.getElementById("passwordError");
 
-  form.addEventListener("submit", function (e) {
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
 
     let valid = true;
+    fullNameError.textContent = "";
     emailError.textContent = "";
     passwordError.textContent = "";
+
+    if (fullName.value.trim().length < 3) {
+      fullNameError.textContent = "Full Name must be at least 3 characters";
+      valid = false;
+    }
 
     const emailPattern = /^[^ ]+@@[^ ]+\.[a-z]{2,3}$/;
     if (!email.value.match(emailPattern)) {
       emailError.textContent = "Please enter a valid email address";
       valid = false;
     }
-    
+
     if (password.value.length < 6) {
       passwordError.textContent = "Password must be at least 6 characters";
       valid = false;
     }
 
     if (valid) {
-      alert("Form submitted successfully ");
-      email.value = "";
-      password.value = "";
+      const response = await fetch("/Auth/RegisterAgent", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          fullName: fullName.value,
+          email: email.value,
+          password: password.value
+        })
+      });
+
+      if (response.ok) {
+        window.location.href = "/";
+      } else {
+        const errorData = await response.json();
+        alert("Registration failed: " + JSON.stringify(errorData));
+      }
     }
   });
 </script>
+
+
   <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

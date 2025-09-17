@@ -1,13 +1,74 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Ywmina.Core.Interface;
+﻿using Ywmina.Core.Interface;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Ywmina.Infrastructure.Data;
+using Ywmina.Infrastructure.DTOS.AuthDTO;
+using Ywmina.Infrastructure.Entites;
+using Ywmina.Infrastructure.Enum;
 
 namespace Ywmina.Core.Services
 {
     public class AuthService : IAuthService
     {
+        private readonly UserManager<AppUser> _userManager;
+        private readonly RoleManager<AppRole> _roleManager;
+        private readonly AppDbContext _db;
+
+        public AuthService(UserManager<AppUser> userManager, RoleManager<AppRole> roleManager, AppDbContext db)
+        {
+            _userManager = userManager;
+            _roleManager = roleManager;
+            _db = db;
+        }
+
+        public async Task<IdentityResult> RegisterAgentAsync(RegisterDto dto)
+        {
+            // 1. إنشاء يوزر جديد
+            var user = new AppUser
+            {
+                UserName = dto.Email,
+                Email = dto.Email,
+                FullName = dto.FullName,
+                IsProfileCompleted = false
+            };
+
+            var result = await _userManager.CreateAsync(user, dto.Password);
+            if (!result.Succeeded)
+                return result;
+
+            // 2. التأكد إن رول Agent موجودة
+            if (!await _roleManager.RoleExistsAsync("Agent"))
+            {
+                var role = new AppRole { Name = "Agent" };
+                await _roleManager.CreateAsync(role);
+            }
+
+            // 3. ربط اليوزر بالرول Agent
+            await _userManager.AddToRoleAsync(user, "Agent");
+
+            // 4. إنشاء بروفايل للـ Agent
+            var profile = new AgentProfile
+            {
+                UserId = user.Id,
+                Status = AgentStatus.NewComing
+            };
+            _db.AgentProfiles.Add(profile);
+            await _db.SaveChangesAsync();
+
+            return result;
+        }
+
+        public async Task<SignInResult> PasswordSignInAsync(LoginDto dto)
+        {
+            var user = await _userManager.FindByEmailAsync(dto.Email);
+            if (user == null) return SignInResult.Failed;
+
+            // Using Password verification via UserManager (we can use SignInManager in controller instead)
+            var isValid = await _userManager.CheckPasswordAsync(user, dto.Password);
+            return isValid ? SignInResult.Success : SignInResult.Failed;
+        }
+
+        public async Task<AppUser?> FindByEmailAsync(string email) => await _userManager.Users.Include(u => u.AgentProfile).FirstOrDefaultAsync(u => u.Email == email);
     }
+
 }
