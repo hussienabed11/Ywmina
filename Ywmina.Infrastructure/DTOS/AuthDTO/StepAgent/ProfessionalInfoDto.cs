@@ -26,6 +26,9 @@ namespace Ywmina.Infrastructure.DTOS.AuthDTO.StepAgent
         [Required(ErrorMessage = "Language is required")]
         public string Language { get; set; } = string.Empty;
 
+        public string? VoiceFileBase64 { get; set; }
+
+
         // ملف الصوت
         [Display(Name = "Voice Introduction")]
         public IFormFile? VoiceFile { get; set; }

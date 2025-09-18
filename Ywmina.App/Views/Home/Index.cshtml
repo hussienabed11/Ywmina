@@ -49,9 +49,18 @@
                     <li class="nav-item"><a class="nav-link" href="#Our_values">@L.GetValue("OurValues")</a></li>
                     <li class="nav-item"><a class="nav-link" href="#Agent benefits">@L.GetValue("AgentBenefits")</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">@L.GetValue("Contact")</a></li>
-                    <li class="nav-item d-lg-none">
-                        <a class="btn btn-login w-100 my-2" asp-controller="Auth" asp-action="Login">@L.GetValue("Login")</a>
-                    </li>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item d-lg-none">
+                            <a class="btn btn-login w-100 my-2" asp-controller="AgentProfile" asp-action="Index">Dashboard</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item d-lg-none">
+                            <a class="btn btn-login w-100 my-2" asp-controller="Auth" asp-action="Login">@L.GetValue("Login")</a>
+                        </li>
+                    }
                     <li class="nav-item d-lg-none">
                         <div class="language-dropdown">
                             <button class="lang-btn" id="langToggleMobile">
@@ -92,9 +101,19 @@
                     </div>
                 </div>
 
-                <button type="button" class="btn-login" onclick="window.location.href='/Auth/Login'">
-                    @L.GetValue("Login")
-                </button>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <button type="button" class="btn-login" onclick="window.location.href='/AgentProfile/Index'">
+                        Dashboard
+                    </button>
+                }
+                else
+                {
+                    <button type="button" class="btn-login" onclick="window.location.href='/Auth/Login'">
+                        @L.GetValue("Login")
+                    </button>
+                }
+
             </div>
         </div>
     </nav>
