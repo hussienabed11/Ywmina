@@ -12,42 +12,175 @@ namespace Ywmina.App.Controllers
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly IAgentService _agentService;
+        private readonly IWebHostEnvironment _env;
 
-        public AgentProfileController(UserManager<AppUser> userManager, IAgentService agentService)
+        public AgentProfileController(UserManager<AppUser> userManager, IAgentService agentService, IWebHostEnvironment env)
         {
             _userManager = userManager;
             _agentService = agentService;
+            _env = env;
         }
 
-        // الصفحة الرئيسية (كل الخطوات في صفحة واحدة)
         public async Task<IActionResult> Index()
         {
             var userId = _userManager.GetUserId(User);
             var profile = await _agentService.GetProfileAsync(userId);
 
-            // نمرر بيانات موجودة لو في أي
             ViewBag.FullName = profile?.AppUser?.FullName ?? "";
             ViewBag.Email = profile?.AppUser?.Email ?? "";
-            // ... إلخ
+            ViewBag.ProfilePictureUrl = profile?.AppUser?.ProfilePictureUrl ?? "";
 
             return View();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetProfileData()
+        {
+            try
+            {
+                var userId = _userManager.GetUserId(User);
+                var profile = await _agentService.GetProfileAsync(userId);
+                var user = await _userManager.FindByIdAsync(userId);
+
+                if (profile == null)
+                {
+                    return Json(new { success = false, message = "Profile not found" });
+                }
+
+                var step1Data = new
+                {
+                    FullName = profile.AppUser?.FullName ?? "",
+                    Email = profile.AppUser?.Email ?? "",
+                    Phone = profile.PhoneNumber ?? "",
+                    DateOfBirth = profile.DateOfBirth?.ToString("yyyy-MM-dd") ?? "",
+                    Nationality = profile.Nationality ?? "",
+                    //Country = profile.Country ?? "",
+                    //City = profile.City ?? "",
+                    Address = profile.Address ?? "",
+                    EducationLevel = profile.LevelOfEducation ?? "",
+                    FieldOfStudy = profile.FieldOfStudy ?? "",
+                    Institution = profile.Institution ?? "",
+                    InstitutionUrl = profile.InstitutionURL ?? "",
+                    EndDate = profile.EndDate?.ToString("yyyy-MM-dd") ?? "",
+                    ProfilePictureUrl = user?.ProfilePictureUrl
+                };
+
+                var step2Data = new
+                {
+                    CurrentJobTitle = profile.CurrentJobTitle ?? "",
+                    YearsOfExperience = profile.YearsOfExperience ?? 0,
+                    Skills = profile.Skills ?? "",
+                    Language = profile.Languages ?? "",
+                    VoiceFileUrl = profile.VoiceRecord
+                };
+
+                var step3Data = new
+                {
+                    EmploymentType = profile.EmploymentType ?? "Full-Time",
+                    ExpectedSalary = profile.ExpectedSalary ?? 0m,
+                    CoverLetter = profile.NotesCoverLetter ?? "",
+                    Skills = profile.Skills ?? "",
+                    CvFileUrl = profile.CvFilePath
+                };
+
+                return Json(new
+                {
+                    success = true,
+                    step1 = step1Data,
+                    step2 = step2Data,
+                    step3 = step3Data
+                });
+            }
+            catch (Exception ex)
+            {
+                // 👇 مهم: نرجع JSON حتى لو حصل Exception
+                return Json(new { success = false, message = "Error loading profile: " + ex.Message });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UploadProfilePicture(IFormFile ProfilePicture)
+        {
+            if (ProfilePicture == null || ProfilePicture.Length == 0)
+            {
+                return Json(new { success = false, message = "No file uploaded." });
+            }
+
+            try
+            {
+                var userId = _userManager.GetUserId(User);
+                var user = await _userManager.FindByIdAsync(userId);
+
+                // لو فيه صورة قديمة — نمسحها
+                if (!string.IsNullOrEmpty(user.ProfilePictureUrl))
+                {
+                    var oldPath = Path.Combine(_env.WebRootPath, "uploads", user.ProfilePictureUrl);
+                    if (System.IO.File.Exists(oldPath))
+                    {
+                        System.IO.File.Delete(oldPath);
+                    }
+                }
+
+                // نخزن الصورة الجديدة
+                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(ProfilePicture.FileName)}";
+                var filePath = Path.Combine(_env.WebRootPath, "uploads", fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await ProfilePicture.CopyToAsync(stream);
+                }
+
+                // نحفظ اسم الملف في الداتابيز
+                user.ProfilePictureUrl = fileName;
+                await _userManager.UpdateAsync(user);
+
+                var imageUrl = $"/uploads/{fileName}";
+                return Json(new { success = true, imageUrl });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Error uploading image: " + ex.Message });
+            }
         }
 
         // ===== STEP 1 AJAX =====
         [HttpPost]
         public async Task<IActionResult> SaveStep1([FromBody] PersonalInfoDto dto)
         {
-            if (!ModelState.IsValid)
+            if (dto == null)
             {
-                return Json(new { success = false, errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage) });
+                return Json(new { success = false, errors = new[] { "Invalid data format." } });
             }
 
-            var userId = _userManager.GetUserId(User);
-            await _agentService.UpdatePersonalInfoAsync(userId, dto);
+            if (string.IsNullOrEmpty(dto.DateOfBirth.ToString()) || dto.DateOfBirth == default(DateTime))
+            {
+                ModelState.AddModelError("DateOfBirth", "Date of Birth is required.");
+            }
+            if (string.IsNullOrEmpty(dto.EndDate.ToString()) || dto.EndDate == default(DateTime))
+            {
+                ModelState.AddModelError("EndDate", "End Date is required.");
+            }
 
-            return Json(new { success = true, message = "Step 1 saved" });
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToArray();
+                return Json(new { success = false, errors });
+            }
+
+            try
+            {
+                var userId = _userManager.GetUserId(User);
+                await _agentService.UpdatePersonalInfoAsync(userId, dto);
+                return Json(new { success = true, message = "Step 1 saved" });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, errors = new[] { "Server error: " + ex.Message } });
+            }
         }
-
         // ===== STEP 2 AJAX =====
         [HttpPost]
         public async Task<IActionResult> SaveStep2()

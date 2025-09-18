@@ -39,6 +39,19 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    // åäÇ ÈÊÍÏÏ æŞÊ ÕáÇÍíÉ Çáßæßí
+    options.ExpireTimeSpan = TimeSpan.FromDays(7); // ÃÓÈæÚ
+
+    // áæ ÚÇæÒ Çáßæßí ÊÊÌÏÏ áæ ÇáíæÒÑ äÔØ
+    options.SlidingExpiration = true;
+
+    // ÇÓã Çáßæßí (ÇÎÊíÇÑí)
+    options.Cookie.Name = "YwminaAuth";
+});
+
+
 // Services
 
 builder.Services.AddScoped<IHeaderServers, HeaderServers>();

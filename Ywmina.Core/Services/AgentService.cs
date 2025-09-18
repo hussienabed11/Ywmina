@@ -64,20 +64,47 @@ namespace Ywmina.Core.Services
             {
                 user.FullName = dto.FullName;
                 user.Email = dto.Email;
+
+                // ✅ لو رفع صورة جديدة
+                if (dto.ProfilePicture != null && dto.ProfilePicture.Length > 0)
+                {
+                    // لو فيه صورة قديمة نمسحها
+                    if (!string.IsNullOrEmpty(user.ProfilePictureUrl))
+                    {
+                        var oldPath = Path.Combine(_env.WebRootPath, "uploads", user.ProfilePictureUrl);
+                        if (File.Exists(oldPath))
+                        {
+                            File.Delete(oldPath);
+                        }
+                    }
+
+                    // نخزن الصورة الجديدة
+                    var fileName = $"{Guid.NewGuid()}{Path.GetExtension(dto.ProfilePicture.FileName)}";
+                    var filePath = Path.Combine(_env.WebRootPath, "uploads", fileName);
+
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await dto.ProfilePicture.CopyToAsync(stream);
+                    }
+
+                    // نخزن اسم الصورة في الداتابيز
+                    user.ProfilePictureUrl = fileName;
+                }
+
                 await _userManager.UpdateAsync(user);
             }
 
             profile.PhoneNumber = dto.Phone;
             profile.DateOfBirth = dto.DateOfBirth;
             profile.Nationality = dto.Nationality;
-            profile.Country = dto.Country;
-            profile.City = dto.City;
+            //profile.Country = dto.Country;
+            //profile.City = dto.City;
             profile.Address = dto.Address;
             profile.FieldOfStudy = dto.FieldOfStudy;
             profile.LevelOfEducation = dto.EducationLevel;
             profile.Institution = dto.Institution;
             profile.InstitutionURL = dto.InstitutionUrl;
-          // profile.StartDate = dto.StartDate;
+            // profile.StartDate = dto.StartDate;
             profile.EndDate = dto.EndDate;
 
             await CheckAndMarkProfileCompleted(profile);

@@ -12,7 +12,7 @@
                 <!-- نفس الأيقونة -->
             </svg>
         </button>
-        <button class="logout-btn" onclick="window.location.href='/index.html'">
+        <button class="logout-btn" onclick="window.location.href='/Auth/Logout'">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path d="M19 21C19.55 21 20.0207 20.8043 20.412 20.413C20.8033 20.0217 20.9993 19.5507 21 19V5C21 4.45 20.804 3.97933 20.412 3.588C20.02 3.19667 19.5493 3.00067 19 3H12V5H19V19H12V21H19ZM8 17L9.375 15.55L6.825 13H15V11H6.825L9.375 8.45L8 7L3 12L8 17Z" fill="#FF1313" />
             </svg>
@@ -52,9 +52,21 @@
             <!-- STEP 1 FORM -->
             <div id="step1" class="form-step active">
                 <form id="form-step1">
-                    <div class="profile-image-container">
-                        <img src="/dashboards/agent/Ellipse 4.svg" alt="Profile" class="profile-img" />
-                        <button type="button" class="edit-profile-btn">Edit</button>
+                    <!-- Profile Picture -->
+                    <div class="form-group">
+                        <label class="form-label">Profile Picture</label>
+                        <input name="ProfilePicture" type="file" accept="image/*" class="form-control" id="profilePictureInput" onchange="showProfileImagePreview(this)" />
+                        <div class="text-danger field-validation" data-valmsg-for="ProfilePicture"></div>
+                        <div id="profileImagePreviewContainer" style="margin-top: 10px;">
+                            @if (!string.IsNullOrEmpty(ViewBag.ProfilePictureUrl))
+                            {
+                                <img src="~/uploads/@ViewBag.ProfilePictureUrl" alt="Profile" class="profile-preview-img" />
+                            }
+                            else
+                            {
+                                <img src="/dashboards/agent/Ellipse 4.svg" alt="Default Profile" class="profile-preview-img" />
+                            }
+                        </div>
                     </div>
 
                     <div class="form-group">
@@ -87,7 +99,7 @@
                             </select>
                             <div class="text-danger field-validation" data-valmsg-for="Nationality"></div>
                         </div>
-                        <div class="form-group col-md-6">
+                      @*   <div class="form-group col-md-6">
                             <select name="Country" class="form-control">
                                 <option value="">Country</option>
                                 <option value="Egypt">Egypt</option>
@@ -95,13 +107,13 @@
                                 <option value="Germany">Germany</option>
                             </select>
                             <div class="text-danger field-validation" data-valmsg-for="Country"></div>
-                        </div>
+                        </div> *@
                     </div>
 
-                    <div class="form-group">
+                   @*  <div class="form-group">
                         <input name="City" class="form-control" placeholder="City" />
                         <div class="text-danger field-validation" data-valmsg-for="City"></div>
-                    </div>
+                    </div> *@
 
                     <div class="form-group">
                         <input name="Address" class="form-control" placeholder="Address" />
@@ -131,10 +143,6 @@
                     </div>
 
                     <div class="row">
-                        <div class="form-group col-md-6">
-                            <input name="StartDate" type="date" class="form-control" placeholder="Start Date" />
-                            <div class="text-danger field-validation" data-valmsg-for="StartDate"></div>
-                        </div>
                         <div class="form-group col-md-6">
                             <input name="EndDate" type="date" class="form-control" placeholder="End Date" />
                             <div class="text-danger field-validation" data-valmsg-for="EndDate"></div>
@@ -169,7 +177,6 @@
                             <option value="">Select Language</option>
                             <option value="English">English</option>
                             <option value="German">German</option>
-                            <option value="Arabic">Arabic</option>
                         </select>
                         <div class="text-danger field-validation" data-valmsg-for="Language"></div>
                     </div>
@@ -427,7 +434,94 @@
         color: #666;
         margin-bottom: 8px;
     }
+
+    .profile-preview-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-top: 10px;
+        border: 2px solid #eee;
+    }
 </style>
+
+<script>
+     document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const response = await fetch("/AgentProfile/GetProfileData");
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (!result.success) {
+            console.warn("No profile data found");
+            return;
+        }
+
+        // 🟢 Step 1 Data — لاحظ: نفس الحروف الكبيرة زي الـ C# (PascalCase)
+        const step1 = result.step1;
+        document.querySelector("input[name='FullName']").value = step1.FullName || "";
+        document.querySelector("input[name='Email']").value = step1.Email || "";
+        document.querySelector("input[name='Phone']").value = step1.Phone || "";
+        document.querySelector("input[name='DateOfBirth']").value = step1.DateOfBirth || "";
+        document.querySelector("select[name='Nationality']").value = step1.Nationality || "";
+        // document.querySelector("select[name='Country']").value = step1.Country || "";
+        // document.querySelector("input[name='City']").value = step1.City || "";
+        document.querySelector("input[name='Address']").value = step1.Address || "";
+        document.querySelector("input[name='EducationLevel']").value = step1.EducationLevel || "";
+        document.querySelector("input[name='FieldOfStudy']").value = step1.FieldOfStudy || "";
+        document.querySelector("input[name='Institution']").value = step1.Institution || "";
+        document.querySelector("input[name='InstitutionUrl']").value = step1.InstitutionUrl || "";
+        document.querySelector("input[name='EndDate']").value = step1.EndDate || "";
+
+        if (step1.ProfilePictureUrl) {
+            const img = document.querySelector(".profile-preview-img");
+            img.src = `/uploads/${step1.ProfilePictureUrl}`;
+        }
+
+        // 🟢 Step 2 Data
+        const step2 = result.step2;
+        document.querySelector("input[name='CurrentJobTitle']").value = step2.CurrentJobTitle || "";
+        document.querySelector("input[name='YearsOfExperience']").value = step2.YearsOfExperience || "";
+        document.querySelector("input[name='Skills']").value = step2.Skills || "";
+        document.querySelector("select[name='Language']").value = step2.Language || "";
+
+        if (step2.VoiceFileUrl) {
+            const audioPlayer = document.getElementById("audioPlayer");
+            audioPlayer.src = step2.VoiceFileUrl;
+            audioPlayer.style.display = "block";
+        }
+
+        // 🟢 Step 3 Data
+        const step3 = result.step3;
+        document.querySelector("select[name='EmploymentType']").value = step3.EmploymentType || "Full-Time";
+        document.querySelector("input[name='ExpectedSalary']").value = step3.ExpectedSalary || "";
+        document.querySelector("textarea[name='CoverLetter']").value = step3.CoverLetter || "";
+        document.querySelector("#step3 input[name='Skills']").value = step3.Skills || "";
+
+        if (step3.CvFileUrl) {
+            const fileNameDiv = document.getElementById("fileNameDisplay");
+            fileNameDiv.innerText = "Current CV: " + step3.CvFileUrl.split('/').pop();
+        }
+
+    } catch (err) {
+        console.error("Error loading profile data:", err);
+        alert("Failed to load your
+
+    function showProfileImagePreview(input) {
+        const previewImg = document.querySelector('.profile-preview-img');
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
 
 @section Scripts {
     <script>
@@ -439,7 +533,6 @@
             loadFormData();
         });
 
-        // ===== Voice Recording =====
         document.getElementById('recordBtn').addEventListener('click', toggleRecording);
 
         async function toggleRecording() {
@@ -465,10 +558,9 @@
                         audioPlayer.style.display = 'block';
                         statusDiv.textContent = "Recording saved. You can play it now.";
 
-                        // Convert to Base64 and store in hidden input
                         const reader = new FileReader();
                         reader.onload = () => {
-                            document.getElementById('VoiceFileBase64').value = reader.result.split(',')[1]; // remove data:audio/wav;base64,
+                            document.getElementById('VoiceFileBase64').value = reader.result.split(',')[1];
                         };
                         reader.readAsDataURL(audioBlob);
                     };
@@ -491,7 +583,6 @@
             }
         }
 
-        // ===== Show CV File Name =====
         function showFileName(input) {
             const fileNameDisplay = document.getElementById('fileNameDisplay');
             if (input.files.length > 0) {
@@ -501,7 +592,6 @@
             }
         }
 
-        // ===== Navigation & Save =====
         function showStep(step) {
             document.querySelectorAll('.form-step').forEach(el => el.style.display = 'none');
             document.querySelectorAll('.step').forEach(el => el.classList.remove('active', 'completed'));
@@ -514,34 +604,103 @@
             }
         }
 
-        async function saveStep(step) {
+                    async function saveStep(step) {
             const form = document.getElementById('form-step' + step);
             const formData = new FormData(form);
             const url = `/AgentProfile/SaveStep${step}`;
 
-            // For Step 2, if we have base64 audio, convert it to Blob and append as file
-            if (step === 2) {
-                const base64Audio = document.getElementById('VoiceFileBase64').value;
-                if (base64Audio) {
-                    const byteCharacters = atob(base64Audio);
-                    const byteNumbers = new Array(byteCharacters.length);
-                    for (let i = 0; i < byteCharacters.length; i++) {
-                        byteNumbers[i] = byteCharacters.charCodeAt(i);
-                    }
-                    const byteArray = new Uint8Array(byteNumbers);
-                    const blob = new Blob([byteArray], { type: 'audio/wav' });
-                    formData.set('VoiceFile', blob, 'recording.wav');
-                }
-            }
-
             try {
-                const response = await fetch(url, {
-                    method: 'POST',
-                    body: step === 1 ? JSON.stringify(Object.fromEntries(formData)) : formData,
-                    headers: step === 1 ? { 'Content-Type': 'application/json' } : {}
-                });
+                let response;
 
-                const result = await response.json();
+                if (step === 1) {
+                    // 👇 نفصل ProfilePicture
+                    const profilePictureFile = formData.get('ProfilePicture');
+                    formData.delete('ProfilePicture'); // نمسحه من الـ FormData عشان ميبقاش في الـ JSON
+
+                    // نحول باقي البيانات لـ JSON
+                    const data = {};
+                    for (let [key, value] of formData.entries()) {
+                        data[key] = value;
+                    }
+
+                    console.log('Sending Step 1 Data (without ProfilePicture):', data);
+
+                    response = await fetch(url, {
+                        method: 'POST',
+                        body: JSON.stringify(data),
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        console.error('Server Error (Step 1):', errorText);
+                        alert('Server error in Step 1: ' + errorText);
+                        return;
+                    }
+
+                    // 👇 لو في صورة — نرفعها بمفردها
+                    if (profilePictureFile && profilePictureFile.size > 0) {
+                        const pictureFormData = new FormData();
+                        pictureFormData.append('ProfilePicture', profilePictureFile);
+
+                        const pictureResponse = await fetch('/AgentProfile/UploadProfilePicture', {
+                            method: 'POST',
+                            body: pictureFormData
+                        });
+
+                        if (!pictureResponse.ok) {
+                            const pictureError = await pictureResponse.text();
+                            console.error('Profile Picture Upload Failed:', pictureError);
+                            alert('Failed to upload profile picture.');
+                        } else {
+                            const pictureResult = await pictureResponse.json();
+                            if (pictureResult.success) {
+                                console.log('Profile picture uploaded successfully.');
+                                // يمكنك تحديث صورة البروفايل في الواجهة لو عايز
+                                const previewImg = document.querySelector('.profile-preview-img');
+                                previewImg.src = pictureResult.imageUrl;
+                            }
+                        }
+                    }
+                }
+                else if (step === 2) {
+                    const base64Audio = document.getElementById('VoiceFileBase64').value;
+                    if (base64Audio) {
+                        const byteCharacters = atob(base64Audio);
+                        const byteNumbers = new Array(byteCharacters.length);
+                        for (let i = 0; i < byteCharacters.length; i++) {
+                            byteNumbers[i] = byteCharacters.charCodeAt(i);
+                        }
+                        const byteArray = new Uint8Array(byteNumbers);
+                        const blob = new Blob([byteArray], { type: 'audio/wav' });
+                        formData.set('VoiceFile', blob, 'recording.wav');
+                    }
+
+                    response = await fetch(url, {
+                        method: 'POST',
+                        body: formData
+                    });
+                }
+                else {
+                    response = await fetch(url, {
+                        method: 'POST',
+                        body: formData
+                    });
+                }
+
+                const responseText = await response.text();
+                console.log('Raw Response:', responseText);
+
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (e) {
+                    console.error('Invalid JSON Response:', responseText);
+                    alert('Invalid server response. Check console for details.');
+                    return;
+                }
 
                 if (result.success) {
                     saveFormData(step, Object.fromEntries(formData));
@@ -557,13 +716,13 @@
                     displayErrors(result.errors);
                 }
             } catch (error) {
-                console.error('Error:', error);
-                alert('حدث خطأ أثناء الحفظ.');
+                console.error('Error in saveStep:', error);
+                alert('An unexpected error occurred. Please check console.');
             }
         }
 
+
         function saveFormData(step, data) {
-            // Remove base64 from saved data to avoid bloat
             if (data.VoiceFileBase64) delete data.VoiceFileBase64;
             sessionStorage.setItem('step' + step + 'Data', JSON.stringify(data));
         }
@@ -588,7 +747,6 @@
                             }
                         }
 
-                        // خاص بـ Step 3: عرض اسم الملف لو موجود
                         if (step === 3 && data.CvFile_name) {
                             document.getElementById('fileNameDisplay').textContent = `Selected file: ${data.CvFile_name}`;
                         }
