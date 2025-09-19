@@ -44,6 +44,8 @@ namespace Ywmina.Infrastructure.Entites
 
         // Step 3: Additional Details
         public string? EmploymentType { get; set; }
+
+        [Column(TypeName = "decimal(18,2)")]
         public decimal? ExpectedSalary { get; set; }
         public string? NotesCoverLetter { get; set; }
         public string? CvFilePath { get; set; }

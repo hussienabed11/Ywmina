@@ -342,6 +342,37 @@ namespace Ywmina.Infrastructure.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("Ywmina.Infrastructure.Entites.Company", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("BusinessName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("ContactInfo")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Industry")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("LogoPath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("Companies");
+                });
+
             modelBuilder.Entity("Ywmina.Infrastructure.Entites.Subscription", b =>
                 {
                     b.Property<int>("Id")
@@ -415,6 +446,17 @@ namespace Ywmina.Infrastructure.Migrations
                     b.HasOne("Ywmina.Infrastructure.Entites.AppUser", "AppUser")
                         .WithOne("AgentProfile")
                         .HasForeignKey("Ywmina.Infrastructure.Entites.AgentProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
+                });
+
+            modelBuilder.Entity("Ywmina.Infrastructure.Entites.Company", b =>
+                {
+                    b.HasOne("Ywmina.Infrastructure.Entites.AppUser", "AppUser")
+                        .WithMany()
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
