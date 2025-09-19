@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Ywmina.Core.Interface;
 using Ywmina.Infrastructure.DTOS.AuthDTO;
@@ -35,7 +37,7 @@ namespace Ywmina.App.Controllers
             var signIn = await _signInManager.PasswordSignInAsync(
                 dto.Email,
                 dto.Password,
-                isPersistent: false,
+                isPersistent: true,
                 lockoutOnFailure: false
             );
 
@@ -83,5 +85,17 @@ namespace Ywmina.App.Controllers
         {
             return View();
         }
+
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            await _signInManager.SignOutAsync();
+            return RedirectToAction("Index", "Home");
+        }
+
+
     }
 }

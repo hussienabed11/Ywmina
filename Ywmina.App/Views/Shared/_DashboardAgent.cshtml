@@ -1,4 +1,16 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Identity
+@using Ywmina.Infrastructure.Entites
+@inject UserManager<AppUser> UserManager
+
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var fullName = user?.FullName ?? "Guest";
+    var profilePicture = string.IsNullOrEmpty(user?.ProfilePictureUrl)
+        ? Url.Content("~/dashboards/agent/Ellipse 4.svg")
+        : user.ProfilePictureUrl;
+}
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -17,9 +29,10 @@
             </span>
             <span class="logo-text">YWMINA</span>
         </div>
+
         <div class="user-info">
-            <img src="~/dashboards/agent/Ellipse 4.svg" alt="Profile" class="user-img">
-            <span class="user-name">Aiden Max</span>
+            <img src="~/uploads/@profilePicture" alt="Profile" class="user-img" />
+            <span class="user-name">@fullName</span>
         </div>
     </header>
 

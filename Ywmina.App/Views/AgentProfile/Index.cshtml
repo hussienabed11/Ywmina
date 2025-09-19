@@ -12,12 +12,14 @@
                 <!-- نفس الأيقونة -->
             </svg>
         </button>
-        <button class="logout-btn" onclick="window.location.href='/index.html'">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M19 21C19.55 21 20.0207 20.8043 20.412 20.413C20.8033 20.0217 20.9993 19.5507 21 19V5C21 4.45 20.804 3.97933 20.412 3.588C20.02 3.19667 19.5493 3.00067 19 3H12V5H19V19H12V21H19ZM8 17L9.375 15.55L6.825 13H15V11H6.825L9.375 8.45L8 7L3 12L8 17Z" fill="#FF1313" />
-            </svg>
-            <span class="logout">Logout</span>
-        </button>
+        <form asp-controller="Auth" asp-action="Logout" method="post">
+            <button type="submit" class="logout-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M19 21C19.55 21 20.0207 20.8043 20.412 20.413C20.8033 20.0217 20.9993 19.5507 21 19V5C21 4.45 20.804 3.97933 20.412 3.588C20.02 3.19667 19.5493 3.00067 19 3H12V5H19V19H12V21H19ZM8 17L9.375 15.55L6.825 13H15V11H6.825L9.375 8.45L8 7L3 12L8 17Z" fill="#FF1313" />
+                </svg>
+                <span class="logout">Logout</span>
+            </button>
+        </form>
     </aside>
 
     <main class="content">
@@ -52,92 +54,98 @@
             <!-- STEP 1 FORM -->
             <div id="step1" class="form-step active">
                 <form id="form-step1">
-                    <div class="profile-image-container">
-                        <img src="/dashboards/agent/Ellipse 4.svg" alt="Profile" class="profile-img" />
-                        <button type="button" class="edit-profile-btn">Edit</button>
+                    <!-- Profile Picture -->
+                    <div class="form-group">
+                        <label for="ProfilePicture" class="form-label">Profile Picture</label>
+                        <input name="ProfilePicture" type="file" accept="image/*" class="form-control" id="ProfilePicture" onchange="showProfileImagePreview(this)" />
+                        <span class="text-danger field-validation" data-valmsg-for="ProfilePicture"></span>
+                        <div id="profileImagePreviewContainer" style="margin-top: 10px;">
+                            @if (!string.IsNullOrEmpty(ViewBag.ProfilePictureUrl))
+                            {
+                                <img src="~/uploads/@ViewBag.ProfilePictureUrl" alt="Profile" class="profile-preview-img" />
+                            }
+                            else
+                            {
+                                <img src="/dashboards/agent/Ellipse 4.svg" alt="Default Profile" class="profile-preview-img" />
+                            }
+                        </div>
                     </div>
 
                     <div class="form-group">
-                        <input name="FullName" class="form-control" placeholder="Full name" value="@ViewBag.FullName" />
-                        <div class="text-danger field-validation" data-valmsg-for="FullName"></div>
+                        <label for="FullName" class="form-label">Full Name</label>
+                        <input name="FullName" id="FullName" class="form-control" placeholder="Enter your full name" value="@ViewBag.FullName" />
+                        <span class="text-danger field-validation" data-valmsg-for="FullName"></span>
                     </div>
 
                     <div class="form-group">
-                        <input name="Email" type="email" class="form-control" placeholder="Email Address" value="@ViewBag.Email" />
-                        <div class="text-danger field-validation" data-valmsg-for="Email"></div>
+                        <label for="Email" class="form-label">Email Address</label>
+                        <input name="Email" type="email" id="Email" class="form-control" placeholder="Enter your email" value="@ViewBag.Email" />
+                        <span class="text-danger field-validation" data-valmsg-for="Email"></span>
                     </div>
 
                     <div class="form-group">
-                        <input name="Phone" type="tel" class="form-control" placeholder="Phone Number" />
-                        <div class="text-danger field-validation" data-valmsg-for="Phone"></div>
+                        <label for="Phone" class="form-label">Phone Number</label>
+                        <input name="Phone" type="tel" id="Phone" class="form-control" placeholder="Enter your phone" value="@ViewBag.Phone" />
+                        <span class="text-danger field-validation" data-valmsg-for="Phone"></span>
                     </div>
 
                     <div class="form-group">
-                        <input name="DateOfBirth" type="date" class="form-control" placeholder="MM/DD/YYYY" />
-                        <div class="text-danger field-validation" data-valmsg-for="DateOfBirth"></div>
+                        <label for="DateOfBirth" class="form-label">Date of Birth</label>
+                        <input name="DateOfBirth" type="date" id="DateOfBirth" class="form-control" value="@ViewBag.DateOfBirth" />
+                        <span class="text-danger field-validation" data-valmsg-for="DateOfBirth"></span>
                     </div>
 
                     <div class="row">
                         <div class="form-group col-md-6">
-                            <select name="Nationality" class="form-control">
-                                <option value="">Nationality</option>
-                                <option value="Egyptian">Egyptian</option>
-                                <option value="American">American</option>
-                                <option value="German">German</option>
+                            <label for="Nationality" class="form-label">Nationality</label>
+                            <select name="Nationality" id="Nationality" class="form-control">
+                                <option value="">Select Nationality</option>
+                                <option value="Egyptian" selected="@(ViewBag.Nationality == "Egyptian")">Egyptian</option>
+                                <option value="American" selected="@(ViewBag.Nationality == "American")">American</option>
+                                <option value="German" selected="@(ViewBag.Nationality == "German")">German</option>
                             </select>
-                            <div class="text-danger field-validation" data-valmsg-for="Nationality"></div>
+                            <span class="text-danger field-validation" data-valmsg-for="Nationality"></span>
                         </div>
-                        <div class="form-group col-md-6">
-                            <select name="Country" class="form-control">
-                                <option value="">Country</option>
-                                <option value="Egypt">Egypt</option>
-                                <option value="USA">USA</option>
-                                <option value="Germany">Germany</option>
-                            </select>
-                            <div class="text-danger field-validation" data-valmsg-for="Country"></div>
-                        </div>
+                       
                     </div>
 
                     <div class="form-group">
-                        <input name="City" class="form-control" placeholder="City" />
-                        <div class="text-danger field-validation" data-valmsg-for="City"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <input name="Address" class="form-control" placeholder="Address" />
-                        <div class="text-danger field-validation" data-valmsg-for="Address"></div>
+                        <label for="Address" class="form-label">Address</label>
+                        <input name="Address" id="Address" class="form-control" placeholder="Enter your address" value="@ViewBag.Address" />
+                        <span class="text-danger field-validation" data-valmsg-for="Address"></span>
                     </div>
 
                     <div class="row">
                         <div class="form-group col-md-6">
-                            <input name="EducationLevel" class="form-control" placeholder="Level of Education" />
-                            <div class="text-danger field-validation" data-valmsg-for="EducationLevel"></div>
+                            <label for="EducationLevel" class="form-label">Level of Education</label>
+                            <input name="EducationLevel" id="EducationLevel" class="form-control" placeholder="Enter education level" value="@ViewBag.EducationLevel" />
+                            <span class="text-danger field-validation" data-valmsg-for="EducationLevel"></span>
                         </div>
                         <div class="form-group col-md-6">
-                            <input name="FieldOfStudy" class="form-control" placeholder="Field of Study" />
-                            <div class="text-danger field-validation" data-valmsg-for="FieldOfStudy"></div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="form-group col-md-6">
-                            <input name="Institution" class="form-control" placeholder="Institution" />
-                            <div class="text-danger field-validation" data-valmsg-for="Institution"></div>
-                        </div>
-                        <div class="form-group col-md-6">
-                            <input name="InstitutionUrl" type="url" class="form-control" placeholder="Institution URL" />
-                            <div class="text-danger field-validation" data-valmsg-for="InstitutionUrl"></div>
+                            <label for="FieldOfStudy" class="form-label">Field of Study</label>
+                            <input name="FieldOfStudy" id="FieldOfStudy" class="form-control" placeholder="Enter field of study" value="@ViewBag.FieldOfStudy" />
+                            <span class="text-danger field-validation" data-valmsg-for="FieldOfStudy"></span>
                         </div>
                     </div>
 
                     <div class="row">
                         <div class="form-group col-md-6">
-                            <input name="StartDate" type="date" class="form-control" placeholder="Start Date" />
-                            <div class="text-danger field-validation" data-valmsg-for="StartDate"></div>
+                            <label for="Institution" class="form-label">Institution</label>
+                            <input name="Institution" id="Institution" class="form-control" placeholder="Enter institution" value="@ViewBag.Institution" />
+                            <span class="text-danger field-validation" data-valmsg-for="Institution"></span>
                         </div>
                         <div class="form-group col-md-6">
-                            <input name="EndDate" type="date" class="form-control" placeholder="End Date" />
-                            <div class="text-danger field-validation" data-valmsg-for="EndDate"></div>
+                            <label for="InstitutionUrl" class="form-label">Institution URL</label>
+                            <input name="InstitutionUrl" type="url" id="InstitutionUrl" class="form-control" placeholder="Enter institution URL" value="@ViewBag.InstitutionUrl" />
+                            <span class="text-danger field-validation" data-valmsg-for="InstitutionUrl"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="EndDate" class="form-label">End Date</label>
+                            <input name="EndDate" type="date" id="EndDate" class="form-control" value="@ViewBag.EndDate" />
+                            <span class="text-danger field-validation" data-valmsg-for="EndDate"></span>
                         </div>
                     </div>
 
@@ -149,29 +157,31 @@
             <div id="step2" class="form-step" style="display:none;">
                 <form id="form-step2" enctype="multipart/form-data">
                     <div class="form-group">
-                        <input name="CurrentJobTitle" class="form-control" placeholder="Current Job Title" />
-                        <div class="text-danger field-validation" data-valmsg-for="CurrentJobTitle"></div>
+                        <label for="CurrentJobTitle" class="form-label">Current Job Title</label>
+                        <input name="CurrentJobTitle" class="form-control" placeholder="Current Job Title" value="@ViewBag.CurrentJobTitle" />
+                        <span class="text-danger field-validation" data-valmsg-for="CurrentJobTitle"></span>
                     </div>
 
                     <div class="form-group">
-                        <input name="YearsOfExperience" type="number" class="form-control" placeholder="Years of Experience" />
-                        <div class="text-danger field-validation" data-valmsg-for="YearsOfExperience"></div>
+                        <label for="YearsOfExperience" class="form-label">Years of Experience</label>
+                        <input name="YearsOfExperience" type="number" class="form-control" placeholder="Years of Experience" value="@ViewBag.YearsOfExperience" />
+                        <span class="text-danger field-validation" data-valmsg-for="YearsOfExperience"></span>
                     </div>
 
                     <div class="form-group">
-                        <input name="Skills" class="form-control" placeholder="Skills" />
-                        <div class="text-danger field-validation" data-valmsg-for="Skills"></div>
+                        <label for="Skills" class="form-label">Skills</label>
+                        <input name="Skills" class="form-control" placeholder="Skills" value="@ViewBag.SkillsStep2" />
+                        <span class="text-danger field-validation" data-valmsg-for="Skills"></span>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Languages</label>
-                        <select name="Language" class="form-control">
+                        <label for="Language" class="form-label">Languages</label>
+                       <select name="Language" class="form-control">
                             <option value="">Select Language</option>
-                            <option value="English">English</option>
-                            <option value="German">German</option>
-                            <option value="Arabic">Arabic</option>
-                        </select>
-                        <div class="text-danger field-validation" data-valmsg-for="Language"></div>
+                            <option value="English" selected="@(ViewBag.Language == "English")">English</option>
+                            <option value="German" selected="@(ViewBag.Language == "German")">German</option>
+                       </select>
+                        <span class="text-danger field-validation" data-valmsg-for="Language"></span>
                     </div>
 
                     <!-- Voice Introduction -->
@@ -181,7 +191,7 @@
                             <button type="button" id="recordBtn" class="record-btn">
                                 <span id="recordBtnText">Record</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
-                                    <path d="M7.17847 5.10713C7.17847 4.1694 7.55098 3.27007 8.21405 2.607C8.87713 1.94392 9.77645 1.57141 10.7142 1.57141C11.6519 1.57141 12.5512 1.94392 13.2143 2.607C13.8774 3.27007 14.2499 4.1694 14.2499 5.10713V10.7046C13.3837 11.083 12.6211 11.664 12.0263 12.3987C11.4315 13.1334 11.0219 14.0002 10.832 14.9262L10.7142 14.9286C9.77645 14.9286 8.87713 14.556 8.21405 13.893C7.55098 13.2299 7.17847 12.3306 7.17847 11.3928V5.10713ZM10.7268 16.5H10.7142C9.35968 16.5 8.06066 15.9619 7.10289 15.0041C6.14511 14.0464 5.60704 12.7473 5.60704 11.3928V10.8036C5.60704 10.6473 5.54495 10.4974 5.43444 10.3869C5.32393 10.2764 5.17404 10.2143 5.01775 10.2143C4.86146 10.2143 4.71158 10.2764 4.60106 10.3869C4.49055 10.4974 4.42847 10.6473 4.42847 10.8036V11.3928C4.42842 12.9579 5.01225 14.4667 6.06577 15.6242C7.11929 16.7816 8.5667 17.5043 10.1249 17.6511V19.8393C10.1249 19.9956 10.187 20.1454 10.2975 20.256C10.408 20.3665 10.5579 20.4286 10.7142 20.4286C10.8705 20.4286 11.0204 20.3665 11.1309 20.256C11.2414 20.1454 11.3035 19.9956 11.3035 19.8393V18.6788C10.9728 17.9964 10.777 17.2566 10.7268 16.5ZM16.607 20.0357C15.5651 20.0357 14.5659 19.6218 13.8291 18.885C13.0924 18.1483 12.6785 17.149 12.6785 16.1071C12.6785 15.0652 13.0924 14.066 13.8291 13.3292C14.5659 12.5925 15.5651 12.1786 16.607 12.1786C17.649 12.1786 18.6482 12.5925 19.385 13.3292C20.1217 14.066 20.5356 15.0652 20.5356 16.1071C20.5356 17.149 20.1217 18.1483 19.385 18.885C18.6482 19.6218 17.649 20.0357 16.607 20.0357ZM16.607 21.2143C17.9615 21.2143 19.2606 20.6762 20.2183 19.7184C21.1761 18.7606 21.7142 17.4616 21.7142 16.1071C21.7142 14.7526 21.1761 13.4536 20.2183 12.4958C19.2606 11.5381 17.9615 11 16.607 11C15.2525 11 13.9535 11.5381 12.9957 12.4958C12.038 13.4536 11.4999 14.7526 11.4999 16.1071C11.4999 17.4616 12.038 18.7606 12.9957 19.7184C13.9535 20.6762 15.2525 21.2143 16.607 21.2143ZM16.607 18.8571C17.3364 18.8571 18.0359 18.5674 18.5516 18.0517C19.0673 17.5359 19.357 16.8365 19.357 16.1071C19.357 15.3778 19.0673 14.6783 18.5516 14.1626C18.0359 13.6469 17.3364 13.3571 16.607 13.3571C15.8777 13.3571 15.1782 13.6469 14.6625 14.1626C14.1468 13.6469 13.857 15.3778 13.857 16.1071C13.857 16.8365 14.1468 17.5359 14.6625 18.0517C15.1782 18.5674 15.8777 18.8571 16.607 18.8571Z" fill="#F1F9F7" />
+                                    <!-- نفس الأيقونة -->
                                 </svg>
                             </button>
                         </div>
@@ -191,6 +201,13 @@
                         <audio id="audioPlayer" controls style="display:none; margin-top: 10px; width: 100%;"></audio>
                         <input type="hidden" name="VoiceFileBase64" id="VoiceFileBase64" />
                         <div id="recordingStatus" class="mt-2" style="color: #28433E; font-weight: bold;"></div>
+                        @if (!string.IsNullOrEmpty(ViewBag.VoiceFileUrl))
+                        {
+                            <audio id="audioPlayer" controls style="margin-top: 10px; width: 100%;">
+                                <source src="@ViewBag.VoiceFileUrl" type="audio/wav" />
+                                Your browser does not support the audio element.
+                            </audio>
+                        }
                     </div>
 
                     <button type="button" class="prev-btn" onclick="showStep(1)">Previous</button>
@@ -202,35 +219,44 @@
             <div id="step3" class="form-step" style="display:none;">
                 <form id="form-step3" enctype="multipart/form-data">
                     <div class="form-group">
-                        <label class="form-label">Employment Type</label>
-                        <select name="EmploymentType" class="form-control">
-                            <option value="Full-Time">Full-Time</option>
-                            <option value="Part-Time">Part-Time</option>
-                        </select>
-                        <div class="text-danger field-validation" data-valmsg-for="EmploymentType"></div>
+                        <label for="EmploymentType" class="form-label">Employment Type</label>
+                       <select name="EmploymentType" class="form-control">
+                            <option value="Full-Time" selected="@(ViewBag.EmploymentType == "Full-Time")">Full-Time</option>
+                            <option value="Part-Time" selected="@(ViewBag.EmploymentType == "Part-Time")">Part-Time</option>
+                       </select>
+                        <span class="text-danger field-validation" data-valmsg-for="EmploymentType"></span>
                     </div>
 
                     <div class="form-group">
-                        <input name="ExpectedSalary" type="number" step="0.01" class="form-control" placeholder="Expected Salary / Hourly Rate" />
-                        <div class="text-danger field-validation" data-valmsg-for="ExpectedSalary"></div>
+                        <label for="ExpectedSalary" class="form-label">Expected Salary / Hourly Rate</label>
+                        <input name="ExpectedSalary" type="number" step="0.01" class="form-control" placeholder="Expected Salary / Hourly Rate" value="@ViewBag.ExpectedSalary" />
+                        <span class="text-danger field-validation" data-valmsg-for="ExpectedSalary"></span>
                     </div>
 
                     <div class="form-group">
-                        <textarea name="CoverLetter" class="form-control notes-textarea" placeholder="Notes / Cover Letter"></textarea>
-                        <div class="text-danger field-validation" data-valmsg-for="CoverLetter"></div>
+                        <label for="CoverLetter" class="form-label">Notes / Cover Letter</label>
+                        <textarea name="CoverLetter" class="form-control notes-textarea" placeholder="Notes / Cover Letter">@ViewBag.CoverLetter</textarea>
+                        <span class="text-danger field-validation" data-valmsg-for="CoverLetter"></span>
                     </div>
 
                     <div class="form-group">
-                        <input name="Skills" class="form-control" placeholder="Additional Skills" />
-                        <div class="text-danger field-validation" data-valmsg-for="Skills"></div>
+                        <label for="Skills" class="form-label">Additional Skills</label>
+                        <input name="Skills" class="form-control" placeholder="Additional Skills" value="@ViewBag.SkillsStep3" />
+                        <span class="text-danger field-validation" data-valmsg-for="Skills"></span>
                     </div>
 
                     <!-- Upload CV -->
                     <div class="form-group">
-                        <label class="upload-cv-title">Upload CV</label>
-                        <input name="CvFile" type="file" accept=".pdf,.doc,.docx" class="form-control" id="cvFileInput" onchange="showFileName(this)" />
-                        <div class="text-danger field-validation" data-valmsg-for="CvFile"></div>
+                        <label for="CvFile" class="form-label">Upload CV</label>
+                        <input name="CvFile" type="file" accept=".pdf,.doc,.docx" class="form-control" id="CvFile" onchange="showFileName(this)" />
+                        <span class="text-danger field-validation" data-valmsg-for="CvFile"></span>
                         <div id="fileNameDisplay" class="mt-2" style="color: #28433E;"></div>
+                        @if (!string.IsNullOrEmpty(ViewBag.CvFileUrl))
+                        {
+                            <div id="fileNameDisplay" class="mt-2" style="color: #28433E;">
+                                Current CV: @System.IO.Path.GetFileName((string)ViewBag.CvFileUrl)
+                            </div>
+                        }
                     </div>
 
                     <button type="button" class="prev-btn" onclick="showStep(2)">Previous</button>
@@ -302,6 +328,13 @@
 
     .form-group {
         margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 5px;
+        color: #333;
+        display: block;
     }
 
     .form-control {
@@ -396,6 +429,7 @@
         font-size: 0.875em;
         margin-top: 0.25rem;
         color: #dc3545;
+        display: block;
     }
 
     .record-btn {
@@ -427,7 +461,29 @@
         color: #666;
         margin-bottom: 8px;
     }
+
+    .profile-preview-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-top: 10px;
+        border: 2px solid #eee;
+    }
 </style>
+
+<script>
+    function showProfileImagePreview(input) {
+        const previewImg = document.querySelector('.profile-preview-img');
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
 
 @section Scripts {
     <script>
@@ -439,7 +495,6 @@
             loadFormData();
         });
 
-        // ===== Voice Recording =====
         document.getElementById('recordBtn').addEventListener('click', toggleRecording);
 
         async function toggleRecording() {
@@ -465,10 +520,9 @@
                         audioPlayer.style.display = 'block';
                         statusDiv.textContent = "Recording saved. You can play it now.";
 
-                        // Convert to Base64 and store in hidden input
                         const reader = new FileReader();
                         reader.onload = () => {
-                            document.getElementById('VoiceFileBase64').value = reader.result.split(',')[1]; // remove data:audio/wav;base64,
+                            document.getElementById('VoiceFileBase64').value = reader.result.split(',')[1];
                         };
                         reader.readAsDataURL(audioBlob);
                     };
@@ -491,7 +545,6 @@
             }
         }
 
-        // ===== Show CV File Name =====
         function showFileName(input) {
             const fileNameDisplay = document.getElementById('fileNameDisplay');
             if (input.files.length > 0) {
@@ -501,7 +554,6 @@
             }
         }
 
-        // ===== Navigation & Save =====
         function showStep(step) {
             document.querySelectorAll('.form-step').forEach(el => el.style.display = 'none');
             document.querySelectorAll('.step').forEach(el => el.classList.remove('active', 'completed'));
@@ -519,33 +571,93 @@
             const formData = new FormData(form);
             const url = `/AgentProfile/SaveStep${step}`;
 
-            // For Step 2, if we have base64 audio, convert it to Blob and append as file
-            if (step === 2) {
-                const base64Audio = document.getElementById('VoiceFileBase64').value;
-                if (base64Audio) {
-                    const byteCharacters = atob(base64Audio);
-                    const byteNumbers = new Array(byteCharacters.length);
-                    for (let i = 0; i < byteCharacters.length; i++) {
-                        byteNumbers[i] = byteCharacters.charCodeAt(i);
-                    }
-                    const byteArray = new Uint8Array(byteNumbers);
-                    const blob = new Blob([byteArray], { type: 'audio/wav' });
-                    formData.set('VoiceFile', blob, 'recording.wav');
-                }
-            }
-
             try {
-                const response = await fetch(url, {
-                    method: 'POST',
-                    body: step === 1 ? JSON.stringify(Object.fromEntries(formData)) : formData,
-                    headers: step === 1 ? { 'Content-Type': 'application/json' } : {}
-                });
+                let response;
 
-                const result = await response.json();
+                if (step === 1) {
+                    const profilePictureFile = formData.get('ProfilePicture');
+                    formData.delete('ProfilePicture');
+
+                    const data = {};
+                    for (let [key, value] of formData.entries()) {
+                        data[key] = value;
+                    }
+
+                    response = await fetch(url, {
+                        method: 'POST',
+                        body: JSON.stringify(data),
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        console.error('Server Error (Step 1):', errorText);
+                        alert('Server error in Step 1: ' + errorText);
+                        return;
+                    }
+
+                    if (profilePictureFile && profilePictureFile.size > 0) {
+                        const pictureFormData = new FormData();
+                        pictureFormData.append('ProfilePicture', profilePictureFile);
+
+                        const pictureResponse = await fetch('/AgentProfile/UploadProfilePicture', {
+                            method: 'POST',
+                            body: pictureFormData
+                        });
+
+                        if (!pictureResponse.ok) {
+                            const pictureError = await pictureResponse.text();
+                            console.error('Profile Picture Upload Failed:', pictureError);
+                            alert('Failed to upload profile picture.');
+                        } else {
+                            const pictureResult = await pictureResponse.json();
+                            if (pictureResult.success) {
+                                console.log('Profile picture uploaded successfully.');
+                                const previewImg = document.querySelector('.profile-preview-img');
+                                previewImg.src = pictureResult.imageUrl;
+                            }
+                        }
+                    }
+                }
+                else if (step === 2) {
+                    const base64Audio = document.getElementById('VoiceFileBase64').value;
+                    if (base64Audio) {
+                        const byteCharacters = atob(base64Audio);
+                        const byteNumbers = new Array(byteCharacters.length);
+                        for (let i = 0; i < byteCharacters.length; i++) {
+                            byteNumbers[i] = byteCharacters.charCodeAt(i);
+                        }
+                        const byteArray = new Uint8Array(byteNumbers);
+                        const blob = new Blob([byteArray], { type: 'audio/wav' });
+                        formData.set('VoiceFile', blob, 'recording.wav');
+                    }
+
+                    response = await fetch(url, {
+                        method: 'POST',
+                        body: formData
+                    });
+                }
+                else {
+                    response = await fetch(url, {
+                        method: 'POST',
+                        body: formData
+                    });
+                }
+
+                const responseText = await response.text();
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (e) {
+                    console.error('Invalid JSON Response:', responseText);
+                    alert('Invalid server response.');
+                    return;
+                }
 
                 if (result.success) {
                     saveFormData(step, Object.fromEntries(formData));
-
                     if (step < 3) {
                         showStep(step + 1);
                     } else {
@@ -557,13 +669,12 @@
                     displayErrors(result.errors);
                 }
             } catch (error) {
-                console.error('Error:', error);
-                alert('حدث خطأ أثناء الحفظ.');
+                console.error('Error in saveStep:', error);
+                alert('An unexpected error occurred.');
             }
         }
 
         function saveFormData(step, data) {
-            // Remove base64 from saved data to avoid bloat
             if (data.VoiceFileBase64) delete data.VoiceFileBase64;
             sessionStorage.setItem('step' + step + 'Data', JSON.stringify(data));
         }
@@ -588,7 +699,6 @@
                             }
                         }
 
-                        // خاص بـ Step 3: عرض اسم الملف لو موجود
                         if (step === 3 && data.CvFile_name) {
                             document.getElementById('fileNameDisplay').textContent = `Selected file: ${data.CvFile_name}`;
                         }
@@ -598,12 +708,19 @@
         }
 
         function displayErrors(errors) {
-            document.querySelectorAll('.validation-summary').forEach(el => el.innerHTML = '');
-            document.querySelectorAll('.field-validation').forEach(el => el.innerHTML = '');
+            document.querySelectorAll('.field-validation').forEach(el => el.textContent = '');
 
             if (errors && errors.length) {
-                const summary = document.querySelector('.validation-summary');
-                summary.innerHTML = '<ul>' + errors.map(e => `<li>${e}</li>`).join('') + '</ul>';
+                errors.forEach(item => {
+                    if (typeof item === 'string') {
+                        console.warn('General error:', item);
+                    } else if (item.field && item.error) {
+                        const errorSpan = document.querySelector(`.field-validation[data-valmsg-for="${item.field}"]`);
+                        if (errorSpan) {
+                            errorSpan.textContent = item.error;
+                        }
+                    }
+                });
             }
         }
     </script>

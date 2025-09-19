@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Http;
+using System.ComponentModel.DataAnnotations;
 
 namespace Ywmina.Infrastructure.DTOS.AuthDTO.StepAgent
 {
@@ -26,11 +27,11 @@ namespace Ywmina.Infrastructure.DTOS.AuthDTO.StepAgent
         [Required(ErrorMessage = "Nationality is required")]
         public string Nationality { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Country is required")]
-        public string Country { get; set; } = string.Empty;
+        //[Required(ErrorMessage = "Country is required")]
+        //public string Country { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "City is required")]
-        public string City { get; set; } = string.Empty;
+        //[Required(ErrorMessage = "City is required")]
+        //public string City { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Address is required")]
         public string Address { get; set; } = string.Empty;
@@ -56,6 +57,9 @@ namespace Ywmina.Infrastructure.DTOS.AuthDTO.StepAgent
         [Required(ErrorMessage = "End date is required")]
         [Display(Name = "End Date")]
         public DateTime EndDate { get; set; }
+
+        public IFormFile? ProfilePicture { get; set; }
+
     }
 
 }
