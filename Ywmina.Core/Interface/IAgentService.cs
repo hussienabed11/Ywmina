@@ -14,7 +14,12 @@ namespace Ywmina.Core.Interface
      //   Task SetStatusAsync(string userId, AgentStatus status);
 
         Task UpdatePersonalInfoAsync(string userId, PersonalInfoDto dto);
-        Task UpdateProfessionalInfoAsync(string userId, ProfessionalInfoDto dto, IFormFile? voiceFile = null);
+          Task UpdateProfessionalInfoAsync(string userId, ProfessionalInfoDto dto, IFormFile? voiceFile = null);
+      //  Task UpdateProfessionalInfoAsync(
+      //    string userId,
+      //    ProfessionalInfoDto dto,
+      //    Dictionary<string, IFormFile> voices
+      //);
         Task UpdateAdditionalInfoAsync(string userId, AdditionalInfoDto dto, IFormFile? cvFile = null);
     }
 }

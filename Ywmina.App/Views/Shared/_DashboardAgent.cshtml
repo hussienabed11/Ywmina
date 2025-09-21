@@ -5,9 +5,7 @@
 @{
     var user = await UserManager.GetUserAsync(User);
     var fullName = user?.FullName ?? "Guest";
-    var profilePicture = string.IsNullOrEmpty(user?.ProfilePictureUrl)
-        ? Url.Content("~/dashboards/agent/Ellipse 4.svg")
-        : user.ProfilePictureUrl;
+    var profilePicture = user?.ProfilePictureUrl;
 }
 
 <!DOCTYPE html>
@@ -18,6 +16,7 @@
     <title>@ViewData["Title"] - YWMINA</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/dashboards/agent/agent.css" asp-append-version="true" />
+
 </head>
 <body>
     <header class="top-header">
@@ -30,10 +29,20 @@
             <span class="logo-text">YWMINA</span>
         </div>
 
-        <div class="user-info">
-            <img src="~/uploads/@profilePicture" alt="Profile" class="user-img" />
-            <span class="user-name">@fullName</span>
-        </div>
+        @if (!string.IsNullOrEmpty(profilePicture))
+        {
+            <div class="user-info">
+                <img src="~/uploads/@profilePicture" alt="Profile" class="user-img" />
+                <span class="user-name">@fullName</span>
+            </div>
+        }
+        else
+        {
+            <div class="user-info">
+                <img src="/dashboards/agent/Ellipse 4.svg" alt="Default Profile" />
+                <span class="user-name">@fullName</span>
+            </div>
+        }
     </header>
 
     <div class="container-fluid">

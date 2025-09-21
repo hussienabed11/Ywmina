@@ -496,3 +496,22 @@ line-height: normal;
     margin-top: 5px;
     display: block;
   }
+
+/* Validation error messages */
+.text-danger, .field-validation-error {
+    color: #dc3545;
+    font-size: 0.9rem;
+    margin-top: 4px;
+    display: block;
+}
+
+/* Success / Error input borders */
+.input-validation-error {
+    border: 2px solid #dc3545 !important;
+    box-shadow: 0 0 5px rgba(220, 53, 69, 0.3);
+}
+
+.valid-input {
+    border: 2px solid #28a745 !important;
+    box-shadow: 0 0 5px rgba(40, 167, 69, 0.3);
+}

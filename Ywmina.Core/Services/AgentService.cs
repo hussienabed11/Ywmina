@@ -35,12 +35,12 @@ namespace Ywmina.Core.Services
         private async Task<AgentProfile> GetOrCreateProfileAsync(string userId)
         {
             var profile = await _db.AgentProfiles
-                .Include(p => p.AppUser)  // نحمل اليوزر كمان
+                .Include(p => p.AppUser)  
                 .FirstOrDefaultAsync(p => p.UserId == userId);
 
             if (profile == null)
             {
-                var user = await _db.Users.FindAsync(userId); // هات اليوزر
+                var user = await _db.Users.FindAsync(userId); 
                 profile = new AgentProfile
                 {
                     UserId = userId,
@@ -119,14 +119,44 @@ namespace Ywmina.Core.Services
             profile.CurrentJobTitle = dto.CurrentJobTitle;
             profile.YearsOfExperience = dto.YearsOfExperience;
             profile.Skills = dto.Skills;
-            profile.Languages = dto.Language;
+            profile.Languages = string.Join(",", dto.Language); // تخزين اللغات المختارة
 
-            if (voiceFile != null)
-                profile.VoiceRecord = await SaveFileAsync(voiceFile, "voices");
+            // 👇 لو فيه تسجيل صوت جديد للغة معينة
+            if (voiceFile != null && !string.IsNullOrEmpty(dto.SelectedLanguage))
+            {
+                var fileName = await SaveFileAsync(voiceFile, "voices");
+
+                // نحول الـ VoiceRecords لـ Dictionary
+                var records = ParseVoiceRecords(profile.VoiceRecord);
+
+                // نخزن/نستبدل التسجيل للغة دي — بس لو مفيش تسجيل قديم
+                if (!records.ContainsKey(dto.SelectedLanguage))
+                {
+                    records[dto.SelectedLanguage] = fileName;
+                    profile.VoiceRecord = string.Join(",", records.Select(kvp => $"{kvp.Key}:{kvp.Value}"));
+                }
+            }
 
             await CheckAndMarkProfileCompleted(profile);
             await _db.SaveChangesAsync();
         }
+
+        // 👇 Helper Method لتحويل String لـ Dictionary
+        private Dictionary<string, string> ParseVoiceRecords(string? recordsStr)
+        {
+            var dict = new Dictionary<string, string>();
+            if (string.IsNullOrEmpty(recordsStr)) return dict;
+
+            var pairs = recordsStr.Split(',', StringSplitOptions.RemoveEmptyEntries);
+            foreach (var pair in pairs)
+            {
+                var parts = pair.Split(':', 2);
+                if (parts.Length == 2)
+                    dict[parts[0]] = parts[1];
+            }
+            return dict;
+        }
+
 
         // ========= STEP 3 =========
         public async Task UpdateAdditionalInfoAsync(string userId, AdditionalInfoDto dto, IFormFile? cvFile = null)

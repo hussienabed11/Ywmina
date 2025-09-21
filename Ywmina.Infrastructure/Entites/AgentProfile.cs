@@ -41,6 +41,7 @@ namespace Ywmina.Infrastructure.Entites
         public string? Languages { get; set; }
         public string? LinkedInProfile { get; set; }
         public string? VoiceRecord { get; set; }
+      
 
         // Step 3: Additional Details
         public string? EmploymentType { get; set; }

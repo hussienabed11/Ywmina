@@ -24,10 +24,12 @@ namespace Ywmina.Infrastructure.DTOS.AuthDTO.StepAgent
         public string Skills { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Language is required")]
-        public string Language { get; set; } = string.Empty;
+        public List<string> Language { get; set; } = new();
+
 
         public string? VoiceFileBase64 { get; set; }
 
+        public string? SelectedLanguage { get; set; } // 👈 اللغة اللي بيسجل ليها دلوقتي
 
         // ملف الصوت
         [Display(Name = "Voice Introduction")]

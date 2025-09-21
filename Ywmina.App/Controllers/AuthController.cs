@@ -29,34 +29,44 @@ namespace Ywmina.App.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return View(dto);
 
+            // جلب اليوزر
+            var user = await _userManager.FindByEmailAsync(dto.Email);
+            if (user == null)
+            {
+                ModelState.AddModelError(string.Empty, "Invalid email or password.");
+                return View(dto);
+            }
+
+            // محاولة تسجيل الدخول
             var signIn = await _signInManager.PasswordSignInAsync(
-                dto.Email,
+                user,
                 dto.Password,
                 isPersistent: true,
                 lockoutOnFailure: false
             );
 
             if (!signIn.Succeeded)
-                return Unauthorized();
+            {
+                ModelState.AddModelError(string.Empty, "Invalid email or password.");
+                return View(dto);
+            }
 
-            var user = await _userManager.FindByEmailAsync(dto.Email);
-            if (user == null)
-                return Unauthorized();
-
-            // Check role
+            // التوجيه بناءً على الرول
             if (await _userManager.IsInRoleAsync(user, "Agent"))
             {
                 return RedirectToAction("Index", "AgentProfile");
             }
 
-            // Default redirect if not agent
+            // لو مش Agent يروح الهوم
             return RedirectToAction("Index", "Home");
         }
+
 
 
         [HttpGet]

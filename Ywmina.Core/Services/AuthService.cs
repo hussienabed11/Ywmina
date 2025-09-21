@@ -23,10 +23,32 @@ namespace Ywmina.Core.Services
 
         public async Task<IdentityResult> RegisterAgentAsync(RegisterDto dto)
         {
-            // 1. إنشاء يوزر جديد
+            // 1. Check if email already exists
+            var existingUser = await _userManager.FindByEmailAsync(dto.Email);
+            if (existingUser != null)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Code = "DuplicateEmail",
+                    Description = "This email address is already registered."
+                });
+            }
+
+            // 2. Generate UserName from email
+            var userName = dto.Email.Split('@')[0];
+            if (await _userManager.FindByNameAsync(userName) != null)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Code = "DuplicateUserName",
+                    Description = "This username is already taken, please try with a different email."
+                });
+            }
+
+            // 3. Create new user
             var user = new AppUser
             {
-                UserName = dto.Email,
+                UserName = userName,
                 Email = dto.Email,
                 FullName = dto.FullName,
                 IsProfileCompleted = false
@@ -36,17 +58,17 @@ namespace Ywmina.Core.Services
             if (!result.Succeeded)
                 return result;
 
-            // 2. التأكد إن رول Agent موجودة
+            // 4. Ensure Agent role exists
             if (!await _roleManager.RoleExistsAsync("Agent"))
             {
                 var role = new AppRole { Name = "Agent" };
                 await _roleManager.CreateAsync(role);
             }
 
-            // 3. ربط اليوزر بالرول Agent
+            // 5. Assign Agent role to user
             await _userManager.AddToRoleAsync(user, "Agent");
 
-            // 4. إنشاء بروفايل للـ Agent
+            // 6. Create Agent profile
             var profile = new AgentProfile
             {
                 UserId = user.Id,

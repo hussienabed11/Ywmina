@@ -79,7 +79,7 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="fullName">Full Name *</label>
-                            <input type="text" id="fullName" name="fullName" required />
+                            <input type="text" id="fullName" name="fullName"  />
                             <small class="error-text" id="fullNameError"></small>
                         </div>
                     </div>
@@ -88,13 +88,13 @@
       <div class="form-row">
         <div class="form-group">
           <label for="email">Email Address *</label>
-          <input type="text" id="email" name="email" required />
+          <input type="text" id="email" name="email"  />
           <small class="error-text" id="emailError"></small>
         </div>
 
         <div class="form-group">
           <label for="password">Password *</label>
-          <input type="password" id="password" name="password" required />
+          <input type="password" id="password" name="password"  />
           <small class="error-text" id="passwordError"></small>
         </div>
       </div>
@@ -108,6 +108,41 @@
   </div>
 </div>
 </div>
+
+<style>
+  .error-text {
+    color: #dc3545;
+    font-size: 0.9rem;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .success-input {
+    border: 2px solid #28a745 !important;
+    box-shadow: 0 0 5px rgba(40, 167, 69, 0.4);
+  }
+
+  .error-input {
+    border: 2px solid #dc3545 !important;
+    box-shadow: 0 0 5px rgba(220, 53, 69, 0.4);
+  }
+
+  .create-account-btn {
+    background-color: #34564F;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .create-account-btn:hover {
+    background-color: #28433E;
+    transform: translateY(-2px);
+  }
+</style>
+
 <script>
   const form = document.getElementById("registerForm");
   const fullName = document.getElementById("fullName");
@@ -117,31 +152,60 @@
   const emailError = document.getElementById("emailError");
   const passwordError = document.getElementById("passwordError");
 
+  const validateFullName = () => {
+    if (fullName.value.trim().length < 3) {
+      fullNameError.textContent = "Full Name must be at least 3 characters";
+      fullName.classList.add("error-input");
+      fullName.classList.remove("success-input");
+      return false;
+    }
+    fullNameError.textContent = "";
+    fullName.classList.add("success-input");
+    fullName.classList.remove("error-input");
+    return true;
+  };
+
+  const validateEmail = () => {
+    const emailPattern = /^[^ ]+@@[^ ]+\.[a-z]{2,}$/;
+    if (!email.value.match(emailPattern)) {
+      emailError.textContent = "Please enter a valid email address";
+      email.classList.add("error-input");
+      email.classList.remove("success-input");
+      return false;
+    }
+    emailError.textContent = "";
+    email.classList.add("success-input");
+    email.classList.remove("error-input");
+    return true;
+  };
+
+  const validatePassword = () => {
+    if (password.value.length < 6) {
+      passwordError.textContent = "Password must be at least 6 characters";
+      password.classList.add("error-input");
+      password.classList.remove("success-input");
+      return false;
+    }
+    passwordError.textContent = "";
+    password.classList.add("success-input");
+    password.classList.remove("error-input");
+    return true;
+  };
+
+  // Validate on typing
+  fullName.addEventListener("input", validateFullName);
+  email.addEventListener("input", validateEmail);
+  password.addEventListener("input", validatePassword);
+
+  // Validate on submit
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
 
-    let valid = true;
-    fullNameError.textContent = "";
-    emailError.textContent = "";
-    passwordError.textContent = "";
+    const validFullName = validateFullName();
+    const validEmail = validateEmail();
+    const validPassword = validatePassword();
 
-    if (fullName.value.trim().length < 3) {
-      fullNameError.textContent = "Full Name must be at least 3 characters";
-      valid = false;
-    }
-
-    const emailPattern = /^[^ ]+@@[^ ]+\.[a-z]{2,3}$/;
-    if (!email.value.match(emailPattern)) {
-      emailError.textContent = "Please enter a valid email address";
-      valid = false;
-    }
-
-    if (password.value.length < 6) {
-      passwordError.textContent = "Password must be at least 6 characters";
-      valid = false;
-    }
-
-    if (valid) {
+    if (validFullName && validEmail && validPassword) {
       const response = await fetch("/Auth/RegisterAgent", {
         method: "POST",
         headers: {
@@ -158,7 +222,19 @@
         window.location.href = "/";
       } else {
         const errorData = await response.json();
-        alert("Registration failed: " + JSON.stringify(errorData));
+        // لو جالك خطأ من السيرفر زي Duplicate Email
+        if (errorData && errorData.errors) {
+          if (errorData.errors.DuplicateEmail) {
+            emailError.textContent = errorData.errors.DuplicateEmail;
+            email.classList.add("error-input");
+          }
+          if (errorData.errors.DuplicateUserName) {
+            emailError.textContent = errorData.errors.DuplicateUserName;
+            email.classList.add("error-input");
+          }
+        } else {
+          alert("Registration failed, please try again.");
+        }
       }
     }
   });

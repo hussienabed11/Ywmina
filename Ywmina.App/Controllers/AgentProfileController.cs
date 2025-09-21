@@ -46,10 +46,11 @@ namespace Ywmina.App.Controllers
             ViewBag.CurrentJobTitle = profile?.CurrentJobTitle ?? "";
             ViewBag.YearsOfExperience = profile?.YearsOfExperience ?? 0;
             ViewBag.SkillsStep2 = profile?.Skills ?? "";
-            ViewBag.Language = profile?.Languages ?? "";
+            ViewBag.Languages = profile.Languages?.Split(',').ToList() ?? new List<string>();
             ViewBag.VoiceFileUrl = string.IsNullOrEmpty(profile?.VoiceRecord)
                 ? ""
                 : Url.Content(profile.VoiceRecord);
+            ViewBag.VoiceRecords = profile?.VoiceRecord ?? ""; // 👈 الجديد
 
             // 🟢 Step 3
             ViewBag.EmploymentType = profile?.EmploymentType ?? "Full-Time";
@@ -201,27 +202,27 @@ namespace Ywmina.App.Controllers
         [HttpPost]
         public async Task<IActionResult> SaveStep2([FromForm] ProfessionalInfoDto dto)
         {
-            if (!ModelState.IsValid)
+            if (dto == null)
             {
-                var errors = ModelState
-                    .Where(x => x.Value.Errors.Count > 0)
-                    .ToDictionary(
-                        x => x.Key,
-                        x => x.Value.Errors.Select(e => e.ErrorMessage).ToArray()
-                    );
-                return Json(new { success = false, errors });
+                return Json(new { success = false, errors = new[] { "Invalid data format." } });
+            }
+
+            if (string.IsNullOrWhiteSpace(dto.CurrentJobTitle) ||
+                string.IsNullOrWhiteSpace(dto.Skills) ||
+                dto.Language == null || !dto.Language.Any())
+            {
+                return Json(new { success = false, errors = new[] { "Please fill all required fields." } });
             }
 
             try
             {
                 var userId = _userManager.GetUserId(User);
-
                 IFormFile? voiceFile = null;
 
                 if (!string.IsNullOrEmpty(dto.VoiceFileBase64))
                 {
                     var bytes = Convert.FromBase64String(dto.VoiceFileBase64);
-                    voiceFile = new FormFile(new MemoryStream(bytes), 0, bytes.Length, "VoiceFile", "recording.wav")
+                    voiceFile = new FormFile(new MemoryStream(bytes), 0, bytes.Length, "VoiceFile", $"recording_{dto.SelectedLanguage}.wav")
                     {
                         Headers = new HeaderDictionary(),
                         ContentType = "audio/wav"
@@ -229,12 +230,11 @@ namespace Ywmina.App.Controllers
                 }
 
                 await _agentService.UpdateProfessionalInfoAsync(userId, dto, voiceFile);
-
                 return Json(new { success = true, message = "Step 2 saved" });
             }
             catch (Exception ex)
             {
-                return Json(new { success = false, errors = new { General = new[] { "Server error: " + ex.Message } } });
+                return Json(new { success = false, errors = new[] { "Server error: " + ex.Message } });
             }
         }
 
