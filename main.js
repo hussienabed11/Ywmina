@@ -194,11 +194,21 @@ document.addEventListener("DOMContentLoaded", function () {
       message.nextElementSibling.textContent = "Message must be at least 10 characters.";
       isValid = false;
     }
-
-    // لو كله صح
     if (isValid) {
       alert("Form submitted successfully!");
       form.reset();
     }
   });
-  
+  const buttons = document.querySelectorAll(".nav-btn");
+const sections = document.querySelectorAll(".section");
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    buttons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    sections.forEach(sec => sec.classList.add("hidden"));
+    const target = btn.getAttribute("data-target");
+    document.getElementById(target).classList.remove("hidden");
+  });
+});

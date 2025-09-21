@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent approved</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .modal-content {
+      position: relative;
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Close Btn */
+    .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .icon-wrapper {
+      border-radius: 28px;
+      border: 8px solid #ECFDF3;
+      background: #D1FADF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 28px;
+      color: #181D27;
+    }
+
+    /* Body */
+    .modal-body {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      color: #535862;
+      margin-bottom: 20px;
+    }
+
+    /* Footer */
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .done-btn {
+      border-radius: 8px;
+      border: 1px solid #569084;
+      background: #569084;
+      color: #FFF;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      padding: 8px 16px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px 0 rgba(10, 13, 18, 0.05);
+    }
+    .cancel-btn {
+  color: var(--Gray-700, #414651);
+
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 24px; /* 150% */
+
+  border-radius: 8px;
+  border: 1px solid var(--Gray-300, #D5D7DA);
+  background: var(--Base-White, #FFF);
+
+  padding: 8px 16px;
+  cursor: pointer;
+
+  /* Shadow/xs */
+  box-shadow: 0 1px 2px 0 rgba(10, 13, 18, 0.05);
+}
+
+.cancel-btn:hover {
+  background: #f9f9f9;
+}
+
+.done-btn {
+  color: var(--Base-White, #FFF);
+
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 24px; /* 150% */
+
+  border-radius: 8px;
+  border: 1px solid var(--Foundation-Green-Dark, #569084);
+  background: var(--Foundation-Green-Dark, #569084);
+
+  padding: 8px 16px;
+  cursor: pointer;
+
+  /* Shadow/xs */
+  box-shadow: 0 1px 2px 0 rgba(10, 13, 18, 0.05);
+}
+
+.done-btn:hover {
+  background: #417362;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="modal-content">
+    <!-- Close Button -->
+    <button class="close-btn" onclick="window.location.href='Agents.html'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none">
+        <path d="M18 6L6 18M6 6L18 18" stroke="#717680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="icon-wrapper">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none">
+          <path d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#039855" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Agent Approved & Activated 🎉</h3>
+    </div>
+
+    <!-- Body -->
+    <p class="modal-body">
+      This agent has been successfully approved and is now active on the platform. They can start receiving assignments and will appear in the active agents list.
+    </p>
+
+    <!-- Footer -->
+<div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;">
+  <!-- Cancel button -->
+  <button class="cancel-btn">Cancel</button>
+
+  <!-- Done button -->
+  <button class="done-btn" onclick="window.location.href='../Agents.html'">Assign to Company</button>
+</div>
+
+  </div>
+
+</body>
+</html>
