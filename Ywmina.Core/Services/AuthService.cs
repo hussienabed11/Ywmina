@@ -79,6 +79,42 @@ namespace Ywmina.Core.Services
 
             return result;
         }
+        public async Task<IdentityResult> RegisterCompanyAsync(RegisterDto dto)
+        {
+            // 1. إنشاء يوزر جديد
+            var user = new AppUser
+            {
+                UserName = dto.Email,
+                Email = dto.Email,
+                FullName = dto.FullName,
+                IsProfileCompleted = false
+            };
+
+            var result = await _userManager.CreateAsync(user, dto.Password);
+            if (!result.Succeeded)
+                return result;
+
+            // 2. التأكد إن رول Agent موجودة
+            if (!await _roleManager.RoleExistsAsync("Company"))
+            {
+                var role = new AppRole { Name = "Company" };
+                await _roleManager.CreateAsync(role);
+            }
+
+            // 3. ربط اليوزر بالرول Agent
+            await _userManager.AddToRoleAsync(user, "Company");
+
+            // 4. إنشاء بروفايل للـ Agent
+            var profile = new Company
+            {
+                UserId = user.Id,
+                //Status = AgentStatus.NewComing
+            };
+            _db.Companies.Add(profile);
+            await _db.SaveChangesAsync();
+
+            return result;
+        }
 
         public async Task<SignInResult> PasswordSignInAsync(LoginDto dto)
         {

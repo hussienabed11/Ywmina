@@ -14,7 +14,8 @@ namespace Ywmina.Infrastructure.Entites
         [Required, MaxLength(100)]
         public string FullName { get; set; }
 
-
+        [MaxLength(200)]
+        public string? CompanyName { get; set; }
         public string? ProfilePictureUrl { get; set; }
 
         public bool IsProfileCompleted { get; set; } = false;

@@ -58,7 +58,7 @@ builder.Services.AddScoped<IHeaderServers, HeaderServers>();
 builder.Services.AddScoped<IContactService, ContactService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IAgentService, AgentService>();
-
+builder.Services.AddScoped<ICompanyService, CompanyService>();
 
 
 builder.Services.ConfigureApplicationCookie(options =>
