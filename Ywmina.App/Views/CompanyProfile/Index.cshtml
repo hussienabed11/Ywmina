@@ -1,6 +1,276 @@
-﻿namespace Ywmina.App.Views.CompanyProfile
-{
-    public class Index
-    {
-    }
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_CompanyDashboard.cshtml";
 }
+
+<!-- dashboard.html -->
+<section class="dashboard">
+    <!-- Drawer -->
+    <aside class="drawer">
+        <button class="profile-btn">
+            <span>Profile</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <g clip-path="url(#clip0_781_6820)">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M13.3327 7.49984C13.3327 8.38389 12.9815 9.23174 12.3564 9.85686C11.7313 10.482 10.8834 10.8332 9.99935 10.8332C9.11529 10.8332 8.26745 10.482 7.64233 9.85686C7.0172 9.23174 6.66602 8.38389 6.66602 7.49984C6.66602 6.61578 7.0172 5.76794 7.64233 5.14281C8.26745 4.51769 9.11529 4.1665 9.99935 4.1665C10.8834 4.1665 11.7313 4.51769 12.3564 5.14281C12.9815 5.76794 13.3327 6.61578 13.3327 7.49984ZM11.666 7.49984C11.666 7.94186 11.4904 8.36579 11.1779 8.67835C10.8653 8.99091 10.4414 9.1665 9.99935 9.1665C9.55732 9.1665 9.1334 8.99091 8.82084 8.67835C8.50828 8.36579 8.33268 7.94186 8.33268 7.49984C8.33268 7.05781 8.50828 6.63389 8.82084 6.32133C9.1334 6.00877 9.55732 5.83317 9.99935 5.83317C10.4414 5.83317 10.8653 6.00877 11.1779 6.32133C11.4904 6.63389 11.666 7.05781 11.666 7.49984Z" fill="#F1F9F7" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.99967 0.833252C4.93717 0.833252 0.833008 4.93742 0.833008 9.99992C0.833008 15.0624 4.93717 19.1666 9.99967 19.1666C15.0622 19.1666 19.1663 15.0624 19.1663 9.99992C19.1663 4.93742 15.0622 0.833252 9.99967 0.833252ZM2.49967 9.99992C2.49967 11.7416 3.09384 13.3449 4.08967 14.6183C4.78921 13.7 5.69147 12.9559 6.72604 12.4439C7.76061 11.9319 8.89951 11.6658 10.0538 11.6666C11.1933 11.6653 12.3181 11.9242 13.3423 12.4236C14.3665 12.923 15.2631 13.6497 15.9638 14.5483C16.6859 13.6013 17.172 12.4959 17.3821 11.3237C17.5921 10.1516 17.52 8.9462 17.1718 7.80741C16.8235 6.66861 16.209 5.62913 15.3792 4.77495C14.5495 3.92077 13.5282 3.27647 12.4 2.89534C11.2718 2.51422 10.069 2.40723 8.89122 2.58323C7.71344 2.75923 6.5945 3.21316 5.62698 3.90746C4.65946 4.60177 3.87118 5.51648 3.32737 6.57592C2.78355 7.63535 2.49983 8.80906 2.49967 9.99992ZM9.99967 17.4999C8.27793 17.5027 6.60813 16.9104 5.27301 15.8233C5.81035 15.0538 6.52567 14.4255 7.35807 13.992C8.19047 13.5584 9.11531 13.3324 10.0538 13.3333C10.9807 13.3324 11.8943 13.5528 12.7188 13.976C13.5434 14.3992 14.255 15.0131 14.7947 15.7666C13.4492 16.8891 11.7519 17.5027 9.99967 17.4999Z" fill="#F1F9F7" />
+                </g>
+                <defs>
+                    <clipPath id="clip0_781_6820">
+                        <rect width="20" height="20" fill="white" />
+                    </clipPath>
+                </defs>
+            </svg>
+        </button>
+        <!-- Logout Button -->
+        <button class="logout-btn" onclick="window.location.href='/index.html'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M19 21C19.55 21 20.0207 20.8043 20.412 20.413C20.8033 20.0217 20.9993 19.5507 21 19V5C21 4.45 20.804 3.97933 20.412 3.588C20.02 3.19667 19.5493 3.00067 19 3H12V5H19V19H12V21H19ZM8 17L9.375 15.55L6.825 13H15V11H6.825L9.375 8.45L8 7L3 12L8 17Z" fill="#FF1313" />
+            </svg>
+            <span class="logout">Logout</span>
+        </button>
+    </aside>
+    <!-- Main Content -->
+    <main class="content">
+        <div class="content-card">
+            <h1 class="content-title">Build your profile</h1>
+            <p class="content-subtitle">This information will let us know more about you.</p>
+
+            <!-- Steps -->
+            <div class="steps-wrapper">
+                <div class="steps">
+                    <!-- Step 1 -->
+                    <div class="step active">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="18" viewBox="0 0 19 18" fill="none">
+                            <circle cx="9.5" cy="9" r="9" fill="#28433E" />
+                        </svg>
+                        <p>Company & Contact Information</p>
+                    </div>
+
+                    <!-- Line -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="259" height="3" viewBox="0 0 259 3" fill="none">
+                        <path d="M0.5 1.5H258.5" stroke="#28433E" stroke-width="1.5" />
+                    </svg>
+
+                    <!-- Step 2 -->
+                    <div class="step">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="18" viewBox="0 0 19 18" fill="none">
+                            <circle cx="9.5" cy="9" r="9" fill="#28433E" />
+                        </svg>
+                        <p>Legal Details</p>
+                    </div>
+
+                </div>
+            </div>
+            <!-- form -->
+            <div class="form-container">
+                <!-- Step 1 -->
+                <!-- Step 1 -->
+                <div id="step1">
+                    <div class="form-group">
+                        <input type="text" id="companyName" placeholder="Company Name" value="@ViewBag.CompanyName">
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="city" placeholder="City" value="@ViewBag.City">
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="country" placeholder="Country" value="@ViewBag.Country">
+                    </div>
+
+                    <div class="form-group">
+                        <select id="industry">
+                            <option value="">Select Industry</option>
+                            <option value="Travel and Transportation" selected="@(ViewBag.Industry == "Travel and Transportation")">Travel and Transportation</option>
+                            <option value="Apparel and Fashion" selected="@(ViewBag.Industry == "Apparel and Fashion")">Apparel and Fashion</option>
+                            <option value="E-commerce" selected="@(ViewBag.Industry == "E-commerce")">E-commerce</option>
+                            <option value="E-learning" selected="@(ViewBag.Industry == "E-learning")">E-learning</option>
+                            <option value="Fintech" selected="@(ViewBag.Industry == "Fintech")">Fintech</option>
+                            <option value="Mobile Gaming" selected="@(ViewBag.Industry == "Mobile Gaming")">Mobile Gaming</option>
+                            <option value="PC and Console Gaming" selected="@(ViewBag.Industry == "PC and Console Gaming")">PC and Console Gaming</option>
+                            <option value="Other" selected="@(ViewBag.Industry == "Other")">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea id="about" placeholder="About my company*" rows="4">@ViewBag.About</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="ownerFullName" placeholder="Full name" value="@ViewBag.OwnerFullName">
+                    </div>
+
+                    <div class="form-group">
+                        <input type="tel" id="ownerPhone" placeholder="Phone number*" value="@ViewBag.OwnerPhone">
+                    </div>
+                    <button type="button" class="next-btn" onclick="saveStep1()">Next</button>
+                </div>
+                <!-- Step 2 -->
+                <div id="step2" style="display: none;">
+                    <form id="formStep2">
+                        <div class="form-group">
+                            <input type="text" id="companyName" name="CompanyName" placeholder="Company Name" value="@ViewBag.CompanyName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="streetAddress" name="StreetAddress" placeholder="Street address" value="@ViewBag.StreetAddress">
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="postalCode" name="PostalCode" placeholder="Postal code" value="@ViewBag.PostalCode">
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group">
+                                <input type="text" id="legalCity" name="LegalCity" placeholder="Legal city" value="@ViewBag.LegalCity">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="legalCountry" name="LegalCountry" placeholder="Legal country" value="@ViewBag.LegalCountry">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group">
+                                <input type="url" id="linkedInUrl" name="LinkedInUrl" placeholder="LinkedIn URL" value="@ViewBag.LinkedInUrl">
+                            </div>
+                            <div class="form-group">
+                                <input type="url" id="websiteUrl" name="WebsiteUrl" placeholder="Website URL" value="@ViewBag.WebsiteUrl">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="vatNumber" name="VATNumber" placeholder="VAT number" value="@ViewBag.VATNumber">
+                        </div>
+
+                        <button type="submit" class="next-btn">Submit</button>
+                    </form>
+                </div>
+    </main>
+
+    <script>
+        document.getElementById("formStep2").addEventListener("submit", async function (event) {
+            event.preventDefault(); // منع الريلود
+
+            console.log("saveStep2 clicked ✅");
+
+            const form = document.getElementById("formStep2");
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('/CompanyProfile/SaveStep2', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const result = await response.json();
+                console.log("Result:", result);
+
+                if (result.success) {
+                    alert(result.message);
+                    if (result.redirectUrl) {
+                        window.location.href = result.redirectUrl;
+                    }
+                } else {
+                    alert(result.errors?.join('\n') || 'Failed to save step 2');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred while saving step 2');
+            }
+        });
+    </script>
+    <script>
+        // تفعيل Step 2 لو البيانات الأساسية موجودة
+        document.addEventListener('DOMContentLoaded', function() {
+            const companyName = document.getElementById('companyName').value;
+            if (companyName) {
+                document.querySelector('.step:nth-child(1)').classList.remove('active');
+                document.querySelector('.step:nth-child(3)').classList.add('active');
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+            }
+        });
+        async function saveStep1() {
+            const companyName = document.getElementById('companyName').value;
+            if (!companyName.trim()) {
+                alert('Company name is required');
+                return;
+            }
+
+            const dto = {
+                companyName: companyName,
+                city: document.getElementById('city').value,
+                country: document.getElementById('country').value,
+                industry: document.getElementById('industry').value,
+                about: document.getElementById('about').value,
+                ownerFullName: document.getElementById('ownerFullName').value,
+                ownerPhone: document.getElementById('ownerPhone').value
+            };
+
+            try {
+                const response = await fetch('/CompanyProfile/SaveStep1', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dto)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const result = await response.json();
+                if (result.success) {
+                    document.querySelector('.step:nth-child(1)').classList.remove('active');
+                    document.querySelector('.step:nth-child(3)').classList.add('active');
+                    document.getElementById('step1').style.display = 'none';
+                    document.getElementById('step2').style.display = 'block';
+                } else {
+                    alert(result.errors?.join('\n') || 'Failed to save step 1');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred while saving step 1');
+            }
+        }
+
+        //  async function saveStep2() {
+        //     const formData = new FormData();
+        //     formData.append('CompanyLegalName', document.getElementById('companyLegalName').value);
+        //     formData.append('StreetAddress', document.getElementById('streetAddress').value);
+        //     formData.append('PostalCode', document.getElementById('postalCode').value);
+        //     formData.append('LegalCity', document.getElementById('legalCity').value);
+        //     formData.append('LegalCountry', document.getElementById('legalCountry').value);
+        //     formData.append('LinkedInUrl', document.getElementById('linkedInUrl').value);
+        //     formData.append('WebsiteUrl', document.getElementById('websiteUrl').value);
+        //     formData.append('VATNumber', document.getElementById('vatNumber').value);
+
+        //     try {
+        //         const response = await fetch('/CompanyProfile/SaveStep2', {
+        //             method: 'POST',
+        //             body: formData
+        //         });
+
+        //         if (!response.ok) {
+        //             throw new Error('Network response was not ok');
+        //         }
+
+        //         const result = await response.json();
+        //         if (result.success) {
+        //             if (result.redirectUrl) {
+        //                 window.location.href = result.redirectUrl;
+        //             }
+        //         } else {
+        //             alert(result.errors?.join('\n') || 'Failed to save step 2');
+        //         }
+        //     } catch (error) {
+        //         console.error('Error:', error);
+        //         alert('An error occurred while saving step 2');
+        //     }
+        // }
+    </script>
+</section>

@@ -52,6 +52,10 @@ namespace Ywmina.App.Controllers
             if (await _userManager.IsInRoleAsync(user, "Agent"))
             {
                 return RedirectToAction("Index", "AgentProfile");
+            } 
+            if (await _userManager.IsInRoleAsync(user, "Company"))
+            {
+                return RedirectToAction("Index", "CompanyProfile");
             }
 
             // Default redirect if not agent
@@ -86,6 +90,18 @@ namespace Ywmina.App.Controllers
             return View();
         }
 
+        [HttpPost]
+        public async Task<IActionResult> RegisterCompany([FromBody] RegisterDto dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var result = await _authService.RegisterCompanyAsync(dto);
+            if (!result.Succeeded)
+                return BadRequest(result.Errors);
+
+            return Ok(new { message = "Registered Successfully" });
+        }
 
 
         [HttpPost]

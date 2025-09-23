@@ -1,5 +1,4 @@
-﻿
-@{
+﻿@{
     ViewData["Title"] = "Register as Company";
     Layout = "~/Views/Shared/_Auth.cshtml";
 }
@@ -7,166 +6,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hire multilingual talent faster and smarter with Ywmina. Connect with professional hiring agents specializing in German and English-speaking professionals.">
-  <title>Create An Account</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-/>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- For Apple devices -->
-    <link rel="apple-touch-icon" sizes="180x180" href="images/Vector.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hire multilingual talent faster and smarter with Ywmina. Connect with professional hiring agents specializing in German and English-speaking professionals.">
+    <title>Create An Account</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- For multiple sizes -->
-    <link rel="icon" type="image/png" sizes="32x32" href="images/Vector.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/Vector.png">
-
-  <link rel="stylesheet" href="/Auth/Register.css">
+    <link rel="stylesheet" href="/Auth/Register.css">
 </head>
 <body>
-<div class="page-wrapper">
-    
-  <!-- Left image (gradient + image) -->
- <div class="left-image">
-  <div class="overlay-content">
-    <h3 class="why-title">Why YWMINA</h3>
-    <div class="feature">
-<svg width="13" height="10" viewBox="0 0 13 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M1 6L4.258 8.444C4.45984 8.59538 4.71145 8.66486 4.96237 8.63853C5.21329 8.61219 5.44498 8.49199 5.611 8.302L12 1" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
-</svg>
+    <div class="page-wrapper">
 
-      <p>Hire multilingual talent with ease.</p>
-    </div>
-    <div class="feature">
-<svg width="13" height="10" viewBox="0 0 13 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M1 6L4.258 8.444C4.45984 8.59538 4.71145 8.66486 4.96237 8.63853C5.21329 8.61219 5.44498 8.49199 5.611 8.302L12 1" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
-</svg>
-
-      <p>Earn rewards by referring top candidates.</p>
-    </div>
-    <div class="feature">
-<svg width="13" height="10" viewBox="0 0 13 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M1 6L4.258 8.444C4.45984 8.59538 4.71145 8.66486 4.96237 8.63853C5.21329 8.61219 5.44498 8.49199 5.611 8.302L12 1" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
-</svg>
-
-      <p>Manage everything in one place.</p>
-    </div>
-  </div>
-</div>
-
-  <!-- Right form area -->
-  <a href="/" class="back-home-btn">
-    Back Home
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M13.5583 5.53405C13.1393 5.13191 12.5811 4.90736 12.0003 4.90736C11.4196 4.90736 10.8613 5.13191 10.4423 5.53405L5.81631 9.97405C5.70302 10.0829 5.62676 10.2245 5.59831 10.379C5.04345 13.4005 5.00254 16.494 5.47731 19.529L5.58931 20.25H8.56631V14.039C8.56631 13.8401 8.64532 13.6494 8.78598 13.5087C8.92663 13.3681 9.11739 13.289 9.31631 13.289H14.6843C14.8832 13.289 15.074 13.3681 15.2146 13.5087C15.3553 13.6494 15.4343 13.8401 15.4343 14.039V20.25H18.4113L18.5233 19.53C18.9985 16.4947 18.9579 13.4009 18.4033 10.379C18.3746 10.2244 18.298 10.0827 18.1843 9.97405L13.5583 5.53405ZM9.40431 4.45205C10.1026 3.78221 11.0327 3.4082 12.0003 3.4082C12.9679 3.4082 13.898 3.78221 14.5963 4.45205L19.2233 8.89205C19.5633 9.21805 19.7933 9.64405 19.8783 10.108C20.4616 13.2958 20.5045 16.559 20.0053 19.761L19.8253 20.918C19.7898 21.1502 19.6722 21.3619 19.4938 21.5146C19.3154 21.6673 19.0881 21.7508 18.8533 21.75H14.6843C14.4854 21.75 14.2946 21.671 14.154 21.5304C14.0133 21.3897 13.9343 21.199 13.9343 21V14.789H10.0663V21C10.0663 21.199 9.98729 21.3897 9.84664 21.5304C9.70598 21.671 9.51522 21.75 9.31631 21.75H5.14731C4.91249 21.7508 4.68519 21.6673 4.5068 21.5146C4.3284 21.3619 4.21077 21.1502 4.17531 20.918L3.99531 19.761C3.49612 16.559 3.53905 13.2958 4.12231 10.108C4.20731 9.64405 4.43731 9.21805 4.77731 8.89105L9.40431 4.45205Z" fill="#34564F"/>
-    </svg>
-  </a>
-
-<div class="form-side">
-  <div class="form-inner">
-    <form class="details-form" id="registerForm">
-      <h2 class="form-title">Create Your Account</h2>
-      <p class="form-subtitle">
-        Join YWMINA and start hiring smarter — or earn by referring top talent.
-      </p>
-
-      <!-- Company details -->
-      <div class="form-row">
-        <!-- Company -->
-        <div class="form-group">
-          <label for="companyName">Company Name *</label>
-          <input type="text" id="companyName" name="companyName" required />
-          <small class="error-text" id="companyError"></small>
+        <!-- Left image -->
+        <div class="left-image">
+            <div class="overlay-content">
+                <h3 class="why-title">Why YWMINA</h3>
+                <div class="feature">
+                    <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+                        <path d="M1 6L4.258 8.444...Z" stroke="#16A34A" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <p>Hire multilingual talent with ease.</p>
+                </div>
+                <div class="feature">
+                    <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+                        <path d="M1 6L4.258 8.444...Z" stroke="#16A34A" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <p>Earn rewards by referring top candidates.</p>
+                </div>
+                <div class="feature">
+                    <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+                        <path d="M1 6L4.258 8.444...Z" stroke="#16A34A" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <p>Manage everything in one place.</p>
+                </div>
+            </div>
         </div>
 
-        <!-- Email -->
-        <div class="form-group">
-          <label for="email">Email Address *</label>
-          <input type="text" id="email" name="email" required />
-          <small class="error-text" id="emailError"></small>
+        <!-- Right form -->
+        <a href="/" class="back-home-btn">Back Home</a>
+
+        <div class="form-side">
+            <div class="form-inner">
+                <form class="details-form" id="registerForm">
+                    <h2 class="form-title">Create Your Account</h2>
+                    <p class="form-subtitle">
+                        Join YWMINA and start hiring smarter — or earn by referring top talent.
+                    </p>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required />
+                        <small class="error-text" id="fullNameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="text" id="email" name="email" required />
+                        <small class="error-text" id="emailError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required />
+                        <small class="error-text" id="passwordError"></small>
+                    </div>
+
+                    <button type="submit" class="create-account-btn">Create Account</button>
+
+                    <p class="login-text">
+                        Already have an account? <a asp-controller="Auth" asp-action="Login">Login</a>
+                    </p>
+                </form>
+            </div>
         </div>
+    </div>
 
-        <!-- Password -->
-        <div class="form-group">
-          <label for="password">Password *</label>
-          <input type="password" id="password" name="password" required />
-          <small class="error-text" id="passwordError"></small>
-        </div>
-      </div>
+    <script>
+        const form = document.getElementById("registerForm");
+        const fullName = document.getElementById("fullName");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
 
-      <!-- Create Account button -->
-      <button type="submit" class="create-account-btn">Create Account</button>
+        const fullNameError = document.getElementById("fullNameError");
+        const emailError = document.getElementById("emailError");
+        const passwordError = document.getElementById("passwordError");
 
-      <p class="login-text">
-          Already have an account? <a asp-controller="Auth" asp-action="Login">Login</a>
-      </p>
-    </form>
-  </div>
-</div>
-</div>
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
 
-<script>
-  const form = document.getElementById("registerForm");
-  const company = document.getElementById("companyName");
-  const email = document.getElementById("email");
-  const password = document.getElementById("password");
+          let valid = true;
+          fullNameError.textContent = "";
+          emailError.textContent = "";
+          passwordError.textContent = "";
 
-  const companyError = document.getElementById("companyError");
-  const emailError = document.getElementById("emailError");
-  const passwordError = document.getElementById("passwordError");
+          if (fullName.value.trim().length < 3) {
+            fullNameError.textContent = "Full Name must be at least 3 characters";
+            valid = false;
+          }
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+          const emailPattern = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+          if (!email.value.match(emailPattern)) {
+            emailError.textContent = "Please enter a valid email address.";
+            valid = false;
+          }
 
-    let valid = true;
-    companyError.textContent = "";
-    emailError.textContent = "";
-    passwordError.textContent = "";
+          if (valid) {
+            try {
+              const response = await fetch("/Auth/RegisterCompany", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                  fullName: fullName.value,
+                  email: email.value,
+                  password: password.value
+                })
+              });
 
-    if (company.value.trim() === "") {
-      companyError.textContent = "Company name is required.";
-      valid = false;
-    }
+              if (response.ok) {
+                const data = await response.json();
+                alert(data.message || "Registered Successfully");
 
-    const emailPattern = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
-    if (!email.value.match(emailPattern)) {
-      emailError.textContent = "Please enter a valid email address.";
-      valid = false;
-    }
+                // Clear form
+                fullName.value = "";
+                email.value = "";
+                password.value = "";
+              } else {
+                const err = await response.json();
+                alert("Error: " + (err.message || JSON.stringify(err)));
+              }
+            } catch (error) {
+              alert("Something went wrong: " + error);
+            }
+          }
+        });
+    </script>
 
-    const passwordValue = password.value;
-    const passwordPattern =
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@@$!%*?&]).{8,}$/;
-
-    if (!passwordValue.match(passwordPattern)) {
-      passwordError.textContent =
-        "Password must be at least 8 characters, include uppercase, lowercase, number, and special character.";
-      valid = false;
-    }
-
-    if (valid) {
-      alert("Form submitted successfully ");
-      company.value = "";
-      email.value = "";
-      password.value = "";
-    }
-  });
-</script>
-
-
-
-
-
-
-  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="../main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 </body>
 </html>

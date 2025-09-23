@@ -51,9 +51,21 @@
                     <li class="nav-item"><a class="nav-link" href="#contact">@L.GetValue("Contact")</a></li>
                     @if (User.Identity.IsAuthenticated)
                     {
-                        <li class="nav-item d-lg-none">
-                            <a class="btn btn-login w-100 my-2" asp-controller="AgentProfile" asp-action="Index">Dashboard</a>
-                        </li>
+                        if ( User.IsInRole( "Agent"))
+                        {
+                            <li class="nav-item d-lg-none">
+                                <a class="btn btn-login w-100 my-2" asp-controller="AgentProfile" asp-action="Index">Dashboard</a>
+                            </li>
+
+                        }
+                        if (User.IsInRole("Company"))
+                        {
+                            <li class="nav-item d-lg-none">
+                                <a class="btn btn-login w-100 my-2" asp-controller="CompanyProfile" asp-action="Index">Dashboard</a>
+                            </li>
+
+                        }
+                        
                     }
                     else
                     {
@@ -103,9 +115,22 @@
 
                 @if (User.Identity.IsAuthenticated)
                 {
-                    <button type="button" class="btn-login" onclick="window.location.href='/AgentProfile/Index'">
-                        Dashboard
-                    </button>
+                   
+                    if (User.IsInRole("Agent"))
+                    {
+                        
+                        <button type="button" class="btn-login" onclick="window.location.href='/AgentProfile/Index'">
+                            Dashboard
+                        </button>
+
+                    }
+                    if (User.IsInRole("Company"))
+                    {
+                        
+                        <button type="button" class="btn-login" onclick="window.location.href='/CompanyProfile/Index'">
+                            Dashboard
+                        </button>
+                    }
                 }
                 else
                 {

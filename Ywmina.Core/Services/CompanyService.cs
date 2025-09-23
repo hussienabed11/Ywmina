@@ -27,22 +27,39 @@ namespace Ywmina.Core.Services
 
         public async Task<Company> RegisterCompanyAsync(CompanyProfileDto dto, string userId, IFormFile? logoFile = null)
         {
-            string? logoPath = null;
-            if (logoFile != null)
-                logoPath = await SaveFileAsync(logoFile, "company-logos");
+            // جيب الـ User عشان تجيب CompanyName منه
+            var user = await _db.Users.FindAsync(userId);
+            if (user == null) throw new Exception("User not found");
+
+            // لو CompanyName مش موجود — خده من الـ DTO
+            if (string.IsNullOrEmpty(user.CompanyName))
+            {
+                user.CompanyName = dto.GeneralInfo.CompanyName;
+                _db.Users.Update(user);
+                await _db.SaveChangesAsync();
+            }
 
             var company = new Company
             {
                 UserId = userId,
-                CompanyName = dto.GeneralInfo.CompanyName,
                 Industry = dto.GeneralInfo.Industry,
                 City = dto.GeneralInfo.City,
                 Country = dto.GeneralInfo.Country,
+                About = dto.GeneralInfo.About,
+                OwnerFullName = dto.GeneralInfo.OwnerFullName,
+                OwnerPhone = dto.GeneralInfo.OwnerPhone,
+
+                CompanyLegalName = dto.LegalInfo?.CompanyLegalName,
+                StreetAddress = dto.LegalInfo?.StreetAddress,
+                PostalCode = dto.LegalInfo?.PostalCode,
+                LegalCity = dto.LegalInfo?.LegalCity, 
+                LegalCountry = dto.LegalInfo?.LegalCountry,
+                VATNumber = dto.LegalInfo?.VATNumber, 
+
                 LinkedInUrl = dto.LinkedInUrl,
                 WebsiteUrl = dto.WebsiteUrl,
-                LogoPath = logoPath,
-                Status = CompanyStatus.Pending,
-                CreatedAt = DateTime.UtcNow
+
+                Status = CompanyStatus.Pending
             };
 
             await _db.Companies.AddAsync(company);
@@ -56,15 +73,30 @@ namespace Ywmina.Core.Services
             var company = await GetCompanyByUserIdAsync(userId);
             if (company == null) return false;
 
-            company.CompanyName = dto.GeneralInfo.CompanyName;
+            // جيب الـ User عشان تجيب CompanyName منه
+            var user = await _db.Users.FindAsync(userId);
+            if (user != null && !string.IsNullOrEmpty(dto.GeneralInfo.CompanyName))
+            {
+                user.CompanyName = dto.GeneralInfo.CompanyName;
+                _db.Users.Update(user);
+            }
+
             company.Industry = dto.GeneralInfo.Industry;
             company.City = dto.GeneralInfo.City;
             company.Country = dto.GeneralInfo.Country;
+            company.About = dto.GeneralInfo.About; 
+            company.OwnerFullName = dto.GeneralInfo.OwnerFullName; 
+            company.OwnerPhone = dto.GeneralInfo.OwnerPhone; 
+
+            company.CompanyLegalName = dto.LegalInfo?.CompanyLegalName; 
+            company.StreetAddress = dto.LegalInfo?.StreetAddress; 
+            company.PostalCode = dto.LegalInfo?.PostalCode; 
+            company.LegalCity = dto.LegalInfo?.LegalCity;
+            company.LegalCountry = dto.LegalInfo?.LegalCountry;
+            company.VATNumber = dto.LegalInfo?.VATNumber;
+
             company.LinkedInUrl = dto.LinkedInUrl;
             company.WebsiteUrl = dto.WebsiteUrl;
-
-            if (logoFile != null)
-                company.LogoPath = await SaveFileAsync(logoFile, "company-logos");
 
             _db.Companies.Update(company);
             return await _db.SaveChangesAsync() > 0;
