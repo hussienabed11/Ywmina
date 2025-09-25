@@ -6,6 +6,7 @@ using Ywmina.Infrastructure.Data;
 using Ywmina.Infrastructure.Entites;
 using Ywmina.Infrastructure.Enum;
 using Ywmina.Infrastructure.DTOS.AuthDTO.StepCompany;
+using Microsoft.AspNetCore.Identity;
 
 namespace Ywmina.Core.Services
 {
@@ -13,11 +14,13 @@ namespace Ywmina.Core.Services
     {
         private readonly AppDbContext _db;
         private readonly IWebHostEnvironment _env;
+        private readonly UserManager<AppUser> _userManager;
 
-        public CompanyService(AppDbContext db, IWebHostEnvironment env)
+        public CompanyService(AppDbContext db, IWebHostEnvironment env, UserManager<AppUser> userManager)
         {
             _db = db;
             _env = env;
+            _userManager = userManager;
         }
 
         public async Task<Company?> GetCompanyByUserIdAsync(string userId)
@@ -32,12 +35,13 @@ namespace Ywmina.Core.Services
             if (user == null) throw new Exception("User not found");
 
             // لو CompanyName مش موجود — خده من الـ DTO
-            if (string.IsNullOrEmpty(user.CompanyName))
+            if (string.IsNullOrEmpty(user.FullName))
             {
-                user.CompanyName = dto.GeneralInfo.CompanyName;
+                user.FullName = dto.GeneralInfo.CompanyName;
                 _db.Users.Update(user);
                 await _db.SaveChangesAsync();
             }
+
 
             var company = new Company
             {
@@ -77,9 +81,42 @@ namespace Ywmina.Core.Services
             var user = await _db.Users.FindAsync(userId);
             if (user != null && !string.IsNullOrEmpty(dto.GeneralInfo.CompanyName))
             {
-                user.CompanyName = dto.GeneralInfo.CompanyName;
+                user.FullName = dto.GeneralInfo.CompanyName;
                 _db.Users.Update(user);
             }
+            //if (user != null)
+            //{
+            //    user.FullName = dto.FullName;
+            //    user.Email = dto.Email;
+
+            //    // ✅ لو رفع صورة جديدة
+            //    if (dto.ProfilePicture != null && dto.ProfilePicture.Length > 0)
+            //    {
+            //        // لو فيه صورة قديمة نمسحها
+            //        if (!string.IsNullOrEmpty(user.ProfilePictureUrl))
+            //        {
+            //            var oldPath = Path.Combine(_env.WebRootPath, "uploads", user.ProfilePictureUrl);
+            //            if (File.Exists(oldPath))
+            //            {
+            //                File.Delete(oldPath);
+            //            }
+            //        }
+
+            //        // نخزن الصورة الجديدة
+            //        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(dto.ProfilePicture.FileName)}";
+            //        var filePath = Path.Combine(_env.WebRootPath, "uploads", fileName);
+
+            //        using (var stream = new FileStream(filePath, FileMode.Create))
+            //        {
+            //            await dto.ProfilePicture.CopyToAsync(stream);
+            //        }
+
+            //        // نخزن اسم الصورة في الداتابيز
+            //        user.ProfilePictureUrl = fileName;
+            //    }
+
+            //    await _userManager.UpdateAsync(user);
+            //}
 
             company.Industry = dto.GeneralInfo.Industry;
             company.City = dto.GeneralInfo.City;

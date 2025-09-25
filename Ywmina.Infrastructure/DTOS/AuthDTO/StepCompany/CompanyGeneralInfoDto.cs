@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace Ywmina.Infrastructure.DTOS.AuthDTO.StepCompany
 {
@@ -24,5 +25,6 @@ namespace Ywmina.Infrastructure.DTOS.AuthDTO.StepCompany
 
         [Required, MaxLength(20)]
         public string? OwnerPhone { get; set; }
+        public IFormFile? ProfilePicture { get; set; }
     }
 }

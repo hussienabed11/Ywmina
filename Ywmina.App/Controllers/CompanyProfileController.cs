@@ -13,6 +13,7 @@ namespace Ywmina.App.Controllers
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly ICompanyService _companyService;
+        private readonly IWebHostEnvironment _env;
 
         public CompanyProfileController(UserManager<AppUser> userManager, ICompanyService companyService)
         {
@@ -28,7 +29,7 @@ namespace Ywmina.App.Controllers
 
             if (company != null)
             {
-                ViewBag.CompanyName = user?.CompanyName; 
+                ViewBag.CompanyName = user?.FullName; 
                 ViewBag.Industry = company.Industry;
                 ViewBag.City = company.City;
                 ViewBag.Country = company.Country;
@@ -50,6 +51,52 @@ namespace Ywmina.App.Controllers
 
             return View();
         }
+
+        [HttpPost]
+        public async Task<IActionResult> UploadProfilePicture(IFormFile ProfilePicture)
+        {
+            if (ProfilePicture == null || ProfilePicture.Length == 0)
+            {
+                return Json(new { success = false, message = "No file uploaded." });
+            }
+
+            try
+            {
+                var userId = _userManager.GetUserId(User);
+                var user = await _userManager.FindByIdAsync(userId);
+
+                // لو فيه صورة قديمة — نمسحها
+                if (!string.IsNullOrEmpty(user.ProfilePictureUrl))
+                {
+                    var oldPath = Path.Combine(_env.WebRootPath, "uploads", user.ProfilePictureUrl);
+                    if (System.IO.File.Exists(oldPath))
+                    {
+                        System.IO.File.Delete(oldPath);
+                    }
+                }
+
+                // نخزن الصورة الجديدة
+                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(ProfilePicture.FileName)}";
+                var filePath = Path.Combine(_env.WebRootPath, "uploads", fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await ProfilePicture.CopyToAsync(stream);
+                }
+
+                // نحفظ اسم الملف في الداتابيز
+                user.ProfilePictureUrl = fileName;
+                await _userManager.UpdateAsync(user);
+
+                var imageUrl = $"/uploads/{fileName}";
+                return Json(new { success = true, imageUrl });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Error uploading image: " + ex.Message });
+            }
+        }
+
         [HttpPost]
         public async Task<IActionResult> SaveStep1([FromBody] CompanyGeneralInfoDto dto)
         {
@@ -68,7 +115,8 @@ namespace Ywmina.App.Controllers
             var user = await _userManager.FindByIdAsync(userId);
             if (user != null && !string.IsNullOrEmpty(dto.CompanyName))
             {
-                user.CompanyName = dto.CompanyName;
+                user.FullName = dto.CompanyName;
+
                 await _userManager.UpdateAsync(user);
             }
 
@@ -105,6 +153,7 @@ namespace Ywmina.App.Controllers
                 var userId = _userManager.GetUserId(User);
                 var form = Request.Form;
 
+
                 var legalDto = new CompanyLegalInfoDto
                 {
                     CompanyLegalName = form["CompanyLegalName"],
@@ -127,7 +176,7 @@ namespace Ywmina.App.Controllers
                 {
                     GeneralInfo = new CompanyGeneralInfoDto
                     {
-                        CompanyName = company.AppUser?.CompanyName,
+                        CompanyName = company.AppUser?.FullName,
                         Industry = company.Industry,
                         City = company.City,
                         Country = company.Country,
