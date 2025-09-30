@@ -22,6 +22,13 @@ namespace Ywmina.Infrastructure.Data
                 .HasOne(ap => ap.AppUser)
                 .WithOne(u => u.AgentProfile)
                 .HasForeignKey<AgentProfile>(ap => ap.UserId);
+
+
+            builder.Entity<AgentProfile>()
+                .HasOne(ap => ap.Company)
+                .WithMany(c => c.Agents)
+                .HasForeignKey(ap => ap.CompanyId)
+                .OnDelete(DeleteBehavior.SetNull);
         }
 
     }

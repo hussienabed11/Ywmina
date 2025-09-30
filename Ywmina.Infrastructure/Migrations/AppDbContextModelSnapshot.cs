@@ -171,6 +171,9 @@ namespace Ywmina.Infrastructure.Migrations
                     b.Property<string>("Address")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("CompanyId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("CurrentJobTitle")
                         .HasColumnType("nvarchar(max)");
 
@@ -230,6 +233,8 @@ namespace Ywmina.Infrastructure.Migrations
 
                     b.HasKey("UserId");
 
+                    b.HasIndex("CompanyId");
+
                     b.ToTable("AgentProfiles");
                 });
 
@@ -267,10 +272,6 @@ namespace Ywmina.Infrastructure.Migrations
 
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
-
-                    b.Property<string>("CompanyName")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
@@ -471,6 +472,11 @@ namespace Ywmina.Infrastructure.Migrations
 
             modelBuilder.Entity("Ywmina.Infrastructure.Entites.AgentProfile", b =>
                 {
+                    b.HasOne("Ywmina.Infrastructure.Entites.Company", "Company")
+                        .WithMany("Agents")
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Ywmina.Infrastructure.Entites.AppUser", "AppUser")
                         .WithOne("AgentProfile")
                         .HasForeignKey("Ywmina.Infrastructure.Entites.AgentProfile", "UserId")
@@ -478,6 +484,8 @@ namespace Ywmina.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("AppUser");
+
+                    b.Navigation("Company");
                 });
 
             modelBuilder.Entity("Ywmina.Infrastructure.Entites.Company", b =>
@@ -494,6 +502,11 @@ namespace Ywmina.Infrastructure.Migrations
             modelBuilder.Entity("Ywmina.Infrastructure.Entites.AppUser", b =>
                 {
                     b.Navigation("AgentProfile");
+                });
+
+            modelBuilder.Entity("Ywmina.Infrastructure.Entites.Company", b =>
+                {
+                    b.Navigation("Agents");
                 });
 #pragma warning restore 612, 618
         }
