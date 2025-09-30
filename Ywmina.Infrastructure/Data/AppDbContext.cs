@@ -22,6 +22,11 @@ namespace Ywmina.Infrastructure.Data
                 .HasOne(ap => ap.AppUser)
                 .WithOne(u => u.AgentProfile)
                 .HasForeignKey<AgentProfile>(ap => ap.UserId);
+
+            builder.Entity<Company>()
+                 .HasOne(ap => ap.AppUser)
+                 .WithOne(u => u.Company)
+                 .HasForeignKey<Company>(ap => ap.UserId);
         }
 
     }
