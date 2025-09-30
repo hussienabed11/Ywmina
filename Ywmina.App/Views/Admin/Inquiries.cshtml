@@ -1,0 +1,346 @@
+﻿@using Ywmina.Infrastructure.DTOS
+@model List<AllContactUsDTo>
+@{
+    ViewData["Title"] = "Inquiries";
+    Layout = "~/Views/Shared/_AdminDashboard.cshtml";
+}
+
+<!-- tables -->
+<div class="content-box">
+    <!-- Search Box -->
+    <div class="search-box d-flex align-items-center justify-content-between">
+        <span class="search-text">Search</span>
+        <span class="search-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M9.64659 10.354C8.66059 11.1793 7.39059 11.6773 6.00592 11.6773C2.87459 11.6773 0.333252 9.136 0.333252 6.00534C0.333252 2.87467 2.87459 0.333336 6.00592 0.333336C9.13592 0.333336 11.6779 2.87467 11.6779 6.00534C11.6779 7.39067 11.1799 8.66134 10.3546 9.646L13.5206 12.8127C13.6179 12.91 13.6666 13.038 13.6666 13.1667C13.6666 13.558 13.3086 13.6667 13.1666 13.6667C13.0386 13.6667 12.9106 13.618 12.8126 13.52L9.64659 10.354ZM6.00592 1.334C3.42725 1.334 1.33459 3.42734 1.33459 6.00534C1.33459 8.58334 3.42725 10.6767 6.00592 10.6767C8.58325 10.6767 10.6773 8.58334 10.6773 6.00534C10.6773 3.42734 8.58325 1.334 6.00592 1.334Z"
+                      fill="#6F757E" />
+            </svg>
+        </span>
+    </div>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS + Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: #f8f9fa;
+            border-top: 1px solid #ddd;
+            font-family: Poppins, sans-serif;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .footer-left {
+            color: #555;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pagination-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: #12A994;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+            .pagination-btn svg path {
+                fill: white;
+            }
+
+        .pagination-numbers {
+            display: flex;
+            gap: 6px;
+        }
+
+        .page {
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #eee;
+            text-decoration: none;
+            color: #333;
+        }
+
+            .page.active {
+                background: #12A994;
+                color: white;
+                font-weight: bold;
+            }
+
+    </style>
+    <!-- contracts -->
+    <div id="contracts-section" class="table-responsive section">
+       
+        <table class="table_align_middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Message (Preview)</th>
+                    <th>Date Submitted</th>
+                    <th>Satus</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex flex-column">
+                                <span class="user-name">@item.Name</span>
+                                <span class="user-email">@item.Email</span>
+                            </div>
+                        </td>
+                        <td class="text-gray">@item.Phone</td>
+                        <td class="text-gray">@item.PersonType</td>
+                        <td class="text-gray">@item.Message</td>
+                        <td class="text-gray">@item.Date</td>
+                        <td class="user-name user-status status-completed">@item.Status</td>
+                     
+                         <td>
+                          
+                            <button class="status-btn btn-approve">
+                                View
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                          d="M10.0003 3.83334C7.67783 3.83334 5.61449 4.88084 4.14533 6.17751C3.40866 6.82834 2.80033 7.55834 2.37199 8.28668C1.95033 9.00084 1.66699 9.77501 1.66699 10.5C1.66699 11.225 1.95033 11.9992 2.37199 12.7133C2.80033 13.4408 3.40783 14.1717 4.14533 14.8225C5.61449 16.1192 7.67866 17.1667 10.0003 17.1667C12.3228 17.1667 14.3862 16.1192 15.8553 14.8225C16.5928 14.1717 17.2003 13.4408 17.6287 12.7133C18.0503 11.9992 18.3337 11.225 18.3337 10.5C18.3337 9.77501 18.0503 9.00084 17.6287 8.28668C17.2003 7.55918 16.5928 6.82834 15.8553 6.17751C14.3862 4.88084 12.322 3.83334 10.0003 3.83334ZM11.667 10.5C11.967 10.5 12.2478 10.4208 12.4912 10.2825C12.5356 10.7935 12.4217 11.3058 12.1651 11.7499C11.9084 12.194 11.5214 12.5484 11.0564 12.765C10.5915 12.9817 10.0712 13.0501 9.56607 12.9609C9.06095 12.8718 8.59547 12.6294 8.23278 12.2667C7.87009 11.904 7.62773 11.4386 7.53859 10.9334C7.44945 10.4283 7.51783 9.908 7.73447 9.44307C7.95111 8.97814 8.30551 8.59109 8.74961 8.33444C9.1937 8.07778 9.70599 7.96394 10.217 8.00834C10.0725 8.26198 9.99716 8.54911 9.9985 8.84101C9.99984 9.13291 10.0778 9.41934 10.2246 9.67163C10.3715 9.92392 10.582 10.1332 10.8351 10.2786C11.0882 10.424 11.3751 10.5003 11.667 10.5Z"
+                                          fill="#F1F9F7" />
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                    <!-- Contact Details Modal -->
+                    <div id="contactModal" class="modal" style="display:none;">
+                        <div class="modal-content">
+                            <span class="close-btn" onclick="closeModal()">&times;</span>
+
+                            <div class="modal-body">
+                                <!-- Left side -->
+                                <div class="modal-left">
+                                    <h4 class="section-title">Contact Information</h4>
+
+                                    <h2 id="modalName">John Smith</h2>
+
+                                    <div class="info-row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M13.3333 6.66667V10.8333C13.3333 12.2131 14.4535 13.3333 15.8333 13.3333C17.2131 13.3333 18.3333 12.2131 18.3333 10.8333V10C18.3333 6.13519 15.676 2.77754 11.9146 1.88959C8.15318 1.00164 4.27484 2.81643 2.54644 6.27322C0.818043 9.73001 1.69322 13.9216 4.66044 16.3979C7.62765 18.8743 11.9081 18.9856 15 16.6667" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                        <span id="modalEmail">john.doe@example.com</span>
+                                    </div>
+
+                                    <div class="info-row">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M10.8333 1.66667C14.9727 1.66667 18.3333 5.0273 18.3333 9.16667" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M10.8333 5C13.133 5 15 6.86702 15 9.16667" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M11.5267 13.8067C11.8812 13.9695 12.3012 13.8646 12.5375 13.5542L12.8333 13.1667C13.1481 12.747 13.6421 12.5 14.1667 12.5H16.6667C17.5865 12.5 18.3333 13.2468 18.3333 14.1667V16.6667C18.3333 17.5865 17.5865 18.3333 16.6667 18.3333C8.38794 18.3333 1.66667 11.6121 1.66667 3.33333C1.66667 2.41286 2.41286 1.66667 3.33333 1.66667H5.83333C6.75319 1.66667 7.5 2.41347 7.5 3.33333V5.83333C7.5 6.35793 7.25301 6.85191 6.83333 7.16667L6.44333 7.45917C6.12789 7.70002 6.02609 8.12992 6.2 8.48667C7.3389 10.7999 9.21202 12.6707 11.5267 13.8067" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                        <span id="modalPhone">+1 (555) 123-4567</span>
+                                    </div>
+
+                                    <p class="role-title">Role</p>
+                                    <span id="modalRole" class="role-pill">Company</span>
+                                </div>
+
+                                <!-- Right side -->
+                                <div class="modal-right">
+                                    <h4 class="section-title">Message Details</h4>
+                                    <div class="message-box" id="modalMessage">
+                                        I’m reaching out to explore a potential collaboration...
+                                    </div>
+
+                                    <!-- Footer buttons (في العمود اليمين) -->
+                                    <div class="modal-footer">
+                                        <form asp-action="UpdateStatusContact" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" name="actionType" value="resolved" class="btn-resolve">Mark as Resolved</button>
+                                        <button class="btn-reply">Reply via Email</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                   
+                }
+
+            </tbody>
+        </table>
+        <hr>
+        <div class="footer d-flex justify-content-between align-items-center">
+            <div class="footer-left">
+                Showing @(ViewBag.PageSize * (ViewBag.Page - 1) + Model.Count) of @ViewBag.TotalCount users
+            </div>
+
+            <div class="footer-right d-flex align-items-center gap-3">
+                <!-- Prev -->
+                @if (ViewBag.Page > 1)
+                {
+                    <a asp-action="Inquiries"
+                       asp-route-status="@ViewBag.Status"
+                       asp-route-page="@(ViewBag.Page - 1)"
+                       class="pagination-btn prev d-flex align-items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="9" height="11" viewBox="0 0 9 11" fill="none">
+                            <path d="M5.35714 1.25029C5.35714 0.973723 5.13951 0.720598 4.79129 0.589348C4.44308 0.458098 4.0212 0.47216 3.68973 0.626848L0.475446 2.12685C-0.0167411 2.35654 -0.147321 2.8206 0.180804 3.16747C0.508929 3.51435 1.17522 3.60575 1.66741 3.37607L3.21429 2.65185V9.50029H1.07143C0.478795 9.50029 0 9.83544 0 10.2503C0 10.6651 0.478795 11.0003 1.07143 11.0003H4.28571H7.5C8.09263 11.0003 8.57143 10.6651 8.57143 10.2503C8.57143 9.83544 8.09263 9.50029 7.5 9.50029H5.35714V1.25029Z" fill="white" />
+                        </svg>
+                        <span>Prev</span>
+                    </a>
+                }
+
+                <!-- Page numbers -->
+                <div class="pagination-numbers d-flex gap-2">
+                    @{
+                        int totalPages = (int)Math.Ceiling((double)ViewBag.TotalCount / ViewBag.PageSize);
+                        for (int i = 1; i <= totalPages; i++)
+                        {
+                            <a asp-action="Inquiries"
+                               asp-route-page="@i"
+                               class="page @(i == ViewBag.Page ? "active" : "")">
+                                @i
+                            </a>
+                        }
+                    }
+                </div>
+
+                <!-- Next -->
+                @if (ViewBag.Page < (int)Math.Ceiling((double)ViewBag.TotalCount / ViewBag.PageSize))
+                {
+                    <a asp-action="Inquiries"
+                       asp-route-status="@ViewBag.Status"
+                       asp-route-page="@(ViewBag.Page + 1)"
+                       class="pagination-btn next">
+                        <span>Next</span>
+                    </a>
+                }
+            </div>
+        </div>
+
+    </div>
+
+  
+</div>
+<script>
+
+        const allButtons = document.querySelectorAll('.profile-btn');
+
+        function showSection(id, clickedBtn) {
+          document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+          document.getElementById(id).style.display = 'block';
+
+
+          allButtons.forEach(btn => {
+            btn.classList.remove('active');
+            const svgPath = btn.querySelector('svg path');
+            if (svgPath) svgPath.setAttribute('fill', '#12A994');
+          });
+
+          clickedBtn.classList.add('active');
+
+          const activeSvgPath = clickedBtn.querySelector('svg path');
+          if (activeSvgPath) activeSvgPath.setAttribute('fill', 'white');
+
+
+          localStorage.setItem("lastSection", id);
+        }
+
+        allButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            showSection(targetId, btn);
+          });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+          const lastSection = localStorage.getItem("lastSection") || "agents-section";
+          const btn = Array.from(allButtons).find(b => b.getAttribute('data-target') === lastSection);
+          if (btn) showSection(lastSection, btn);
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+          const assignBtn = document.querySelector(".btn-approve");
+          const mainContainer = document.querySelector(".container:not(#assign_company)");
+
+          assignBtn.addEventListener("click", function () {
+
+            mainContainer.style.display = "none";
+            assignBox.style.display = "block";
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          const btn = e.target.closest(".assign-btn[data-target='assign_company']");
+          if (!btn) return;
+
+          const tr = btn.closest("tr");
+          if (!tr) return;
+
+          const nameEl = tr.querySelector(".user-name");
+          const industryEl = tr.querySelector("td.text-gray");
+
+          const name = nameEl ? nameEl.textContent.trim() : "";
+          const type = industryEl ? industryEl.textContent.trim() : "";
+          const url =
+            "assign.html?company=" +
+            encodeURIComponent(name) +
+            "&type=" +
+            encodeURIComponent(type);
+          window.location.href = url;
+        });
+
+    // Open modal with row data
+    function openModal(button) {
+      const row = button.closest("tr");
+
+      const name = row.querySelector(".user-name").innerText;
+      const email = row.querySelector(".user-email").innerText;
+      const phone = row.children[1].innerText;
+      const role = row.children[2].innerText;
+      const message = row.children[3].innerText;
+
+      document.getElementById("modalName").innerText = name;
+      document.getElementById("modalEmail").innerText = email;
+      document.getElementById("modalPhone").innerText = phone;
+      document.getElementById("modalRole").innerText = role;
+      document.getElementById("modalMessage").innerText = message;
+
+      document.getElementById("contactModal").style.display = "flex";
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById("contactModal").style.display = "none";
+    }
+
+    // Attach events to all "View" buttons
+    document.querySelectorAll(".btn-approve").forEach(btn => {
+      btn.addEventListener("click", function() {
+        openModal(this);
+      });
+    });
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>

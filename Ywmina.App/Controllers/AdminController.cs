@@ -4,21 +4,154 @@ using Ywmina.Core.Interface;
 using Ywmina.Infrastructure.Enum;
 using Ywmina.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Google.Apis.Auth.OAuth2;
+using Google.Apis.Calendar.v3.Data;
+using Google.Apis.Calendar.v3;
+using Google.Apis.Services;
+using Ywmina.Infrastructure.DTOS.ManageAgentDTO;
+using Ywmina.Core.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Google;
+using Microsoft.AspNetCore.Identity;
+using Ywmina.Infrastructure.Entites;
+using System.Text.Json;
+using Newtonsoft.Json;
+using RestSharp;
+using System.Text;
+using Microsoft.Identity.Client;
+using System.Net.Http.Headers;
+using Ywmina.Infrastructure.DTOS;
 
 namespace Ywmina.App.Controllers
-{   
-    [Authorize(Roles = "Admin")]
-    [Route("admin/agents")]
+{
+    //  [Authorize(Roles = "Admin")]
+    //  [Route("admin/agents")]
     public class AdminController : Controller
     {
         private readonly AppDbContext _db;
         private readonly IAgentService _agentService;
+        private readonly IWebHostEnvironment _env;
+        private readonly UserManager<AppUser> _userManager;
+        private readonly ICompanyService _companyService;
 
-        public AdminController(AppDbContext db, IAgentService agentService)
+
+        private readonly string AccountId = "6CxeAgWbQTu0A5odTAJa4A";       // ضع الـ Account ID هنا
+        private readonly string ClientId = "UNwxituTT5WQ2ZKd5aGGzQ";         // ضع الـ Client ID هنا
+        private readonly string ClientSecret = "FlP5yQYco9J7Ty06afhxqoHE2cZOIIjp"; // ضع الـ Client Secret هنا
+
+        public AdminController(AppDbContext db, IAgentService agentService, IWebHostEnvironment env, UserManager<AppUser> userManager, ICompanyService companyService)
         {
             _db = db;
             _agentService = agentService;
+            _env = env;
+            _userManager = userManager;
+            _companyService = companyService;
         }
+
+
+
+        private async Task<string> GetAccessTokenAsync()
+        {
+            using var http = new HttpClient();
+
+            // Basic auth header
+            var creds = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{ClientId}:{ClientSecret}"));
+            http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", creds);
+
+            // Zoom expects grant_type and account_id as query or form; we'll use query (as docs show)
+            var tokenUrl = $"https://zoom.us/oauth/token?grant_type=account_credentials&account_id={AccountId}";
+
+            var resp = await http.PostAsync(tokenUrl, null); // no body needed for this grant; header has Basic
+            var content = await resp.Content.ReadAsStringAsync();
+
+            if (!resp.IsSuccessStatusCode)
+            {
+                // رجع رسالة واضحة للـ log أو للفرونت (مفيد للتصحيح)
+                throw new Exception($"Error getting token: {resp.StatusCode} - {content}");
+            }
+
+            dynamic json = JsonConvert.DeserializeObject(content);
+            return (string)json.access_token;
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> ScheduleInterview([FromBody] InterviewDTO model)
+        {
+            try
+            {
+                // تحويل التاريخ/الوقت لو DTO عندك منفصل (تأكد DTO يجيب DateTime صالح)
+                var start = model.InterviewDate.Date + model.InterviewTime;
+
+                // 1) Get token
+                var token = await GetAccessTokenAsync();
+
+                // 2) Create meeting
+                using var http = new HttpClient();
+                http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+                var meetingBody = new
+                {
+                    topic = $"Interview with {model.AgentId}",
+                    type = 2,
+                    start_time = start.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ"),
+                    duration = 30,
+                    timezone = "Africa/Cairo",
+                    settings = new
+                    {
+                        join_before_host = false,
+                        waiting_room = true
+                    }
+                };
+
+                var jsonBody = JsonConvert.SerializeObject(meetingBody);
+                var httpContent = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                var createUrl = "https://api.zoom.us/v2/users/me/meetings";
+                var createResp = await http.PostAsync(createUrl, httpContent);
+                var createContent = await createResp.Content.ReadAsStringAsync();
+
+                if (!createResp.IsSuccessStatusCode)
+                {
+                    return Json(new { success = false, message = $"Create meeting failed: {createResp.StatusCode} - {createContent}" });
+                }
+
+                dynamic meetingJson = JsonConvert.DeserializeObject(createContent);
+                string joinUrl = meetingJson.join_url;
+                string startUrl = meetingJson.start_url;
+                var agentProfile = _db.AgentProfiles.FirstOrDefault(a => a.UserId == model.AgentId);
+
+                if (agentProfile.UserId == null)
+                {
+                    agentProfile = new AgentProfile
+                    {
+                        UserId = model.AgentId,
+                        MeetLink = joinUrl
+                    };
+
+                    _db.AgentProfiles.Add(agentProfile);
+                }
+                else
+                {
+                    // لو موجود، عدّل الرابط بس
+                    agentProfile.MeetLink = joinUrl;
+                    agentProfile.Status = AgentStatus.InterviewPending;
+                    _db.AgentProfiles.Update(agentProfile);
+                }
+
+                _db.SaveChanges();
+
+                return Json(new { success = true, meetingUrl = joinUrl, startUrl = startUrl });
+
+            }
+            catch (Exception ex)
+            {
+                // رجع رسالة واضحة
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+
 
         [HttpGet]
         public IActionResult All() => Ok(_db.AgentProfiles.Include(a => a.AppUser).ToList());
@@ -29,6 +162,166 @@ namespace Ywmina.App.Controllers
         //    await _agentService.SetStatusAsync(userId, status);
         //    return Ok(new { message = "Status updated" });
         //}
+
+        [HttpGet]
+        public async Task<IActionResult> ManageAgent(string status = "all", int page = 1, int pageSize = 10)
+        {
+            var agents = await _agentService.GetAllAsync();
+
+            // فلترة حسب الـ Status
+            if (!string.IsNullOrEmpty(status) && status != "all")
+            {
+                agents = agents.Where(a => a.Status.Equals(status, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+
+            // حساب العدد الكلي
+            var totalCount = agents.Count;
+
+            // الباجينيشن
+            var pagedAgents = agents
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.TotalCount = totalCount;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+            ViewBag.Status = status;
+
+            return View(pagedAgents);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> AgentDetails(string id)
+        {
+            if (id == null)
+                return NotFound("User Not Exist!");
+            var data = await _agentService.GetAgentDetailsAsync(id);
+            return View(data);
+        }
+        [HttpPost]
+        public async Task<IActionResult> UpdateStatus(string id, string actionType)
+        {
+            var agent = await _db.AgentProfiles.FindAsync(id);
+            if (agent == null) return NotFound();
+
+            if (actionType == "accept")
+                agent.Status = AgentStatus.Active;
+            else if (actionType == "reject")
+                agent.Status = AgentStatus.Rejected;
+
+            _db.AgentProfiles.Update(agent);
+            await _db.SaveChangesAsync();
+
+            return RedirectToAction("ManageAgent"); // أو رجعه لنفس الصفحة
+        }
+
+
+
+        // Company
+
+
+        [HttpGet]
+        public async Task<IActionResult> ManageCompany(string status = "all", int page = 1, int pageSize = 10)
+        {
+            var comp = await _companyService.GetAllAsync();
+
+            // فلترة حسب الـ Status
+            if (!string.IsNullOrEmpty(status) && status != "all")
+            {
+                comp = comp.Where(a => a.Status.Equals(status, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+
+            // حساب العدد الكلي
+            var totalCount = comp.Count;
+
+            // الباجينيشن
+            var pagedAgents = comp
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.TotalCount = totalCount;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+            ViewBag.Status = status;
+
+            return View(pagedAgents);
+
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateStatusComp(string id, string actionType)
+        {
+            var comp = await _db.Companies.FindAsync(id);
+            if (comp == null) return NotFound();
+
+            if (actionType == "accept")
+                comp.Status = CompanyStatus.Approved;
+            else if (actionType == "reject")
+                comp.Status = CompanyStatus.Rejected;
+
+            _db.Companies.Update(comp);
+            await _db.SaveChangesAsync();
+
+            return RedirectToAction("ManageCompany"); // أو رجعه لنفس الصفحة
+        }
+
+
+
+
+
+        // Contact Us
+
+        public async Task<IActionResult> Inquiries(int page = 1, int pageSize = 10)
+        {
+            var inquiries = await _db.Contacts.
+                Select(x=> new AllContactUsDTo
+                {
+                    Id = x.Id,
+                    Name = x.Name,
+                    Phone=x.PhoneNumber,
+                    Email = x.Email,
+                    Message = x.Message,
+                    Date = x.CreatedAt,
+                    Status = x.Status.ToString(),
+                    PersonType = x.Type.ToString(),
+                })
+                .ToListAsync();
+            // حساب العدد الكلي
+            var totalCount = inquiries.Count;
+
+            // الباجينيشن
+            var pagedAgents = inquiries
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.TotalCount = totalCount;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+         //   ViewBag.Status = status;
+
+
+            return View(pagedAgents);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateStatusContact(int id, string actionType)
+        {
+            var us = await _db.Contacts.FindAsync(id);
+            if (us == null) return NotFound();
+
+            if (actionType == "resolved")
+                us.Status = ContactStatus.Resolved;
+         
+            _db.Contacts.Update(us);
+            await _db.SaveChangesAsync();
+
+            return RedirectToAction("Inquiries"); // أو رجعه لنفس الصفحة
+        }
+
     }
 
 }

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Ywmina.Infrastructure.DTOS.AuthDTO.StepCompany;
+using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
 using Ywmina.Infrastructure.Entites;
 
 namespace Ywmina.Core.Interface
@@ -11,5 +12,7 @@ namespace Ywmina.Core.Interface
         Task<bool> UpdateCompanyAsync(string userId, CompanyProfileDto dto, IFormFile? logoFile = null);
         Task<bool> ApproveCompanyAsync(string userId);
         Task<bool> RejectCompanyAsync(string userId);
+
+        Task<List<AllCompanyDTO>> GetAllAsync();
     }
 }

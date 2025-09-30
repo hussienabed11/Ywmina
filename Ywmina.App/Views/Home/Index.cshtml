@@ -58,10 +58,30 @@
                             </li>
 
                         }
-                        if (User.IsInRole("Company"))
+                        else if (User.IsInRole("Company"))
+                        {
+                            if (ViewBag.CompanyStatus == "Pending")
+                            {
+                                <li class="nav-item d-lg-none">
+                                    <a class="btn btn-login w-100 my-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#accountPopup">
+                                        Dashboard
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item d-lg-none">
+                                    <a class="btn btn-login w-100 my-2" asp-controller="CompanyProfile" asp-action="Index">
+                                        Dashboard
+                                    </a>
+                                </li>
+                            }
+                        }
+
+                        else if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item d-lg-none">
-                                <a class="btn btn-login w-100 my-2" asp-controller="CompanyProfile" asp-action="Index">Dashboard</a>
+                                <a class="btn btn-login w-100 my-2" asp-controller="Admin" asp-action="ManageAgent">Dashboard</a>
                             </li>
 
                         }
@@ -124,12 +144,27 @@
                         </button>
 
                     }
-                    if (User.IsInRole("Company"))
+                    else if (User.IsInRole("Company"))
                     {
-                        
-                        <button type="button" class="btn-login" onclick="window.location.href='/CompanyProfile/Index'">
-                            Dashboard
-                        </button>
+                        if (ViewBag.CompanyStatus == "Pending")
+                        {
+                                <button class="btn btn-login w-100 my-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#accountPopup">
+                                    Dashboard
+                                </button>
+                        }
+                        else
+                        {
+                                <button class="btn btn-login w-100 my-2" onclick="window.location.href='/CompanyProfile/Index'">
+                                    Dashboard
+                                </button>
+                        }
+                    }
+                    else if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item d-lg-none">
+                            <button class="btn btn-login w-100 my-2" onclick="window.location.href='/Admin/ManageAgent'">Dashboard</button>
+                        </li>
+
                     }
                 }
                 else
@@ -153,7 +188,36 @@
         </div>
     </div>
 </section>
-
+<!-- Success Modal -->
+<div class="modal fade" id="accountPopup" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-4 text-center">
+            <div class="success-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none">
+                    <path d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"
+                          stroke="#039855" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h5 class="popup-title">Account Created Successfully!</h5>
+            <p class="popup-text">
+                Your company account has been created. Before you can access the full features of the platform,
+                you need to schedule a consultation with our team. This consultation helps us understand your
+                hiring needs and set you up for success.
+            </p>
+            <div class="next-step d-flex align-items-center justify-content-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none" class="me-2">
+                    <path d="M14.0293 17.47V13.47H5.1093L5.0793 11.46H14.0293V7.46997L19.0293 12.47L14.0293 17.47Z" fill="#00C950" />
+                </svg>
+                Next Step
+            </div>
+            <p class="popup-text">
+                Go to the Consultation Booking Page and schedule your meeting. After the consultation,
+                your account will be fully activated and you’ll be able to explore all features of the platform.
+            </p>
+            <a asp-action="Meet" asp-controller="Home" class="popup-btn">Book Consultation Now</a>
+        </div>
+    </div>
+</div>
 <!-- scrollToTop -->
 <button class="floating-btn" onclick="scrollToTop()" fdprocessedid="oidklb">
     <img src="images/ri_arrow-up-line.svg" alt="arrow">

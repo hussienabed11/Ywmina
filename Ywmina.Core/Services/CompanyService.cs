@@ -7,6 +7,8 @@ using Ywmina.Infrastructure.Entites;
 using Ywmina.Infrastructure.Enum;
 using Ywmina.Infrastructure.DTOS.AuthDTO.StepCompany;
 using Microsoft.AspNetCore.Identity;
+using Ywmina.Infrastructure.DTOS.ManageAgentDTO;
+using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
 
 namespace Ywmina.Core.Services
 {
@@ -22,6 +24,32 @@ namespace Ywmina.Core.Services
             _env = env;
             _userManager = userManager;
         }
+
+        public async Task<List<AllCompanyDTO>> GetAllAsync()
+        {
+            var query = from user in _db.Users
+                        join userRole in _db.UserRoles on user.Id equals userRole.UserId
+                        join role in _db.Roles on userRole.RoleId equals role.Id
+                        where role.Name == "Company"
+                        join company in _db.Companies on user.Id equals company.UserId into companyGroup
+                        from company in companyGroup.DefaultIfEmpty() // Left Join
+                        orderby user.CreatedAt descending
+                        select new AllCompanyDTO
+                        {
+                            Id = user.Id,
+                            Name = user.FullName,
+                            Email = user.Email,
+                            Industry = company != null ? company.Industry : null,
+                            Status = company != null ? company.Status.ToString() : "No Data"
+                        };
+
+            return await query.ToListAsync();
+        }
+
+
+
+
+
 
         public async Task<Company?> GetCompanyByUserIdAsync(string userId)
         {
@@ -56,9 +84,9 @@ namespace Ywmina.Core.Services
                 CompanyLegalName = dto.LegalInfo?.CompanyLegalName,
                 StreetAddress = dto.LegalInfo?.StreetAddress,
                 PostalCode = dto.LegalInfo?.PostalCode,
-                LegalCity = dto.LegalInfo?.LegalCity, 
+                LegalCity = dto.LegalInfo?.LegalCity,
                 LegalCountry = dto.LegalInfo?.LegalCountry,
-                VATNumber = dto.LegalInfo?.VATNumber, 
+                VATNumber = dto.LegalInfo?.VATNumber,
 
                 LinkedInUrl = dto.LinkedInUrl,
                 WebsiteUrl = dto.WebsiteUrl,
@@ -84,50 +112,18 @@ namespace Ywmina.Core.Services
                 user.FullName = dto.GeneralInfo.CompanyName;
                 _db.Users.Update(user);
             }
-            //if (user != null)
-            //{
-            //    user.FullName = dto.FullName;
-            //    user.Email = dto.Email;
-
-            //    // ✅ لو رفع صورة جديدة
-            //    if (dto.ProfilePicture != null && dto.ProfilePicture.Length > 0)
-            //    {
-            //        // لو فيه صورة قديمة نمسحها
-            //        if (!string.IsNullOrEmpty(user.ProfilePictureUrl))
-            //        {
-            //            var oldPath = Path.Combine(_env.WebRootPath, "uploads", user.ProfilePictureUrl);
-            //            if (File.Exists(oldPath))
-            //            {
-            //                File.Delete(oldPath);
-            //            }
-            //        }
-
-            //        // نخزن الصورة الجديدة
-            //        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(dto.ProfilePicture.FileName)}";
-            //        var filePath = Path.Combine(_env.WebRootPath, "uploads", fileName);
-
-            //        using (var stream = new FileStream(filePath, FileMode.Create))
-            //        {
-            //            await dto.ProfilePicture.CopyToAsync(stream);
-            //        }
-
-            //        // نخزن اسم الصورة في الداتابيز
-            //        user.ProfilePictureUrl = fileName;
-            //    }
-
-            //    await _userManager.UpdateAsync(user);
-            //}
+          
 
             company.Industry = dto.GeneralInfo.Industry;
             company.City = dto.GeneralInfo.City;
             company.Country = dto.GeneralInfo.Country;
-            company.About = dto.GeneralInfo.About; 
-            company.OwnerFullName = dto.GeneralInfo.OwnerFullName; 
-            company.OwnerPhone = dto.GeneralInfo.OwnerPhone; 
+            company.About = dto.GeneralInfo.About;
+            company.OwnerFullName = dto.GeneralInfo.OwnerFullName;
+            company.OwnerPhone = dto.GeneralInfo.OwnerPhone;
 
-            company.CompanyLegalName = dto.LegalInfo?.CompanyLegalName; 
-            company.StreetAddress = dto.LegalInfo?.StreetAddress; 
-            company.PostalCode = dto.LegalInfo?.PostalCode; 
+            company.CompanyLegalName = dto.LegalInfo?.CompanyLegalName;
+            company.StreetAddress = dto.LegalInfo?.StreetAddress;
+            company.PostalCode = dto.LegalInfo?.PostalCode;
             company.LegalCity = dto.LegalInfo?.LegalCity;
             company.LegalCountry = dto.LegalInfo?.LegalCountry;
             company.VATNumber = dto.LegalInfo?.VATNumber;
@@ -157,18 +153,5 @@ namespace Ywmina.Core.Services
             return await _db.SaveChangesAsync() > 0;
         }
 
-        private async Task<string> SaveFileAsync(IFormFile file, string folder)
-        {
-            var uploadsPath = Path.Combine(_env.WebRootPath, "uploads", folder);
-            Directory.CreateDirectory(uploadsPath);
-
-            var fileName = $"{Guid.NewGuid()}_{Path.GetFileName(file.FileName)}";
-            var filePath = Path.Combine(uploadsPath, fileName);
-
-            using var stream = new FileStream(filePath, FileMode.Create);
-            await file.CopyToAsync(stream);
-
-            return $"/uploads/{folder}/{fileName}";
-        }
     }
 }

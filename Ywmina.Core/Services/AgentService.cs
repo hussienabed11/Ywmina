@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Ywmina.Core.Interface;
 using Ywmina.Infrastructure.Data;
 using Ywmina.Infrastructure.DTOS.AuthDTO.StepAgent;
+using Ywmina.Infrastructure.DTOS.ManageAgentDTO;
 using Ywmina.Infrastructure.Entites;
 using Ywmina.Infrastructure.Enum;
 
@@ -24,6 +25,60 @@ namespace Ywmina.Core.Services
             _userManager = userManager;
         }
 
+
+        public async Task<List<AllAgentDTO>> GetAllAsync()
+        {
+            return await _db.AgentProfiles.OrderByDescending(p => p.AppUser.CreatedAt)
+                .Include(p => p.AppUser)
+                .Select(p => new AllAgentDTO
+                {
+                    Id = p.UserId,
+                    Name = p.AppUser.FullName,
+                    Email = p.AppUser.Email,
+                    PhoneNumber = p.PhoneNumber,
+                    Language = p.Languages,
+                    Status = p.Status.ToString(),
+                })
+                .ToListAsync();
+        }
+
+
+        public async Task<AgentDetails> GetAgentDetailsAsync(string userId)
+        {
+            var data = await _db.AgentProfiles
+             .Include(p => p.AppUser)
+             .FirstOrDefaultAsync(x => x.UserId == userId);
+            var dto = new AgentDetails
+            {
+                UserId = data.AppUser.Id,
+                FullName = data.AppUser.FullName,
+                PhoneNumber = data.PhoneNumber,
+                Photo = data.AppUser.ProfilePictureUrl,
+                Address = data.Address,
+                CurrentJobTitle = data.CurrentJobTitle,
+                CvFilePath = data.CvFilePath,
+                DateOfBirth = data.DateOfBirth,
+                EmploymentType = data.EmploymentType,
+                Skills = data.Skills,
+                EndDate = data.EndDate,
+                ExpectedSalary = data.ExpectedSalary,
+                FieldOfStudy = data.FieldOfStudy,
+                Institution = data.Institution,
+                InstitutionURL = data.InstitutionURL,
+                Status = data.Status,
+                Languages = data.Languages,
+                LevelOfEducation = data.LevelOfEducation,
+                LinkedInProfile = data.LinkedInProfile,
+                Nationality = data.Nationality,
+                NotesCoverLetter = data.NotesCoverLetter,
+                VoiceRecord = data.VoiceRecord,
+                YearsOfExperience = data.YearsOfExperience,
+                
+            };
+
+            return dto;
+          
+        }
 
         public async Task<AgentProfile?> GetProfileAsync(string userId)
         {

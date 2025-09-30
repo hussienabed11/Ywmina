@@ -1,0 +1,785 @@
+﻿@using Ywmina.Infrastructure.DTOS.ManageAgentDTO
+@model List<AllAgentDTO>
+@{
+    ViewData["Title"] = "ManageAgent";
+    Layout = "~/Views/Shared/_AdminDashboard.cshtml";
+}
+
+<!-- tables -->
+<div class="content-box">
+    <!-- Search Box -->
+    <div class="search-box d-flex align-items-center justify-content-between">
+        <span class="search-text">Search</span>
+        <span class="search-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M9.64659 10.354C8.66059 11.1793 7.39059 11.6773 6.00592 11.6773C2.87459 11.6773 0.333252 9.136 0.333252 6.00534C0.333252 2.87467 2.87459 0.333336 6.00592 0.333336C9.13592 0.333336 11.6779 2.87467 11.6779 6.00534C11.6779 7.39067 11.1799 8.66134 10.3546 9.646L13.5206 12.8127C13.6179 12.91 13.6666 13.038 13.6666 13.1667C13.6666 13.558 13.3086 13.6667 13.1666 13.6667C13.0386 13.6667 12.9106 13.618 12.8126 13.52L9.64659 10.354ZM6.00592 1.334C3.42725 1.334 1.33459 3.42734 1.33459 6.00534C1.33459 8.58334 3.42725 10.6767 6.00592 10.6767C8.58325 10.6767 10.6773 8.58334 10.6773 6.00534C10.6773 3.42734 8.58325 1.334 6.00592 1.334Z"
+                fill="#6F757E" />
+            </svg>
+        </span>
+    </div>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS + Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Agents -->
+    <div id="agents-section" class="table-responsive section">
+        <!-- filter buttons -->
+        <div class="d-flex gap-3 mb-3">
+            <a asp-action="ManageAgent" asp-route-status="all" class="filter-btn @(ViewBag.Status=="all" ? "active":"")">All</a>
+            <a asp-action="ManageAgent" asp-route-status="NewComing" class="filter-btn @(ViewBag.Status=="NewComing" ? "active":"")">New Coming</a>
+            <a asp-action="ManageAgent" asp-route-status="ProfileCompleted" class="filter-btn @(ViewBag.Status=="ProfileCompleted" ? "active":"")">Profile Completed</a>
+            <a asp-action="ManageAgent" asp-route-status="InterviewPending" class="filter-btn @(ViewBag.Status=="InterviewPending" ? "active":"")">Interview Pending</a>
+            <a asp-action="ManageAgent" asp-route-status="InterviewDone" class="filter-btn @(ViewBag.Status=="InterviewDone" ? "active":"")">Interview Done</a>
+            <a asp-action="ManageAgent" asp-route-status="Active" class="filter-btn @(ViewBag.Status=="Active" ? "active":"")">Active</a>
+            <a asp-action="ManageAgent" asp-route-status="Rejected" class="filter-btn @(ViewBag.Status=="Rejected" ? "active":"")">Rejected</a>
+        </div>
+
+        <br />
+        <style>
+            .filter-btn {
+                padding: 8px 16px;
+                border: 1px solid #12A994;
+                border-radius: 6px;
+                background: white;
+                color: #12A994;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.2s ease-in-out;
+            }
+
+                .filter-btn.active {
+                    background: #12A994;
+                    color: #fff;
+                }
+
+            .card {
+                padding: 10px;
+                margin: 5px 0;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+            }
+
+            .footer {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 16px;
+                background: #f8f9fa;
+                border-top: 1px solid #ddd;
+                font-family: Poppins, sans-serif;
+                font-size: 14px;
+                color: #333;
+            }
+
+            .footer-left {
+                color: #555;
+            }
+
+            .footer-right {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .pagination-btn {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                background: #12A994;
+                color: white;
+                padding: 6px 10px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 14px;
+                text-decoration: none;
+            }
+
+                .pagination-btn svg path {
+                    fill: white;
+                }
+
+            .pagination-numbers {
+                display: flex;
+                gap: 6px;
+            }
+
+            .page {
+                padding: 6px 12px;
+                border-radius: 6px;
+                cursor: pointer;
+                background: #eee;
+                text-decoration: none;
+                color: #333;
+            }
+
+                .page.active {
+                    background: #12A994;
+                    color: white;
+                    font-weight: bold;
+                }
+
+        </style>
+
+        <script>
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    // غير اللون
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // فلترة الداتا
+                    const filter = this.getAttribute('data-filter');
+                    cards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-status') === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        </script>
+
+        <table class="table_align_middle">
+            <thead>
+                <tr>
+                    <th>User name</th>
+                    <th>Language(s)</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th>Interview</th>
+                    <th>Approve</th>
+                    <th>Reject</th>
+                    <th>View</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex flex-column">
+                                <span class="user-name">@item.Name</span>
+                                <span class="user-email">@item.Email</span>
+                            </div>
+                        </td>
+                        <td class="text-gray">@item.Language</td>
+                        <td class="text-gray">@item.PhoneNumber</td>
+                        <td class="user-name user-status status-completed">@item.Status</td>
+                       
+                        <td>
+                         
+                             <button type="button" class="status-btn btn-interview" onclick="openInterviewModal('@item.Id')">
+                                Interview
+                                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
+                                    <path d="M10.1427 4.20166C10.3233 4.20166 10.4727 4.14277 10.5911 4.02499C10.7094 3.90721 10.7683 3.75777 10.7677 3.57666C10.7672 3.39555 10.708 3.24638 10.5902 3.12916C10.4725 3.01193 10.3233 2.95277 10.1427 2.95166C9.96219 2.95055 9.81302 3.00971 9.69524 3.12916C9.57746 3.2486 9.5183 3.39777 9.51774 3.57666C9.51719 3.75555 9.57635 3.90499 9.69524 4.02499C9.81413 4.14499 9.9633 4.20388 10.1427 4.20166ZM15.1427 18.93C14.2144 18.93 13.4269 18.6064 12.7802 17.9592C12.133 17.3125 11.8094 16.525 11.8094 15.5967C11.8094 14.6683 12.133 13.8805 12.7802 13.2333C13.4275 12.5861 14.215 12.2628 15.1427 12.2633C16.0705 12.2639 16.8583 12.5872 17.5061 13.2333C18.1539 13.8794 18.4772 14.6672 18.4761 15.5967C18.4761 16.5244 18.1527 17.3119 17.5061 17.9592C16.8583 18.6064 16.0705 18.93 15.1427 18.93ZM14.8227 18H15.4636V15.9167H17.5469V15.275H15.4636V13.1917H14.8219V15.275H12.7386V15.9167H14.8219L14.8227 18ZM6.39274 7.77499H13.8927V6.94166H6.39274V7.77499ZM9.74357 17.1667H4.82274C4.45219 17.1667 4.13524 17.0347 3.87191 16.7708C3.60857 16.5069 3.47663 16.1905 3.47607 15.8217V5.17916C3.47607 4.80916 3.60802 4.49249 3.87191 4.22916C4.1358 3.96582 4.45246 3.83388 4.82191 3.83332H8.73857C8.66302 3.40777 8.76496 3.0236 9.04441 2.68082C9.3233 2.33805 9.69219 2.16666 10.1511 2.16666C10.61 2.16666 10.9789 2.33805 11.2577 2.68082C11.5366 3.0236 11.633 3.40777 11.5469 3.83332H15.4636C15.8336 3.83332 16.1502 3.96527 16.4136 4.22916C16.6769 4.49305 16.8089 4.80971 16.8094 5.17916V10.1375C16.535 10.0503 16.2597 9.98193 15.9836 9.93249C15.7069 9.8836 15.4266 9.85916 15.1427 9.85916C14.8616 9.85916 14.5883 9.88138 14.3227 9.92582C14.0577 9.97027 13.7969 10.033 13.5402 10.1142V10.0833H6.39274V10.9167H11.8819C11.4608 11.2061 11.0908 11.5458 10.7719 11.9358C10.453 12.3258 10.1905 12.7553 9.98441 13.2242H6.39274V14.0575H9.69274C9.63274 14.2925 9.5858 14.5294 9.55191 14.7683C9.51857 15.0072 9.50191 15.2511 9.50191 15.5C9.50191 15.7555 9.51691 16.0358 9.54691 16.3408C9.57691 16.6458 9.64246 16.9211 9.74357 17.1667Z"
+                                          fill="#F1F9F7" />
+                                </svg>
+                            </button> 
+                          
+                          
+                        </td>
+                        <form asp-action="UpdateStatus" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.Id" />
+                        <td>
+                            <button type="submit" name="actionType" value="accept" class="status-btn btn-approvee">
+                                Approve
+                                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
+                                    <path d="M19.5953 10.5L17.562 8.18333L17.8453 5.11666L14.837 4.43333L13.262 1.78333L10.4286 2.99999L7.5953 1.78333L6.0203 4.43333L3.01196 5.10833L3.2953 8.17499L1.26196 10.5L3.2953 12.8167L3.01196 15.8917L6.0203 16.575L7.5953 19.225L10.4286 18L13.262 19.2167L14.837 16.5667L17.8453 15.8833L17.562 12.8167L19.5953 10.5ZM8.76196 14.6667L5.42863 11.3333L6.60363 10.1583L8.76196 12.3083L14.2536 6.81666L15.4286 7.99999L8.76196 14.6667Z"
+                                    fill="#F1F9F7" />
+                                </svg>
+                            </button>
+                        </td>
+                        <td>
+                            <button type="submit" name="actionType" value="reject" class="status-btn btn-reject">
+                                Reject
+                                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
+                                    <path d="M5.71444 16.3333C5.71444 17.25 6.46444 18 7.3811 18H14.0478C14.9644 18 15.7144 17.25 15.7144 16.3333V6.33333H5.71444V16.3333ZM16.5478 3.83333H13.6311L12.7978 3H8.6311L7.79777 3.83333H4.8811V5.5H16.5478V3.83333Z"
+                                    fill="#F1F9F7" />
+                                </svg>
+                            </button>
+                        </td>
+                        </form>
+                        <td>
+                            <a asp-action="AgentDetails" asp-controller="Admin" asp-route-id="@item.Id"
+                            class="status-btn btn-view">
+                                View
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M10.0001 3.83334C7.67758 3.83334 5.61425 4.88084 4.14508 6.17751C3.40841 6.82834 2.80008 7.55834 2.37175 8.28668C1.95008 9.00084 1.66675 9.77501 1.66675 10.5C1.66675 11.225 1.95008 11.9992 2.37175 12.7133C2.80008 13.4408 3.40758 14.1717 4.14508 14.8225C5.61425 16.1192 7.67841 17.1667 10.0001 17.1667C12.3226 17.1667 14.3859 16.1192 15.8551 14.8225C16.5926 14.1717 17.2001 13.4408 17.6284 12.7133C18.0501 11.9992 18.3334 11.225 18.3334 10.5C18.3334 9.77501 18.0501 9.00084 17.6284 8.28668C17.2001 7.55918 16.5926 6.82834 15.8551 6.17751C14.3859 4.88084 12.3217 3.83334 10.0001 3.83334ZM11.6667 10.5C11.9667 10.5 12.2476 10.4208 12.4909 10.2825C12.5353 10.7935 12.4215 11.3058 12.1648 11.7499C11.9082 12.194 11.5211 12.5484 11.0562 12.765C10.5913 12.9817 10.0709 13.0501 9.56582 12.9609C9.0607 12.8718 8.59523 12.6294 8.23253 12.2667C7.86984 11.904 7.62749 11.4386 7.53835 10.9334C7.4492 10.4283 7.51759 9.908 7.73423 9.44307C7.95086 8.97814 8.30527 8.59109 8.74936 8.33444C9.19346 8.07778 9.70575 7.96394 10.2167 8.00834C10.0723 8.26198 9.99691 8.54911 9.99825 8.84101C9.9996 9.13291 10.0776 9.41934 10.2244 9.67163C10.3712 9.92392 10.5817 10.1332 10.8348 10.2786C11.088 10.424 11.3748 10.5003 11.6667 10.5Z"
+                                    fill="#F1F9F7" />
+                                </svg>
+                            </a>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+        <!-- ضع هذا خارج الـ foreach -->
+        <div class="modal fade" id="interviewModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Schedule Interview</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="interviewForm">
+                        @Html.AntiForgeryToken()
+                        <div class="modal-body">
+                            <input type="hidden" id="agentId" name="AgentId" />
+
+                            <div class="mb-3">
+                                <label class="form-label">Interview Date</label>
+                                <input type="date" class="form-control" id="interviewDate" name="InterviewDate" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Interview Time</label>
+                                <input type="time" class="form-control" id="interviewTime" name="InterviewTime" required />
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Schedule</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="footer d-flex justify-content-between align-items-center">
+            <div class="footer-left">
+                Showing @(ViewBag.PageSize * (ViewBag.Page - 1) + Model.Count) of @ViewBag.TotalCount users
+            </div>
+
+            <div class="footer-right d-flex align-items-center gap-3">
+                <!-- Prev -->
+                @if (ViewBag.Page > 1)
+                {
+                    <a asp-action="ManageAgent"
+                       asp-route-status="@ViewBag.Status"
+                       asp-route-page="@(ViewBag.Page - 1)"
+                       class="pagination-btn prev d-flex align-items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="9" height="11" viewBox="0 0 9 11" fill="none">
+                            <path d="M5.35714 1.25029C5.35714 0.973723 5.13951 0.720598 4.79129 0.589348C4.44308 0.458098 4.0212 0.47216 3.68973 0.626848L0.475446 2.12685C-0.0167411 2.35654 -0.147321 2.8206 0.180804 3.16747C0.508929 3.51435 1.17522 3.60575 1.66741 3.37607L3.21429 2.65185V9.50029H1.07143C0.478795 9.50029 0 9.83544 0 10.2503C0 10.6651 0.478795 11.0003 1.07143 11.0003H4.28571H7.5C8.09263 11.0003 8.57143 10.6651 8.57143 10.2503C8.57143 9.83544 8.09263 9.50029 7.5 9.50029H5.35714V1.25029Z" fill="white" />
+                        </svg>
+                        <span>Prev</span>
+                    </a>
+                }
+
+                <!-- Page numbers -->
+                <div class="pagination-numbers d-flex gap-2">
+                    @{
+                        int totalPages = (int)Math.Ceiling((double)ViewBag.TotalCount / ViewBag.PageSize);
+                        for (int i = 1; i <= totalPages; i++)
+                        {
+                            <a asp-action="ManageAgent"
+                               asp-route-status="@ViewBag.Status"
+                               asp-route-page="@i"
+                               class="page @(i == ViewBag.Page ? "active" : "")">
+                                @i
+                            </a>
+                        }
+                    }
+                </div>
+
+                <!-- Next -->
+                @if (ViewBag.Page < (int)Math.Ceiling((double)ViewBag.TotalCount / ViewBag.PageSize))
+                {
+                    <a asp-action="ManageAgent"
+                       asp-route-status="@ViewBag.Status"
+                       asp-route-page="@(ViewBag.Page + 1)"
+                       class="pagination-btn next">
+                        <span>Next</span>
+                    </a>
+                }
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+    @* Modal حجز الانترفيو *@
+    <div class="modal fade" id="interviewModal" tabindex="-1" role="dialog" aria-labelledby="interviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="interviewModalLabel">Schedule Interview</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="interviewForm">
+                        <input type="hidden" id="agentId" name="agentId" />
+
+                        <div class="form-group">
+                            <label for="interviewDate">Interview Date</label>
+                            <input type="date" class="form-control" id="interviewDate" name="interviewDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="interviewTime">Interview Time</label>
+                            <input type="time" class="form-control" id="interviewTime" name="interviewTime" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Schedule</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- في نفس الصفحة اللي فيها الفورم -->
+    <!-- Overlay -->
+    <style>
+        /* الخلفية الشفافة */
+        #successOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        /* البوكس نفسه */
+        .modal-content {
+            position: relative;
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* باقي الـ CSS بتاعك زي ما هو */
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .icon-wrapper {
+            border-radius: 28px;
+            border: 8px solid #ECFDF3;
+            background: #D1FADF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 28px;
+            color: #181D27;
+        }
+
+        .modal-body {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 20px;
+            color: #535862;
+            margin-bottom: 20px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .done-btn {
+            border-radius: 8px;
+            border: 1px solid #569084;
+            background: #569084;
+            color: #FFF;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 24px;
+            padding: 8px 16px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px 0 rgba(10, 13, 18, 0.05);
+        }
+
+    </style>
+    <div id="successOverlay" style="display:none;">
+        <div class="modal-content">
+            <!-- Close Button -->
+            <button class="close-btn" onclick="$('#successOverlay').hide()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#717680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+
+            <!-- Header -->
+            <div class="modal-header">
+                <div class="icon-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none">
+                        <path d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#039855" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h3>Interview Invitation Sent Successfully 🎉</h3>
+            </div>
+
+            <!-- Body -->
+            <p class="modal-body">
+                The interview has been scheduled and the agent has been notified by email.
+            </p>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button asp-action="ManageAgent" asp-controller="Admin" class="done-btn" onclick="$('#successOverlay').hide()">Done</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS (لو مش محطوط) -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        function openInterviewModal(agentId) {
+            $('#agentId').val(agentId);
+            $('#interviewModal').modal('show');
+        }
+
+        $('#interviewForm').submit(function (e) {
+            e.preventDefault();
+
+            // دمج التاريخ مع الوقت
+            let date = $('#interviewDate').val();
+            let time = $('#interviewTime').val();
+            let fullDate = new Date(date + 'T' + time);
+
+                 var data = {
+          AgentId: $('#agentId').val(),
+          InterviewDate: $('#interviewDate').val(),
+          InterviewTime: $('#interviewTime').val()
+        };
+
+
+            $.ajax({
+                url: '/Admin/ScheduleInterview',
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(data),
+                success: function (res) {
+                    if (res.success) {
+                          $('#interviewModal').modal('hide'); // يقفل الفورم القديم
+                          $('#successOverlay').fadeIn();       // يظهر البوب-أب العايم
+                      } else {
+                        alert('Error scheduling interview: ' + res.message);
+                    }
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert('Error scheduling interview');
+                }
+            });
+        });
+    </script>
+
+    <!-- Assignments -->
+    <div id="Assignments-section" class="table-responsive section">
+        <table class="table_align_middle">
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Industry</th>
+                    <th>Status</th>
+                    <th>Current Assigned Agents</th>
+                    <th>Assign</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="d-flex flex-column">
+                            <span class="user-name">Innovate Solutions</span>
+                            <span class="user-email">s.chen@innovate.com</span>
+                        </div>
+                    </td>
+                    <td class="text-gray">Telecom</td>
+                    <td class="user-name user-status status-completed">Active</td>
+                    <td class="text-gray">10</td>
+                    <td>
+                        <button class="status-btn btn-approve assign-btn" data-target="assign_company">
+                            Assign
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                                <path ... fill="#F1F9F7" />
+                            </svg>
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex flex-column">
+                            <span class="user-name">NextGen Tech</span>
+                            <span class="user-email">info@nextgen.com</span>
+                        </div>
+                    </td>
+                    <td class="text-gray">Software</td>
+                    <td class="user-name user-status status-pending">Inactive</td>
+                    <td class="text-gray">7</td>
+                    <td>
+                        <button class="status-btn btn-approve assign-btn" data-target="assign_company">
+                            Assign
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                                <path ... fill="#F1F9F7" />
+                            </svg>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- hiring -->
+    <div id="hiring-section" class="table-responsive section">
+        <!-- Hiring Request Card -->
+        <div class="hiring-card">
+            <!-- Header -->
+            <div class="card-header">
+                <div class="left">
+                    <h3 class="job-title">Senior Sales Agent - Tech Sector</h3>
+                    <span class="req-id">REQ-2024-001</span>
+                </div>
+                <div class="right">
+                    <span class="priority high">High</span>
+                    <span class="status assigned">
+                        Assigned
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                            <path d="M1 6.5C1 9.25958 3.24042 11.5 6 11.5C8.75958 11.5 11 9.25958 11 6.5C11 3.74042 8.75958 1.5 6 1.5C3.24042 1.5 1 3.74042 1 6.5" stroke="#016630" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M4.5 6.5L5.5 7.5L7.5 5.5" stroke="#016630" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Job Description -->
+            <div class="job-section">
+                <h4 class="section-title">Job Description</h4>
+                <p class="job-desc">
+                    We are looking for a Senior Sales Agent with strong expertise in the Tech sector to drive
+                    client acquisition and manage key accounts. The role involves building relationships with
+                    decision-makers, identifying opportunities, and closing deals to achieve revenue targets.
+                </p>
+            </div>
+
+            <!--Team Size Needed-->
+            <div class="job-section">
+                <h4 class="section-title">Team Size Needed</h4>
+                <p class="job-desc">
+                    2 Senior Sales Agent
+                </p>
+            </div>
+
+            <!-- Languages -->
+            <div class="job-section">
+                <h4 class="section-title">Languages</h4>
+                <p class="job-desc">
+                    English
+                </p>
+            </div>
+
+            <!-- Requirements -->
+            <div class="job-section">
+                <h4 class="section-title">Requirements</h4>
+                <ul class="requirements">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 8.33329L10.215 10.37C10.3832 10.4961 10.5929 10.554 10.802 10.5321C11.0111 10.5101 11.2042 10.4099 11.3425 10.2516L16.6667 4.16663" stroke="#016630" stroke-width="2" stroke-linecap="round" />
+                            <path d="M17.5 9.99999C17.5 11.5671 17.0092 13.0948 16.0964 14.3687C15.1836 15.6425 13.8947 16.5984 12.4108 17.1021C10.9268 17.6058 9.32237 17.6321 7.82275 17.1771C6.32314 16.7222 5.00369 15.809 4.04973 14.5657C3.09577 13.3224 2.55522 11.8115 2.50401 10.2452C2.45279 8.67896 2.89348 7.13599 3.76419 5.83304C4.63489 4.53008 5.89186 3.53259 7.35855 2.98067C8.82525 2.42874 10.428 2.35011 11.9417 2.75582" stroke="#016630" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        3+ years of sales experience in the tech/software industry.
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 8.33329L10.215 10.37C10.3832 10.4961 10.5929 10.554 10.802 10.5321C11.0111 10.5101 11.2042 10.4099 11.3425 10.2516L16.6667 4.16663" stroke="#016630" stroke-width="2" stroke-linecap="round" />
+                            <path d="M17.5 9.99999C17.5 11.5671 17.0092 13.0948 16.0964 14.3687C15.1836 15.6425 13.8947 16.5984 12.4108 17.1021C10.9268 17.6058 9.32237 17.6321 7.82275 17.1771C6.32314 16.7222 5.00369 15.809 4.04973 14.5657C3.09577 13.3224 2.55522 11.8115 2.50401 10.2452C2.45279 8.67896 2.89348 7.13599 3.76419 5.83304C4.63489 4.53008 5.89186 3.53259 7.35855 2.98067C8.82525 2.42874 10.428 2.35011 11.9417 2.75582" stroke="#016630" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        Strong communication and negotiation skills (English/German preferred).
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 8.33329L10.215 10.37C10.3832 10.4961 10.5929 10.554 10.802 10.5321C11.0111 10.5101 11.2042 10.4099 11.3425 10.2516L16.6667 4.16663" stroke="#016630" stroke-width="2" stroke-linecap="round" />
+                            <path d="M17.5 9.99999C17.5 11.5671 17.0092 13.0948 16.0964 14.3687C15.1836 15.6425 13.8947 16.5984 12.4108 17.1021C10.9268 17.6058 9.32237 17.6321 7.82275 17.1771C6.32314 16.7222 5.00369 15.809 4.04973 14.5657C3.09577 13.3224 2.55522 11.8115 2.50401 10.2452C2.45279 8.67896 2.89348 7.13599 3.76419 5.83304C4.63489 4.53008 5.89186 3.53259 7.35855 2.98067C8.82525 2.42874 10.428 2.35011 11.9417 2.75582" stroke="#016630" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        Proven record of meeting or exceeding sales targets.
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 8.33329L10.215 10.37C10.3832 10.4961 10.5929 10.554 10.802 10.5321C11.0111 10.5101 11.2042 10.4099 11.3425 10.2516L16.6667 4.16663" stroke="#016630" stroke-width="2" stroke-linecap="round" />
+                            <path d="M17.5 9.99999C17.5 11.5671 17.0092 13.0948 16.0964 14.3687C15.1836 15.6425 13.8947 16.5984 12.4108 17.1021C10.9268 17.6058 9.32237 17.6321 7.82275 17.1771C6.32314 16.7222 5.00369 15.809 4.04973 14.5657C3.09577 13.3224 2.55522 11.8115 2.50401 10.2452C2.45279 8.67896 2.89348 7.13599 3.76419 5.83304C4.63489 4.53008 5.89186 3.53259 7.35855 2.98067C8.82525 2.42874 10.428 2.35011 11.9417 2.75582" stroke="#016630" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        Ability to manage the full sales cycle (prospecting → closing).
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 8.33329L10.215 10.37C10.3832 10.4961 10.5929 10.554 10.802 10.5321C11.0111 10.5101 11.2042 10.4099 11.3425 10.2516L16.6667 4.16663" stroke="#016630" stroke-width="2" stroke-linecap="round" />
+                            <path d="M17.5 9.99999C17.5 11.5671 17.0092 13.0948 16.0964 14.3687C15.1836 15.6425 13.8947 16.5984 12.4108 17.1021C10.9268 17.6058 9.32237 17.6321 7.82275 17.1771C6.32314 16.7222 5.00369 15.809 4.04973 14.5657C3.09577 13.3224 2.55522 11.8115 2.50401 10.2452C2.45279 8.67896 2.89348 7.13599 3.76419 5.83304C4.63489 4.53008 5.89186 3.53259 7.35855 2.98067C8.82525 2.42874 10.428 2.35011 11.9417 2.75582" stroke="#016630" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        Tech-savvy with knowledge of SaaS, IT solutions, or digital services.
+                    </li>
+
+                </ul>
+            </div>
+
+            <hr />
+
+            <!-- Footer Info -->
+            <div class="card-footer">
+                <div class="info-block">
+                    <span class="label">Department</span>
+                    <span class="value">Sales</span>
+                </div>
+                <div class="info-block">
+                    <span class="label">Requester</span>
+                    <span class="value">Sarah Mitchell</span>
+                </div>
+                <div class="info-block">
+                    <span class="label">Submitted</span>
+                    <span class="value">1/15/2024</span>
+                </div>
+                <div class="info-block">
+                    <span class="label">Expected Start</span>
+                    <span class="value">2/1/2024</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+        const allButtons = document.querySelectorAll('.profile-btn');
+
+        function showSection(id, clickedBtn) {
+          document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+          document.getElementById(id).style.display = 'block';
+
+
+          allButtons.forEach(btn => {
+            btn.classList.remove('active');
+            const svgPath = btn.querySelector('svg path');
+            if (svgPath) svgPath.setAttribute('fill', '#12A994');
+          });
+
+          clickedBtn.classList.add('active');
+
+          const activeSvgPath = clickedBtn.querySelector('svg path');
+          if (activeSvgPath) activeSvgPath.setAttribute('fill', 'white');
+
+
+          localStorage.setItem("lastSection", id);
+        }
+
+        allButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            showSection(targetId, btn);
+          });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+          const lastSection = localStorage.getItem("lastSection") || "agents-section";
+          const btn = Array.from(allButtons).find(b => b.getAttribute('data-target') === lastSection);
+          if (btn) showSection(lastSection, btn);
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+          const assignBtn = document.querySelector(".btn-approve");
+          const mainContainer = document.querySelector(".container:not(#assign_company)");
+
+          assignBtn.addEventListener("click", function () {
+
+            mainContainer.style.display = "none";
+            assignBox.style.display = "block";
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          const btn = e.target.closest(".assign-btn[data-target='assign_company']");
+          if (!btn) return;
+
+          const tr = btn.closest("tr");
+          if (!tr) return;
+
+          const nameEl = tr.querySelector(".user-name");
+          const industryEl = tr.querySelector("td.text-gray");
+
+          const name = nameEl ? nameEl.textContent.trim() : "";
+          const type = industryEl ? industryEl.textContent.trim() : "";
+          const url =
+            "assign.html?company=" +
+            encodeURIComponent(name) +
+            "&type=" +
+            encodeURIComponent(type);
+          window.location.href = url;
+        });
+
+    // Open modal with row data
+    function openModal(button) {
+      const row = button.closest("tr");
+
+      const name = row.querySelector(".user-name").innerText;
+      const email = row.querySelector(".user-email").innerText;
+      const phone = row.children[1].innerText;
+      const role = row.children[2].innerText;
+      const message = row.children[3].innerText;
+
+      document.getElementById("modalName").innerText = name;
+      document.getElementById("modalEmail").innerText = email;
+      document.getElementById("modalPhone").innerText = phone;
+      document.getElementById("modalRole").innerText = role;
+      document.getElementById("modalMessage").innerText = message;
+
+      document.getElementById("contactModal").style.display = "flex";
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById("contactModal").style.display = "none";
+    }
+
+    // Attach events to all "View" buttons
+    document.querySelectorAll(".btn-approve").forEach(btn => {
+      btn.addEventListener("click", function() {
+        openModal(this);
+      });
+    });
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
