@@ -5,6 +5,7 @@ using Ywmina.Core.Interface;
 using Ywmina.Infrastructure.DTOS.AuthDTO.StepCompany;
 using Ywmina.Infrastructure.Entites;
 using Microsoft.AspNetCore.Http;
+using Ywmina.Core.Services;
 
 namespace Ywmina.App.Controllers
 {
@@ -15,10 +16,11 @@ namespace Ywmina.App.Controllers
         private readonly ICompanyService _companyService;
         private readonly IWebHostEnvironment _env;
 
-        public CompanyProfileController(UserManager<AppUser> userManager, ICompanyService companyService)
+        public CompanyProfileController(UserManager<AppUser> userManager, ICompanyService companyService, IWebHostEnvironment env)
         {
             _userManager = userManager;
             _companyService = companyService;
+            _env = env;
         }
 
         public async Task<IActionResult> Index()
@@ -27,27 +29,26 @@ namespace Ywmina.App.Controllers
             var company = await _companyService.GetCompanyByUserIdAsync(userId);
             var user = await _userManager.FindByIdAsync(userId);
 
-            if (company != null)
-            {
-                ViewBag.CompanyName = user?.FullName; 
-                ViewBag.Industry = company.Industry;
-                ViewBag.City = company.City;
-                ViewBag.Country = company.Country;
-                ViewBag.About = company.About; 
-                ViewBag.OwnerFullName = company.OwnerFullName; 
-                ViewBag.OwnerPhone = company.OwnerPhone; 
+                ViewBag.CompanyName = user?.FullName ?? "";
+                ViewBag.ProfilePictureUrl = user?.ProfilePictureUrl ?? ""; 
+                ViewBag.Industry = company?.Industry ?? "";
+                ViewBag.City = company?.City ?? "";
+                ViewBag.Country = company?.Country ?? "";
+                ViewBag.About = company?.About ?? ""; 
+                ViewBag.OwnerFullName = company?.OwnerFullName ?? ""; 
+                ViewBag.OwnerPhone = company?.OwnerPhone ?? ""; 
 
-                ViewBag.CompanyLegalName = company.CompanyLegalName;
-                ViewBag.StreetAddress = company.StreetAddress;
-                ViewBag.PostalCode = company.PostalCode; 
-                ViewBag.LegalCity = company.LegalCity;
-                ViewBag.LegalCountry = company.LegalCountry; 
-                ViewBag.LinkedInUrl = company.LinkedInUrl;
-                ViewBag.WebsiteUrl = company.WebsiteUrl;
-                ViewBag.VATNumber = company.VATNumber; 
+                ViewBag.CompanyLegalName = company?.CompanyLegalName ?? "";
+                ViewBag.StreetAddress = company?.StreetAddress ?? "";
+                ViewBag.PostalCode = company?.PostalCode ?? ""; 
+                ViewBag.LegalCity = company?.LegalCity ?? "";
+                ViewBag.LegalCountry = company?.LegalCountry ?? ""; 
+                ViewBag.LinkedInUrl = company?.LinkedInUrl ?? "";
+                ViewBag.WebsiteUrl = company?.WebsiteUrl ?? "";
+                ViewBag.VATNumber = company?.VATNumber ?? ""; 
 
-                ViewBag.Status = company.Status;
-            }
+                ViewBag.Status = company?.Status;
+            
 
             return View();
         }
@@ -98,40 +99,68 @@ namespace Ywmina.App.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveStep1([FromBody] CompanyGeneralInfoDto dto)
+        public async Task<IActionResult> SaveStep1(IFormFile ProfilePicture,
+     [FromForm] string CompanyName,
+     [FromForm] string Industry,
+     [FromForm] string City,
+     [FromForm] string Country,
+     [FromForm] string About,
+     [FromForm] string OwnerFullName,
+     [FromForm] string OwnerPhone)
         {
-            if (!ModelState.IsValid)
+            // التحقق من CompanyName مطلوب
+            if (string.IsNullOrWhiteSpace(CompanyName))
             {
-                return Json(new
-                {
-                    success = false,
-                    errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage)
-                });
+                return Json(new { success = false, errors = new[] { "Company name is required." } });
             }
 
             var userId = _userManager.GetUserId(User);
-
-            // جيب الـ User واحفظ CompanyName فيه
             var user = await _userManager.FindByIdAsync(userId);
-            if (user != null && !string.IsNullOrEmpty(dto.CompanyName))
-            {
-                user.FullName = dto.CompanyName;
+            if (user == null)
+                return Json(new { success = false, errors = new[] { "User not found." } });
 
-                await _userManager.UpdateAsync(user);
+            // رفع الصورة إن وُجدت
+            if (ProfilePicture != null && ProfilePicture.Length > 0)
+            {
+                // حذف الصورة القديمة
+                if (!string.IsNullOrEmpty(user.ProfilePictureUrl))
+                {
+                    var oldPath = Path.Combine(_env.WebRootPath, "uploads", user.ProfilePictureUrl);
+                    if (System.IO.File.Exists(oldPath))
+                        System.IO.File.Delete(oldPath);
+                }
+
+                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(ProfilePicture.FileName)}";
+                var filePath = Path.Combine(_env.WebRootPath, "uploads", fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await ProfilePicture.CopyToAsync(stream);
+                }
+
+                user.ProfilePictureUrl = fileName;
+                ViewBag.ProfilePictureUrl = fileName; // لو حابب ترجعها
             }
+
+            // تحديث بيانات المستخدم
+            user.FullName = CompanyName;
+            await _userManager.UpdateAsync(user);
+
+            // حفظ بيانات الشركة
+            var dto = new CompanyGeneralInfoDto
+            {
+                CompanyName = CompanyName,
+                Industry = Industry,
+                City = City,
+                Country = Country,
+                About = About,
+                OwnerFullName = OwnerFullName,
+                OwnerPhone = OwnerPhone
+            };
 
             var profileDto = new CompanyProfileDto
             {
-                GeneralInfo = new CompanyGeneralInfoDto
-                {
-                    CompanyName = dto.CompanyName, // ← أضفناه
-                    Industry = dto.Industry,
-                    City = dto.City,
-                    Country = dto.Country,
-                    About = dto.About,
-                    OwnerFullName = dto.OwnerFullName,
-                    OwnerPhone = dto.OwnerPhone
-                },
+                GeneralInfo = dto,
                 LegalInfo = null
             };
 
@@ -141,9 +170,8 @@ namespace Ywmina.App.Controllers
             else
                 await _companyService.UpdateCompanyAsync(userId, profileDto);
 
-            return Json(new { success = true, message = "Step 1 saved" });
+            return Json(new { success = true, message = "Step 1 saved", imageUrl = user.ProfilePictureUrl });
         }
-
 
         [HttpPost]
         public async Task<IActionResult> SaveStep2()
@@ -195,7 +223,7 @@ namespace Ywmina.App.Controllers
                 {
                     success = true,
                     message = "Company profile completed! Please wait for admin approval.",
-                    redirectUrl = Url.Action("PendingApproval")
+                    redirectUrl = Url.Action("ProfileCompleted")
                 });
             }
             catch (Exception ex)
@@ -204,7 +232,7 @@ namespace Ywmina.App.Controllers
             }
         }
 
-        public IActionResult PendingApproval()
+        public IActionResult ProfileCompleted()
         {
             return View();
         }

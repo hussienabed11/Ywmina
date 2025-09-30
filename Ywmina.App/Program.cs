@@ -1,9 +1,8 @@
+ï»¿using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
-using Microsoft.Extensions.Options;
-using System.Globalization;
 using Ywmina.App;
 using Ywmina.App.Seeds;
 using Ywmina.Core.Interface;
@@ -41,13 +40,13 @@ builder.Services.AddSession(options =>
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    // åäÇ ÈÊÍÏÏ æŞÊ ÕáÇÍíÉ Çáßæßí
-    options.ExpireTimeSpan = TimeSpan.FromDays(7); // ÃÓÈæÚ
+    // Ù‡Ù†Ø§ Ø¨ØªØ­Ø¯Ø¯ ÙˆÙ‚Øª ØµÙ„Ø§Ø­ÙŠØ© Ø§Ù„ÙƒÙˆÙƒÙŠ
+    options.ExpireTimeSpan = TimeSpan.FromDays(7); // Ø£Ø³Ø¨ÙˆØ¹
 
-    // áæ ÚÇæÒ Çáßæßí ÊÊÌÏÏ áæ ÇáíæÒÑ äÔØ
+    // Ù„Ùˆ Ø¹Ø§ÙˆØ² Ø§Ù„ÙƒÙˆÙƒÙŠ ØªØªØ¬Ø¯Ø¯ Ù„Ùˆ Ø§Ù„ÙŠÙˆØ²Ø± Ù†Ø´Ø·
     options.SlidingExpiration = true;
 
-    // ÇÓã Çáßæßí (ÇÎÊíÇÑí)
+    // Ø§Ø³Ù… Ø§Ù„ÙƒÙˆÙƒÙŠ (Ø§Ø®ØªÙŠØ§Ø±ÙŠ)
     options.Cookie.Name = "YwminaAuth";
 });
 
@@ -59,6 +58,8 @@ builder.Services.AddScoped<IContactService, ContactService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IAgentService, AgentService>();
 builder.Services.AddScoped<ICompanyService, CompanyService>();
+builder.Services.AddScoped<IGoogleMeetService, GoogleMeetService>();
+builder.Services.AddHttpClient(); // Ù…Ù‡Ù… Ù„Ù€ IHttpClientFactory
 
 
 builder.Services.ConfigureApplicationCookie(options =>
@@ -66,7 +67,28 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/auth/login";
     options.Cookie.HttpOnly = true;
 });
+// Program.cs
 
+builder.Services.AddAuthentication().AddGoogle(options =>
+{
+    IConfigurationSection googleAuthSection = builder.Configuration.GetSection("GoogleAuth");
+
+    options.ClientId = googleAuthSection["ClientId"];
+    options.ClientSecret = googleAuthSection["ClientSecret"];
+});
+
+// ... Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ù‚Ø§Ø¹Ø¯Ø© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª ÙˆØºÙŠØ±Ù‡Ø§
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = GoogleDefaults.AuthenticationScheme;
+})
+.AddCookie(options =>
+{
+    options.LoginPath = "/auth/Login";
+    options.LogoutPath = "/auth/Logout";
+});
 
 var wwwrootPath = Path.Combine(builder.Environment.ContentRootPath, "wwwroot");
 
@@ -79,6 +101,18 @@ builder.Services.AddSingleton<IFileProvider>(new PhysicalFileProvider(wwwrootPat
 
 
 var app = builder.Build();
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        if (ctx.File.Name.EndsWith(".wav", StringComparison.OrdinalIgnoreCase))
+        {
+            ctx.Context.Response.ContentType = "audio/wav";
+        }
+    }
+});
+
 
 using (var scope = app.Services.CreateScope())
 {
@@ -103,10 +137,20 @@ app.UseHttpsRedirection();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseStaticFiles();
 app.MapStaticAssets();
 
-app.UseSession(); 
+app.UseSession();
+app.UseStaticFiles(); // Ù„Ùˆ Ù…Ø´ Ù…ÙˆØ¬ÙˆØ¯
+app.UseStaticFiles(new StaticFileOptions
+{
+    ServeUnknownFileTypes = true,
+    DefaultContentType = "application/octet-stream",
+    OnPrepareResponse = ctx =>
+    {
+        // Ø¥Ø¬Ø¨Ø§Ø± Content-Length + Ø§Ù„Ø³Ù…Ø§Ø­ Ø¨Ø§Ù„Ù€ Range requests
+        ctx.Context.Response.Headers["Accept-Ranges"] = "bytes";
+    }
+});
 
 
 app.MapControllerRoute(

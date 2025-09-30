@@ -51,6 +51,11 @@ namespace Ywmina.Infrastructure.Entites
         public string? NotesCoverLetter { get; set; }
         public string? CvFilePath { get; set; }
 
+
+        public DateTime? InterviewDate { get; set; }
+        public string? MeetLink { get; set; }
+
+
         // الحالة
         public AgentStatus Status { get; set; } = AgentStatus.NewComing;
     }

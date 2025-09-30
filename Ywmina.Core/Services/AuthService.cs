@@ -81,40 +81,67 @@ namespace Ywmina.Core.Services
         }
         public async Task<IdentityResult> RegisterCompanyAsync(RegisterDto dto)
         {
-            // 1. إنشاء يوزر جديد
+            // 1. Check if email already exists
+            var existingUser = await _userManager.FindByEmailAsync(dto.Email);
+            if (existingUser != null)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Code = "DuplicateEmail",
+                    Description = "This email address is already registered."
+                });
+            }
+
+            // 2. Generate UserName from email
+            var userName = dto.Email.Split('@')[0];
+            if (await _userManager.FindByNameAsync(userName) != null)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Code = "DuplicateUserName",
+                    Description = "This username is already taken, please try with a different email."
+                });
+            }
+
+            // 3. إنشاء يوزر جديد
             var user = new AppUser
             {
-                UserName = dto.Email,
+                UserName = userName,
                 Email = dto.Email,
                 FullName = dto.FullName,
-                IsProfileCompleted = false
+                IsProfileCompleted = false,
+                CreatedAt = DateTime.UtcNow // 👈 لو عندك عمود CreatedAt
             };
 
             var result = await _userManager.CreateAsync(user, dto.Password);
             if (!result.Succeeded)
                 return result;
 
-            // 2. التأكد إن رول Agent موجودة
+            await _db.SaveChangesAsync();
+
+            // 4. Ensure Company role exists
             if (!await _roleManager.RoleExistsAsync("Company"))
             {
                 var role = new AppRole { Name = "Company" };
                 await _roleManager.CreateAsync(role);
             }
 
-            // 3. ربط اليوزر بالرول Agent
+            // 5. Assign Company role to user
             await _userManager.AddToRoleAsync(user, "Company");
 
-            // 4. إنشاء بروفايل للـ Agent
+            // 6. إنشاء بروفايل للـ Company بعد ما ضمنّا إن الـ Id محفوظ
             var profile = new Company
             {
-                UserId = user.Id,
-                //Status = AgentStatus.NewComing
+                UserId = user.Id,              // 👈 دلوقتي Id أكيد موجود
+                Status = CompanyStatus.Pending
             };
+
             _db.Companies.Add(profile);
             await _db.SaveChangesAsync();
 
             return result;
         }
+
 
         public async Task<SignInResult> PasswordSignInAsync(LoginDto dto)
         {

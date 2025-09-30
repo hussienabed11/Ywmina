@@ -1,7 +1,9 @@
 using System.Diagnostics;
 using AutoMapper;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Ywmina.Infrastructure.Data;
 using Ywmina.Infrastructure.DTOS;
@@ -14,20 +16,50 @@ namespace Ywmina.App.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly IMapper _mapper;
         private readonly AppDbContext _db;
+        private readonly UserManager<AppUser> _userManager;
 
-        public HomeController(ILogger<HomeController> logger, IMapper mapper, AppDbContext db)
+        public HomeController(ILogger<HomeController> logger, IMapper mapper, AppDbContext db, UserManager<AppUser> userManager)
         {
             _logger = logger;
             _mapper = mapper;
             _db = db;
+            _userManager = userManager;
         }
 
         public async Task<IActionResult> Index()
         {
+            if (User.Identity.IsAuthenticated)
+            {
+                var user = await _userManager.GetUserAsync(User);
+
+                if (user != null && await _userManager.IsInRoleAsync(user, "Company"))
+                {
+                    var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == user.Id);
+                    ViewBag.CompanyStatus = company?.Status.ToString();
+                }
+            }
+            else
+            {
+                ViewBag.CompanyStatus = null; // ÚÔÇä áæ ãÔ ÚÇãá Login
+            }
             return View();
         }
         public async Task<IActionResult> Meet()
         {
+            if (User.Identity.IsAuthenticated)
+            {
+                var user = await _userManager.GetUserAsync(User);
+
+                if (user != null && await _userManager.IsInRoleAsync(user, "Company"))
+                {
+                    var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == user.Id);
+                    ViewBag.CompanyStatus = company?.Status.ToString();
+                }
+            }
+            else
+            {
+                ViewBag.CompanyStatus = null; // ÚÔÇä áæ ãÔ ÚÇãá Login
+            }
             return View();
         }
 

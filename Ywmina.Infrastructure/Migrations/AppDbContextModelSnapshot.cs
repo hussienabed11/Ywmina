@@ -49,6 +49,9 @@ namespace Ywmina.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.Property<int>("Type")
                         .HasColumnType("int");
 
@@ -201,6 +204,9 @@ namespace Ywmina.Infrastructure.Migrations
                     b.Property<string>("InstitutionURL")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime?>("InterviewDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Languages")
                         .HasColumnType("nvarchar(max)");
 
@@ -208,6 +214,9 @@ namespace Ywmina.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("LinkedInProfile")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MeetLink")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Nationality")
@@ -277,6 +286,9 @@ namespace Ywmina.Infrastructure.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -288,6 +300,9 @@ namespace Ywmina.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("GoogleRefreshToken")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsProfileCompleted")
                         .HasColumnType("bit");
@@ -347,7 +362,6 @@ namespace Ywmina.Infrastructure.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("About")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
@@ -363,7 +377,6 @@ namespace Ywmina.Infrastructure.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Industry")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -491,8 +504,8 @@ namespace Ywmina.Infrastructure.Migrations
             modelBuilder.Entity("Ywmina.Infrastructure.Entites.Company", b =>
                 {
                     b.HasOne("Ywmina.Infrastructure.Entites.AppUser", "AppUser")
-                        .WithMany()
-                        .HasForeignKey("UserId")
+                        .WithOne("Company")
+                        .HasForeignKey("Ywmina.Infrastructure.Entites.Company", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -502,6 +515,8 @@ namespace Ywmina.Infrastructure.Migrations
             modelBuilder.Entity("Ywmina.Infrastructure.Entites.AppUser", b =>
                 {
                     b.Navigation("AgentProfile");
+
+                    b.Navigation("Company");
                 });
 
             modelBuilder.Entity("Ywmina.Infrastructure.Entites.Company", b =>

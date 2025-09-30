@@ -15,7 +15,7 @@ namespace Ywmina.Infrastructure.Entites
         //[Required, MaxLength(200)]
         //public string? CompanyName { get; set; }
 
-        [Required, MaxLength(100)]
+        [MaxLength(100)]
         public string? Industry { get; set; }
 
         [MaxLength(100)]
@@ -23,7 +23,7 @@ namespace Ywmina.Infrastructure.Entites
 
         [MaxLength(100)]
         public string? Country { get; set; }
-        [Required(ErrorMessage="About is Requierd"), MaxLength(500)]
+        [MaxLength(500)]
         public string? About { get; set; }
 
 

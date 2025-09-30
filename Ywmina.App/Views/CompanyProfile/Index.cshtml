@@ -1,22 +1,18 @@
-﻿
-@{
-    ViewData["Title"] = "Index";
+﻿@{
+    ViewData["Title"] = "Build Your Profile";
     Layout = "~/Views/Shared/_CompanyDashboard.cshtml";
 }
 
-<!-- dashboard.html -->
 <section class="dashboard">
     <!-- Drawer -->
     <aside class="drawer">
         <button class="profile-btn">
             <span>Profile</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-
                 <g clip-path="url(#clip0_781_6820)">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M13.3327 7.49984C13.3327 8.38389 12.9815 9.23174 12.3564 9.85686C11.7313 10.482 10.8834 10.8332 9.99935 10.8332C9.11529 10.8332 8.26745 10.482 7.64233 9.85686C7.0172 9.23174 6.66602 8.38389 6.66602 7.49984C6.66602 6.61578 7.0172 5.76794 7.64233 5.14281C8.26745 4.51769 9.11529 4.1665 9.99935 4.1665C10.8834 4.1665 11.7313 4.51769 12.3564 5.14281C12.9815 5.76794 13.3327 6.61578 13.3327 7.49984ZM11.666 7.49984C11.666 7.94186 11.4904 8.36579 11.1779 8.67835C10.8653 8.99091 10.4414 9.1665 9.99935 9.1665C9.55732 9.1665 9.1334 8.99091 8.82084 8.67835C8.50828 8.36579 8.33268 7.94186 8.33268 7.49984C8.33268 7.05781 8.50828 6.63389 8.82084 6.32133C9.1334 6.00877 9.55732 5.83317 9.99935 5.83317C10.4414 5.83317 10.8653 6.00877 11.1779 6.32133C11.4904 6.63389 11.666 7.05781 11.666 7.49984Z" fill="#F1F9F7" />
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M9.99967 0.833252C4.93717 0.833252 0.833008 4.93742 0.833008 9.99992C0.833008 15.0624 4.93717 19.1666 9.99967 19.1666C15.0622 19.1666 19.1663 15.0624 19.1663 9.99992C19.1663 4.93742 15.0622 0.833252 9.99967 0.833252ZM2.49967 9.99992C2.49967 11.7416 3.09384 13.3449 4.08967 14.6183C4.78921 13.7 5.69147 12.9559 6.72604 12.4439C7.76061 11.9319 8.89951 11.6658 10.0538 11.6666C11.1933 11.6653 12.3181 11.9242 13.3423 12.4236C14.3665 12.923 15.2631 13.6497 15.9638 14.5483C16.6859 13.6013 17.172 12.4959 17.3821 11.3237C17.5921 10.1516 17.52 8.9462 17.1718 7.80741C16.8235 6.66861 16.209 5.62913 15.3792 4.77495C14.5495 3.92077 13.5282 3.27647 12.4 2.89534C11.2718 2.51422 10.069 2.40723 8.89122 2.58323C7.71344 2.75923 6.5945 3.21316 5.62698 3.90746C4.65946 4.60177 3.87118 5.51648 3.32737 6.57592C2.78355 7.63535 2.49983 8.80906 2.49967 9.99992ZM9.99967 17.4999C8.27793 17.5027 6.60813 16.9104 5.27301 15.8233C5.81035 15.0538 6.52567 14.4255 7.35807 13.992C8.19047 13.5584 9.11531 13.3324 10.0538 13.3333C10.9807 13.3324 11.8943 13.5528 12.7188 13.976C13.5434 14.3992 14.255 15.0131 14.7947 15.7666C13.4492 16.8891 11.7519 17.5027 9.99967 17.4999Z" fill="#F1F9F7" />
                 </g>
-
                 <defs>
                     <clipPath id="clip0_781_6820">
                         <rect width="20" height="20" fill="white" />
@@ -33,6 +29,7 @@
             </button>
         </form>
     </aside>
+    <br />
     <!-- Main Content -->
     <main class="content">
         <div class="content-card">
@@ -42,7 +39,6 @@
             <!-- Steps -->
             <div class="steps-wrapper">
                 <div class="steps">
-                    <!-- Step 1 -->
                     <div class="step" id="step1-indicator">
                         <svg xmlns="http://www.w3.org/2000/svg" width="19" height="18" viewBox="0 0 19 18" fill="none">
                             <circle cx="9.5" cy="9" r="9" fill="#e9ecef" class="step-circle" />
@@ -50,28 +46,25 @@
                         <p>Company & Contact Information</p>
                     </div>
 
-
-                    <!-- Line -->
                     <svg xmlns="http://www.w3.org/2000/svg" width="259" height="3" viewBox="0 0 259 3" fill="none">
                         <path d="M0.5 1.5H258.5" stroke="#28433E" stroke-width="1.5" />
                     </svg>
 
-                    <!-- Step 2 -->
                     <div class="step" id="step2-indicator">
                         <svg xmlns="http://www.w3.org/2000/svg" width="19" height="18" viewBox="0 0 19 18" fill="none">
                             <circle cx="9.5" cy="9" r="9" fill="#e9ecef" class="step-circle" />
                         </svg>
                         <p>Legal Details</p>
                     </div>
-
                 </div>
             </div>
-            <!-- form -->
+
+            <!-- Form Container -->
             <div class="form-container">
                 <!-- Step 1 -->
                 <div id="step1">
                     <div class="profile-upload-container">
-                        <div id="profileImagePreviewContainer" class="profile-preview-container">
+                        <div class="profile-preview-container">
                             @if (!string.IsNullOrEmpty(ViewBag.ProfilePictureUrl))
                             {
                                 <img src="~/uploads/@ViewBag.ProfilePictureUrl" alt="Profile" class="profile-preview-img" />
@@ -80,40 +73,25 @@
                             {
                                 <img src="/dashboards/agent/Ellipse 4.svg" alt="Default Profile" class="profile-preview-img" />
                             }
-
-                            <!-- نحولها لـ label -->
                             <label for="ProfilePicture" class="upload-overlay">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
                                     <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z" />
                                     <path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z" />
                                 </svg>
-                                <span>Upload Photo</span>
                             </label>
                         </div>
-                        
-                        <input name="ProfilePicture" type="file" accept="image/*" class="form-control file-input" id="ProfilePicture" onchange="showProfileImagePreview(this)" />
-                    </div>
-                    <div class="form-group">
-                        <label>Company Name </label>
-                        <input type="text" id="companyName" placeholder="Company Name" value="@ViewBag.CompanyName">
+                        <input type="file" accept="image/*" class="form-control file-input" id="ProfilePicture" onchange="showProfileImagePreview(this)" />
                     </div>
 
                     <div class="form-group">
-                        <label>City  </label>
-
-                        <input type="text" id="city" placeholder="City" value="@ViewBag.City">
+                        <label>Company Name <span class="required">*</span></label>
+                        <input type="text" id="companyName" placeholder="Enter your company name" value="@ViewBag.CompanyName" required />
+                        <div class="error-message" id="companyName-error"></div>
                     </div>
 
                     <div class="form-group">
-                        <label>Country </label>
-
-                        <input type="text" id="country" placeholder="Country" value="@ViewBag.Country">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Industry </label>
-
-                        <select id="industry">
+                        <label>Industry <span class="required">*</span></label>
+                        <select id="industry" required>
                             <option value="">Select Industry</option>
                             <option value="Travel and Transportation" selected="@(ViewBag.Industry == "Travel and Transportation")">Travel and Transportation</option>
                             <option value="Apparel and Fashion" selected="@(ViewBag.Industry == "Apparel and Fashion")">Apparel and Fashion</option>
@@ -124,109 +102,243 @@
                             <option value="PC and Console Gaming" selected="@(ViewBag.Industry == "PC and Console Gaming")">PC and Console Gaming</option>
                             <option value="Other" selected="@(ViewBag.Industry == "Other")">Other</option>
                         </select>
+                        <div class="error-message" id="industry-error"></div>
                     </div>
 
                     <div class="form-group">
-                        <label>About </label>
-
-                        <textarea id="about" placeholder="About my company*" rows="4">@ViewBag.About</textarea>
+                        <label>City <span class="required">*</span></label>
+                        <input type="text" id="city" placeholder="Enter city" value="@ViewBag.City" required />
+                        <div class="error-message" id="city-error"></div>
                     </div>
 
                     <div class="form-group">
-                        <label>Full Name </label>
-
-                        <input type="text" id="ownerFullName" placeholder="Full name" value="@ViewBag.OwnerFullName">
+                        <label>Country <span class="required">*</span></label>
+                        <input type="text" id="country" placeholder="Enter country" value="@ViewBag.Country" required />
+                        <div class="error-message" id="country-error"></div>
                     </div>
 
                     <div class="form-group">
-                        <label>Phone number </label>
-
-                        <input type="tel" id="ownerPhone" placeholder="Phone number*" value="@ViewBag.OwnerPhone">
+                        <label>About</label>
+                        <textarea id="about" placeholder="Tell us about your company" rows="4">@ViewBag.About</textarea>
                     </div>
+
+                    <div class="form-group">
+                        <label>Owner Full Name <span class="required">*</span></label>
+                        <input type="text" id="ownerFullName" placeholder="Enter your full name" value="@ViewBag.OwnerFullName" required />
+                        <div class="error-message" id="ownerFullName-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="ownerPhone" placeholder="Enter phone number" value="@ViewBag.OwnerPhone" required />
+                        <div class="error-message" id="ownerPhone-error"></div>
+                    </div>
+
                     <button type="button" class="next-btn" onclick="saveStep1()">Next</button>
                 </div>
+
                 <!-- Step 2 -->
                 <div id="step2" style="display: none;">
-                 
-
                     <div class="form-group">
-                        <label>Company Legal Name </label>
-
-                        <input type="text" id="companyLegalName" placeholder="Company legal name" value="@ViewBag.CompanyLegalName">
+                        <label>Company Legal Name <span class="required">*</span></label>
+                        <input type="text" id="companyLegalName" placeholder="Enter legal company name" value="@ViewBag.CompanyLegalName" required />
+                        <div class="error-message" id="companyLegalName-error"></div>
                     </div>
 
                     <div class="form-group">
-                        <label>Street Address </label>
+                        <label>Street Address <span class="required">*</span></label>
+                        <input type="text" id="streetAddress" placeholder="Enter street address" value="@ViewBag.StreetAddress" required />
+                        <div class="error-message" id="streetAddress-error"></div>
+                    </div>
 
-                            <input type="text" id="streetAddress" name="StreetAddress" placeholder="Street address" value="@ViewBag.StreetAddress">
+                    <div class="form-group">
+                        <label>Postal Code <span class="required">*</span></label>
+                        <input type="text" id="postalCode" placeholder="Enter postal code" value="@ViewBag.PostalCode" required />
+                        <div class="error-message" id="postalCode-error"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group half">
+                            <label>Legal City <span class="required">*</span></label>
+                            <input type="text" id="legalCity" placeholder="Enter legal city" value="@ViewBag.LegalCity" required />
+                            <div class="error-message" id="legalCity-error"></div>
                         </div>
-
-                        <div class="form-group">
-                        <label>Postal Code</label>
-
-                            <input type="text" id="postalCode" name="PostalCode" placeholder="Postal code" value="@ViewBag.PostalCode">
+                        <div class="form-group half">
+                            <label>Legal Country <span class="required">*</span></label>
+                            <input type="text" id="legalCountry" placeholder="Enter legal country" value="@ViewBag.LegalCountry" required />
+                            <div class="error-message" id="legalCountry-error"></div>
                         </div>
+                    </div>
 
-                        <div class="row">
-                            <div class="form-group">
-                            <label>Legal City</label>
-
-                                <input type="text" id="legalCity" name="LegalCity" placeholder="Legal city" value="@ViewBag.LegalCity">
-                            </div>
-                            <div class="form-group">
-                            <label>Legal Country</label>
-
-                                <input type="text" id="legalCountry" name="LegalCountry" placeholder="Legal country" value="@ViewBag.LegalCountry">
-                            </div>
+                    <div class="row">
+                        <div class="form-group half">
+                            <label>LinkedIn URL</label>
+                            <input type="url" id="linkedInUrl" placeholder="https://linkedin.com/..." value="@ViewBag.LinkedInUrl" />
+                            <div class="error-message" id="linkedInUrl-error"></div>
                         </div>
-
-                        <div class="row">
-                        <div class="form-group">
-                            <label>LinkedIn</label>
-
-                                <input type="url" id="linkedInUrl" name="LinkedInUrl" placeholder="LinkedIn URL" value="@ViewBag.LinkedInUrl">
-                            </div>
-                            <div class="form-group">
-                            <label>Website</label>
-
-                                <input type="url" id="websiteUrl" name="WebsiteUrl" placeholder="Website URL" value="@ViewBag.WebsiteUrl">
-                            </div>
+                        <div class="form-group half">
+                            <label>Website URL</label>
+                            <input type="url" id="websiteUrl" placeholder="https://yourcompany.com" value="@ViewBag.WebsiteUrl" />
+                            <div class="error-message" id="websiteUrl-error"></div>
                         </div>
+                    </div>
 
-                        <div class="form-group">
-                        <label>VAT </label>
-
-                            <input type="text" id="vatNumber" name="VATNumber" placeholder="VAT number" value="@ViewBag.VATNumber">
-                        </div>
+                    <div class="form-group">
+                        <label>VAT Number</label>
+                        <input type="text" id="vatNumber" placeholder="Enter VAT number" value="@ViewBag.VATNumber" />
+                    </div>
 
                     <div class="form-actions">
-                        <button type="button" class="next-btn" onclick="saveStep2()">Submit</button>
-                    </div>
-
-                    <div class="form-actions back-only">
                         <button type="button" class="back-link-btn" onclick="showStep(1)">
                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 6px;">
                                 <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z" />
                             </svg>
                             Back
                         </button>
+                        <button type="button" class="next-btn" onclick="saveStep2()">Submit</button>
                     </div>
-
                 </div>
+            </div>
+        </div>
     </main>
+
     <style>
-        .back-btn {
-            background: #6c757d;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 25px;
-            cursor: pointer;
-            margin-bottom: 20px;
+        :root {
+            --primary-color: #198754;
+            --primary-light: #28a775;
+            --border-color: #e9ecef;
+            --error-color: #dc3545;
+            --transition: all 0.2s ease;
         }
 
-            .back-btn:hover {
-                background: #5a6268;
+       
+        .required {
+            color: var(--error-color);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.85rem;
+            min-height: 1.2rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+            .error-message.show {
+                display: block;
+            }
+
+        .form-group.half {
+            width: calc(50% - 10px);
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .profile-upload-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-preview-container {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .profile-preview-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--border-color);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .upload-overlay {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+            .upload-overlay:hover {
+                background: var(--primary-light);
+                transform: scale(1.1);
+            }
+
+        .file-input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 600;
+                color: #333;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                width: 100%;
+                padding: 12px 16px;
+                font-size: 16px;
+                border: 1px solid #ddd;
+                border-radius: 10px;
+                background: #fff;
+                transition: var(--transition);
+                box-sizing: border-box;
+            }
+
+                .form-group input:focus,
+                .form-group select:focus,
+                .form-group textarea:focus {
+                    outline: none;
+                    border-color: var(--primary-color);
+                    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.15);
+                }
+
+                .form-group input.error,
+                .form-group select.error {
+                    border-color: var(--error-color);
+                }
+
+        .next-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: block;
+            margin: 30px auto 0;
+        }
+
+            .next-btn:hover {
+                background: var(--primary-light);
+                transform: translateY(-2px);
             }
 
         .back-link-btn {
@@ -234,23 +346,19 @@
             border: none;
             padding: 8px 12px;
             font-size: 0.95rem;
-            color: #198754; /* لون أخضر */
+            color: var(--primary-color);
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             text-decoration: none;
             font-weight: 600;
             border-radius: 4px;
-            transition: background 0.2s;
+            transition: var(--transition);
         }
 
             .back-link-btn:hover {
-                background-color: rgba(25, 135, 84, 0.08); /* خلفية فاتحة عند الهوفر */
-                color: #146c43; /* أخضر غامق شوية */
-            }
-
-            .back-link-btn svg {
-                flex-shrink: 0;
+                background-color: rgba(25, 135, 84, 0.08);
+                color: #146c43;
             }
 
         .form-actions {
@@ -260,7 +368,8 @@
             margin-top: 30px;
             gap: 15px;
         }
-        /* بوكس الاستيبس */
+
+        /* Steps styling */
         .steps-wrapper {
             width: 100%;
             display: flex;
@@ -270,244 +379,127 @@
 
         .steps {
             display: flex;
-            justify-content: space-between; /* توزيع متساوي */
+            justify-content: space-between;
             align-items: flex-start;
-            background: #eaf4f0; /* أخضر فاتح */
+            background: #eaf4f0;
             padding: 20px 40px;
             border-radius: 12px;
             width: 100%;
-            max-width: 700px; /* عرض ثابت للبروجرس */
+            max-width: 700px;
             position: relative;
         }
 
-            /* الخط اللي بيربط الاستيبس */
-            .steps::before {
-                content: "";
-                position: absolute;
-
-            }
-
-        /* كل استيب */
         .step {
             display: flex;
             flex-direction: column;
             align-items: center;
-            flex: 1; /* عشان المسافات تبقى قد بعض */
-            position: relative;
-            z-index: 1;
+            flex: 1;
             cursor: pointer;
         }
 
-            .step svg {
-                margin-bottom: 6px;
-            }
-
-            /* العناوين */
             .step p {
-                margin: 0;
-                margin-top: 6px;
+                margin: 6px 0 0;
                 font-size: 0.95rem;
                 color: #333;
                 text-align: center;
-                max-width: 140px; /* عشان النصوص الطويلة */
+                max-width: 140px;
             }
 
-            /* تأثير الضغط */
-            .step:active {
-                filter: brightness(0.8);
-                transform: scale(0.97);
-                transition: transform 0.1s, filter 0.1s;
-            }
-
-        .form-group {
-            margin-bottom: 20px; /* زودت المسافة بين الـ inputs */
-        }
-
-        /* ============================
-           Inputs sizing + spacing override
-           ضع هذا الكود في نهاية  في الصفحة
-           ============================ */
-
-        /* نحدد العناصر داخل الكارد عشان نتخطى أي قواعد عامة */
-        .content-card .form-container .form-group input[type="text"],
-        .content-card .form-container .form-group input[type="tel"],
-        .content-card .form-container .form-group input[type="url"],
-        .content-card .form-container .form-group select,
-        .content-card .form-container .form-group textarea {
-            width: 100%;
-            max-width: 760px; /* عرض الكادر لكل حقل */
-            box-sizing: border-box;
-            padding: 12px 16px; /* مسافة داخلية أكبر */
-            font-size: 16px;
-            line-height: 1.3;
-            border-radius: 10px; /* زوايا مستديرة */
-            border: 1px solid #198754;
-            background: #fff;
-            transition: border-color .12s, box-shadow .12s, transform .06s;
-            outline: none;
-        }
-
-        /* تكبير الـ textarea بشكل مناسب */
-        .content-card .form-container .form-group textarea {
-            min-height: 140px;
-            height: auto;
-            padding-top: 12px;
-            padding-bottom: 12px;
-            resize: vertical;
-        }
-
-        /* مسافة بين الـ inputs */
-        .content-card .form-container .form-group {
-            margin-bottom: 28px; /* زوّد القيمة لو عايزة مسافة أكبر */
-        }
-
-            /* لو موقعك فيه قواعد أقوى (مثلاً bootstrap) وحصل تداخل،
-           هذا الجزء الأعلى أولوية (زيادة specificity) أو استخدمي !important كحل أخير */
-            .content-card .form-container .form-group input,
-            .content-card .form-container .form-group select,
-            .content-card .form-container .form-group textarea {
-                /* لو احتجتي، فكّري تشيلي التعليق عن السطرين التاليين */
-                /* border: 1px solid #cfded6 !important; */
-                /* height: 56px !important; */
-            }
-
-                /* لمسة عند التركيز */
-                .content-card .form-container .form-group input:focus,
-                .content-card .form-container .form-group select:focus,
-                .content-card .form-container .form-group textarea:focus {
-                    border-color: #198754;
-                    box-shadow: 0 0 0 3px rgba(140,196,185,0.08);
-                }
-
-        /* لو عايزة كل الفورم (الصندوق) يكبر داخليًا */
-        .content-card .form-container {
-            padding: 20px 24px; /* زوّدي لو عايزة "بوكس" داخلي أكبر */
-            width: 100%;
-            max-width: 820px; /* إجمالي عرض المساحة للـ inputs (تعدلي حسب احتياجك) */
-        }
-        /* كل الفورمات تحت بعض */
-        .form-container .row {
-            display: block; /* مش هخلي العناصر جنب بعض */
-        }
-
-        /* البوكسات (input, select, textarea) */
-        .content-card .form-container .form-group input[type="text"],
-        .content-card .form-container .form-group input[type="tel"],
-        .content-card .form-container .form-group input[type="url"],
-        .content-card .form-container .form-group select,
-        .content-card .form-container .form-group textarea {
-            width: 100%;
-            max-width: 100%; /* ملء المساحة */
-            box-sizing: border-box;
-            padding: 12px 16px;
-            font-size: 16px;
-            line-height: 1.3;
-            border-radius: 10px;
-            border: 1px solid #ddd; /* رمادي فاتح */
-            background: #fff;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            outline: none;
-            margin-bottom: 20px; /* مسافة بين البوكسات */
-        }
-
-            /* تأثير عند الوقوف بالموس أو الفوكس */
-            .content-card .form-container .form-group input:hover,
-            .content-card .form-container .form-group select:hover,
-            .content-card .form-container .form-group textarea:hover,
-            .content-card .form-container .form-group input:focus,
-            .content-card .form-container .form-group select:focus,
-            .content-card .form-container .form-group textarea:focus {
-                border-color: #198754; /* أخضر */
-                box-shadow: 0 0 6px rgba(25, 135, 84, 0.3); /* ضوء أخضر ناعم */
-            }
-        /* Profile Upload */
-        .profile-upload-group {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .profile-upload-container {
-            position: relative;
-            display: inline-block;
-        }
-
-        .profile-preview-container {
-            position: relative;
-            display: inline-block;
-            cursor: pointer;
+        .step-circle {
             transition: var(--transition);
         }
 
-            .profile-preview-container:hover {
-                transform: scale(1.02);
-            }
-
-        .profile-preview-img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--border-color);
-            transition: var(--transition);
-            box-shadow: var(--box-shadow);
+        .step.active .step-circle {
+            fill: #28433E !important;
         }
-
-        .upload-overlay {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            background: var(--primary-color);
-            color: white;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: var(--box-shadow);
-        }
-
-            .upload-overlay:hover {
-                background: var(--primary-light);
-                transform: scale(1.1);
-            }
-
-            .upload-overlay span {
-                font-size: 0.6rem;
-                margin-top: 2px;
-                display: none;
-            }
-
-        .file-input {
-            position: absolute;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-
     </style>
-    <script>
-                function showProfileImagePreview(input) {
-            const previewImg = document.querySelector('.profile-preview-img');
 
+    <script>
+        function showProfileImagePreview(input) {
+            const previewImg = document.querySelector('.profile-preview-img');
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     previewImg.src = e.target.result;
-                }
+                };
                 reader.readAsDataURL(input.files[0]);
             }
         }
 
-        // تفعيل الـ Steps حسب البيانات
+        function clearErrors() {
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('.form-group input, .form-group select').forEach(el => el.classList.remove('error'));
+        }
+
+        function showError(fieldId, message) {
+            const errorEl = document.getElementById(fieldId + '-error');
+            const input = document.getElementById(fieldId);
+            if (errorEl && input) {
+                errorEl.textContent = message;
+                errorEl.classList.add('show');
+                input.classList.add('error');
+            }
+        }
+
+        function validateStep1() {
+            clearErrors();
+            let isValid = true;
+
+            const requiredFields = ['companyName', 'industry', 'city', 'country', 'ownerFullName', 'ownerPhone'];
+            requiredFields.forEach(field => {
+                const value = document.getElementById(field)?.value?.trim();
+                if (!value) {
+                    showError(field, 'This field is required.');
+                    isValid = false;
+                }
+            });
+
+            return isValid;
+        }
+
+        function validateStep2() {
+            clearErrors();
+            let isValid = true;
+
+            const requiredFields = ['companyLegalName', 'streetAddress', 'postalCode', 'legalCity', 'legalCountry'];
+            requiredFields.forEach(field => {
+                const value = document.getElementById(field)?.value?.trim();
+                if (!value) {
+                    showError(field, 'This field is required.');
+                    isValid = false;
+                }
+            });
+
+            // Validate URLs if provided
+            const linkedInUrl = document.getElementById('linkedInUrl')?.value?.trim();
+            const websiteUrl = document.getElementById('websiteUrl')?.value?.trim();
+
+            if (linkedInUrl && !isValidUrl(linkedInUrl)) {
+                showError('linkedInUrl', 'Please enter a valid URL.');
+                isValid = false;
+            }
+
+            if (websiteUrl && !isValidUrl(websiteUrl)) {
+                showError('websiteUrl', 'Please enter a valid URL.');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function isValidUrl(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', function () {
-            // اربط كل step بالـ click
             document.querySelectorAll('.step').forEach((step, index) => {
                 step.addEventListener('click', function () {
-                    showStep(index + 1); // index يبدأ من 0 → عشان كده +1
+                    showStep(index + 1);
                 });
             });
 
@@ -517,44 +509,44 @@
             if (legalName) {
                 markStepAsCompleted(1);
                 markStepAsCompleted(2);
-                showStep(2);
+                showStep(1);
             } else if (companyName) {
                 markStepAsCompleted(1);
-                showStep(2);
+                showStep(1);
             } else {
                 showStep(1);
             }
         });
 
-
         async function saveStep1() {
-            const companyName = document.getElementById('companyName').value;
-            if (!companyName.trim()) {
-                alert('Company name is required');
-                return;
+            if (!validateStep1()) return;
+
+            const formData = new FormData();
+            const fileInput = document.getElementById('ProfilePicture');
+            if (fileInput.files.length > 0) {
+                formData.append('ProfilePicture', fileInput.files[0]);
             }
 
-            const dto = {
-                companyName: companyName,
-                city: document.getElementById('city').value,
-                country: document.getElementById('country').value,
-                industry: document.getElementById('industry').value,
-                about: document.getElementById('about').value,
-                ownerFullName: document.getElementById('ownerFullName').value,
-                ownerPhone: document.getElementById('ownerPhone').value
-            };
+            formData.append('CompanyName', document.getElementById('companyName').value.trim());
+            formData.append('Industry', document.getElementById('industry').value);
+            formData.append('City', document.getElementById('city').value.trim());
+            formData.append('Country', document.getElementById('country').value.trim());
+            formData.append('About', document.getElementById('about').value.trim());
+            formData.append('OwnerFullName', document.getElementById('ownerFullName').value.trim());
+            formData.append('OwnerPhone', document.getElementById('ownerPhone').value.trim());
 
             try {
                 const response = await fetch('/CompanyProfile/SaveStep1', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(dto)
+                    body: formData
                 });
 
-                if (!response.ok) throw new Error('Network response was not ok');
                 const result = await response.json();
 
                 if (result.success) {
+                    if (result.imageUrl) {
+                        document.querySelector('.profile-preview-img').src = `/uploads/${result.imageUrl}`;
+                    }
                     showStep(2);
                 } else {
                     alert(result.errors?.join('\n') || 'Failed to save step 1');
@@ -566,15 +558,17 @@
         }
 
         async function saveStep2() {
+            if (!validateStep2()) return;
+
             const formData = new FormData();
-            formData.append('CompanyLegalName', document.getElementById('companyLegalName').value);
-            formData.append('StreetAddress', document.getElementById('streetAddress').value);
-            formData.append('PostalCode', document.getElementById('postalCode').value);
-            formData.append('LegalCity', document.getElementById('legalCity').value);
-            formData.append('LegalCountry', document.getElementById('legalCountry').value);
-            formData.append('LinkedInUrl', document.getElementById('linkedInUrl').value);
-            formData.append('WebsiteUrl', document.getElementById('websiteUrl').value);
-            formData.append('VATNumber', document.getElementById('vatNumber').value);
+            formData.append('CompanyLegalName', document.getElementById('companyLegalName').value.trim());
+            formData.append('StreetAddress', document.getElementById('streetAddress').value.trim());
+            formData.append('PostalCode', document.getElementById('postalCode').value.trim());
+            formData.append('LegalCity', document.getElementById('legalCity').value.trim());
+            formData.append('LegalCountry', document.getElementById('legalCountry').value.trim());
+            formData.append('LinkedInUrl', document.getElementById('linkedInUrl').value.trim());
+            formData.append('WebsiteUrl', document.getElementById('websiteUrl').value.trim());
+            formData.append('VATNumber', document.getElementById('vatNumber').value.trim());
 
             try {
                 const response = await fetch('/CompanyProfile/SaveStep2', {
@@ -582,7 +576,6 @@
                     body: formData
                 });
 
-                if (!response.ok) throw new Error('Network response was not ok');
                 const result = await response.json();
 
                 if (result.success) {
@@ -600,33 +593,12 @@
         }
 
         function showStep(stepNumber) {
-            // إخفاء كل الـ Steps
             document.getElementById('step1').style.display = 'none';
             document.getElementById('step2').style.display = 'none';
-
-            // إظهار الـ Step المطلوب
             document.getElementById('step' + stepNumber).style.display = 'block';
 
-            // تحديث حالة الـ Steps
-            document.querySelectorAll('.step').forEach(step => {
-                step.classList.remove('active');
-            });
-            document.getElementById('step' + stepNumber + '-indicator').classList.add('active');
-
-            // لو راجع لـ Step 1 — يفضل ملون
-            if (stepNumber === 1) {
-                const companyName = document.getElementById('companyName')?.value || '';
-                if (companyName) {
-                    markStepAsCompleted(1);
-                }
-            }
-            // لو راجع لـ Step 2 — يفضل ملون
-            if (stepNumber === 2) {
-                const legalName = document.getElementById('companyLegalName')?.value || '';
-                if (legalName) {
-                    markStepAsCompleted(2);
-                }
-            }
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById(`step${stepNumber}-indicator`)?.classList.add('active');
         }
 
         function markStepAsCompleted(stepNumber) {
