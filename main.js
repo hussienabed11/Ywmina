@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", function () {
     e.preventDefault();
     let isValid = true;
 
-    // Reset كل رسائل الأخطاء
+
     document.querySelectorAll(".error-text").forEach(el => el.textContent = "");
 
     // Full Name
