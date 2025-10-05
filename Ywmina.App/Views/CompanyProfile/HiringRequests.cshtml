@@ -1,0 +1,387 @@
+﻿@using Ywmina.Infrastructure.DTOS.ManageCompanyDTO
+@model CompanyRequestDto
+
+@{
+    ViewData["Title"] = "Hiring Requests";
+    Layout = "~/Views/Shared/_CompanyDashboard.cshtml";
+}
+
+<!-- content -->
+<div class="content-box">
+
+    <!-- hiring -->
+    <div  class="table-responsive section">
+        <!-- Search Box -->
+        <div class="search-box d-flex align-items-center justify-content-between">
+            <input type="text" class="search-text" placeholder="Search..." />
+            <span class="search-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M9.64659 10.354C8.66059 11.1793 7.39059 11.6773 6.00592 11.6773C2.87459 11.6773 0.333252 9.136 0.333252 6.00534C0.333252 2.87467 2.87459 0.333336 6.00592 0.333336C9.13592 0.333336 11.6779 2.87467 11.6779 6.00534C11.6779 7.39067 11.1799 8.66134 10.3546 9.646L13.5206 12.8127C13.6179 12.91 13.6666 13.038 13.6666 13.1667C13.6666 13.558 13.3086 13.6667 13.1666 13.6667C13.0386 13.6667 12.9106 13.618 12.8126 13.52L9.64659 10.354ZM6.00592 1.334C3.42725 1.334 1.33459 3.42734 1.33459 6.00534C1.33459 8.58334 3.42725 10.6767 6.00592 10.6767C8.58325 10.6767 10.6773 8.58334 10.6773 6.00534C10.6773 3.42734 8.58325 1.334 6.00592 1.334Z"
+                          fill="#6F757E" />
+                </svg>
+            </span>
+        </div>
+        <br />
+        <div class="hiring-container">
+
+            <!-- Left Column: Active Requests -->
+            <div class="active-requests-column">
+                <h2 class="hiring-title">Hiring Requests</h2>
+                <h5 class="active-title">Active Requests</h5> <br>
+
+                @foreach (var req in Model.Requests)
+                {
+                    <div class="hiring-card">
+                        <div class="card-header">
+                            <div class="left">
+                                <h3 class="job-title">@req.Title</h3>
+                                <span class="req-id">@req.Code</span>
+                            </div>
+                            <div class="right">
+                                <span class="priority @req.UrgencyLevel.ToLower()">@req.UrgencyLevel</span>
+                                <span class="status">@req.Status</span>
+                            </div>
+                        </div>
+
+                        <div class="job-section">
+                            <h4 class="section-title">Job Description</h4>
+                            <p class="job-desc">@req.JobDescription</p>
+                        </div>
+
+                        <div class="job-section">
+                            <h4 class="section-title">Team Size Needed</h4>
+                            <p class="job-desc">@req.TeamSize</p>
+                        </div>
+
+                        <div class="job-section">
+                            <h4 class="section-title">Languages</h4>
+                            <p class="job-desc">@req.Languages</p>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="info-block">
+                                <span class="label">Department</span>
+                                <span class="value">@req.Department</span>
+                            </div>
+                            <div class="info-block">
+                                <span class="label">Submitted</span>
+                                <span class="value">@req.CreatedAt.ToShortDateString()</span>
+                            </div>
+                            <div class="info-block">
+                                <span class="label">Expected Start</span>
+                                <span class="value">@req.ExpectedStartDate?.ToShortDateString()</span>
+                            </div>
+                        </div>
+                    </div>
+                    @if (req.Status.ToString() == "Pending")
+                    {
+                        <form asp-action="DeleteRequest" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@req.Id" />
+                            <button type="button" class="btn btn-outline-danger btn-sm d-flex align-items-center gap-2 shadow-sm px-3 py-2 rounded-pill delete-btn">
+                                <i class="fas fa-trash-alt"></i>
+                                <span>Delete</span>
+                            </button>
+
+                        </form>
+                    }
+                    <hr />
+                }
+            
+            </div>
+
+            <!-- Right Column: New Request Form -->
+            <div class="new-request-column">
+                <div class="form-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none">
+                        <path d="M1.66667 10.5C1.66667 15.0993 5.40071 18.8333 10 18.8333C14.5993 18.8333 18.3333 15.0993 18.3333 10.5C18.3333 5.90071 14.5993 2.16667 10 2.16667C5.40071 2.16667 1.66667 5.90071 1.66667 10.5" stroke="#28433E" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M6.66667 10.5H13.3333" stroke="#28433E" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M10 7.16667V13.8333" stroke="#28433E" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <h4 class="form-title">New Request</h4>
+
+                </div>
+
+
+                <form class="new-request-form card shadow p-4" asp-action="HiringRequests" method="post">
+                    <h4 class="mb-3 text-primary">Create Hiring Request</h4>
+
+                    <!-- Position Title -->
+                    <div class="mb-3">
+                        <label asp-for="NewRequest.Title" class="form-label fw-bold">Position Title</label>
+                        <input asp-for="NewRequest.Title" class="form-control" placeholder="e.g. Senior Sales Agent" />
+                    </div>
+
+                    <!-- Team Size -->
+                    <div class="mb-3">
+                        <label asp-for="NewRequest.TeamSize" class="form-label fw-bold">Team Size Needed</label>
+                        <input asp-for="NewRequest.TeamSize" type="number" class="form-control" placeholder="e.g. 2 Senior Sales Agent" />
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Languages</label>
+                        <div class="languages-container">
+                            <div class="language-option">
+                                <label for="langEnglish">English</label>
+                                <input type="checkbox" name="NewRequest.Languages" value="English" id="langEnglish" />
+                            </div>
+                            <div class="language-option">
+                                <label for="langGerman">German</label>
+                                <input type="checkbox" name="NewRequest.Languages" value="German" id="langGerman" />
+                            </div>
+                        </div>
+                        <small class="text-muted d-block mt-2">Select one or more languages required for the position.</small>
+                    </div>
+
+
+
+                    <!-- Department -->
+                    <div class="mb-3">
+                        <label asp-for="NewRequest.Department" class="form-label fw-bold">Department</label>
+                        <select asp-for="NewRequest.Department" class="form-select">
+                            <option value="">-- Select Department --</option>
+                            <option>Sales</option>
+                            <option>Marketing</option>
+                        </select>
+                    </div>
+
+                    <!-- Urgency Level -->
+                    <div class="mb-3">
+                        <label asp-for="NewRequest.UrgencyLevel" class="form-label fw-bold">Urgency Level</label>
+                        <select asp-for="NewRequest.UrgencyLevel" class="form-select">
+                            <option value="">-- Select Urgency --</option>
+                            <option>High</option>
+                            <option>Medium</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+
+                    <!-- Expected Start Date -->
+                    <div class="mb-3">
+                        <label asp-for="NewRequest.ExpectedStartDate" class="form-label fw-bold">Expected Start Date</label>
+                        <input asp-for="NewRequest.ExpectedStartDate" type="date" class="form-control" />
+                    </div>
+
+                    <!-- Requirements -->
+                    <div class="mb-3">
+                        <label asp-for="NewRequest.Requirements" class="form-label fw-bold">Requirements</label>
+                        <textarea asp-for="NewRequest.Requirements" class="form-control" rows="3"
+                                  placeholder="List key skills, experience, and qualifications..."></textarea>
+                    </div>
+
+                    <!-- Job Description -->
+                    <div class="mb-3">
+                        <label asp-for="NewRequest.JobDescription" class="form-label fw-bold">Job Description</label>
+                        <textarea asp-for="NewRequest.JobDescription" class="form-control" rows="4"
+                                  placeholder="Detailed description of responsibilities..."></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-primary text-sm-center px-4">Submit Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+<style>
+    .btn-outline-danger {
+        transition: all 0.3s ease-in-out;
+        font-weight: 500;
+    }
+
+        .btn-outline-danger:hover {
+            background-color: #dc3545;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.4);
+        }
+
+
+    .languages-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .language-option {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 120px;
+        padding: 15px;
+        border: 2px solid #dee2e6;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        background-color: #f8f9fa;
+        text-align: center;
+    }
+
+        .language-option:hover {
+            border-color: #0d6efd;
+            background-color: #e9f2ff;
+            transform: translateY(-3px);
+            box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .language-option label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .language-option input[type="checkbox"] {
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+
+</style>
+<script>
+    document.querySelectorAll(".delete-btn").forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            Swal.fire({
+                title: "Are you sure?",
+                text: "This action cannot be undone!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#6c757d",
+                confirmButtonText: "Yes, delete it!",
+                cancelButtonText: "Cancel"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // أقرب فورم للزرار هو اللي هيتبعت
+                    this.closest("form").submit();
+                }
+            });
+        });
+    });
+</script>
+
+<script>
+
+        const allButtons = document.querySelectorAll('.profile-btn');
+
+        function showSection(id, clickedBtn) {
+          document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+          document.getElementById(id).style.display = 'block';
+
+
+          allButtons.forEach(btn => {
+            btn.classList.remove('active');
+            const svgPath = btn.querySelector('svg path');
+            if (svgPath) svgPath.setAttribute('fill', '#12A994');
+          });
+
+          clickedBtn.classList.add('active');
+
+          const activeSvgPath = clickedBtn.querySelector('svg path');
+          if (activeSvgPath) activeSvgPath.setAttribute('fill', 'white');
+
+
+          localStorage.setItem("lastSection", id);
+        }
+
+        allButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            showSection(targetId, btn);
+          });
+        });
+
+             window.addEventListener('DOMContentLoaded', () => {
+      const lastSection = localStorage.getItem("lastSection");
+
+      if (!lastSection) return; // لو مفيش حاجة محفوظة خلاص متعملش حاجة
+
+      const btn = Array.from(allButtons).find(b => b.getAttribute('data-target') === lastSection);
+
+      if (btn) {
+        showSection(lastSection, btn);
+      }
+    });
+
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+          const assignBtn = document.querySelector(".btn-approve");
+          const mainContainer = document.querySelector(".container:not(#assign_company)");
+
+          assignBtn.addEventListener("click", function () {
+
+            mainContainer.style.display = "none";
+            assignBox.style.display = "block";
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          const btn = e.target.closest(".assign-btn[data-target='assign_company']");
+          if (!btn) return;
+
+          const tr = btn.closest("tr");
+          if (!tr) return;
+
+          const nameEl = tr.querySelector(".user-name");
+          const industryEl = tr.querySelector("td.text-gray");
+
+          const name = nameEl ? nameEl.textContent.trim() : "";
+          const type = industryEl ? industryEl.textContent.trim() : "";
+          const url =
+            "assign.html?company=" +
+            encodeURIComponent(name) +
+            "&type=" +
+            encodeURIComponent(type);
+          window.location.href = url;
+        });
+
+    // Open modal with row data
+    function openModal(button) {
+      const row = button.closest("tr");
+
+      const name = row.querySelector(".user-name").innerText;
+      const email = row.querySelector(".user-email").innerText;
+      const phone = row.children[1].innerText;
+      const role = row.children[2].innerText;
+      const message = row.children[3].innerText;
+
+      document.getElementById("modalName").innerText = name;
+      document.getElementById("modalEmail").innerText = email;
+      document.getElementById("modalPhone").innerText = phone;
+      document.getElementById("modalRole").innerText = role;
+      document.getElementById("modalMessage").innerText = message;
+
+      document.getElementById("contactModal").style.display = "flex";
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById("contactModal").style.display = "none";
+    }
+
+    // Attach events to all "View" buttons
+    document.querySelectorAll(".btn-approve").forEach(btn => {
+      btn.addEventListener("click", function() {
+        openModal(this);
+      });
+    });
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+

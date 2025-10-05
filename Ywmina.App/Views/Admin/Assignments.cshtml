@@ -1,0 +1,204 @@
+﻿@using Ywmina.Infrastructure.DTOS.ManageCompanyDTO
+@model List<AllCompanyDTO>
+@{
+    ViewData["Title"] = "Assignments";
+    Layout = "~/Views/Shared/_AdminDashboard.cshtml";
+}
+
+<div class="content-box">
+
+    <!-- Assignments -->
+    <div id="Assignments-section" class="table-responsive section">
+        <table class="table_align_middle">
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Industry</th>
+                    <th>Status</th>
+                    <th class="text-center">Current Assigned Agents</th>
+                    <th>Assign</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var company in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex flex-column">
+                                <span class="user-name">@company.Name</span>
+                                <span class="user-email">@company.Email</span>
+                            </div>
+                        </td>
+                        <td class="text-gray">@company.Industry</td>
+                        <td class="user-name user-status status-completed">@company.Status</td>
+                        <td class="text-gray text-center">10</td>
+                        <td>
+                            <a asp-action="Assign" asp-controller="Admin" asp-route-id="@company.Id" class="status-btn btn-approve assign-btn">
+                                Assign
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                                    <path ... fill="#F1F9F7" />
+                                </svg>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="footer d-flex justify-content-between align-items-center">
+            <div class="footer-left">
+                Showing @(ViewBag.PageSize * (ViewBag.Page - 1) + Model.Count) of @ViewBag.TotalCount users
+            </div>
+
+            <div class="footer-right d-flex align-items-center gap-3">
+                <!-- Prev -->
+                @if (ViewBag.Page > 1)
+                {
+                    <a asp-action="Assignments"
+                       asp-route-status="@ViewBag.Status"
+                       asp-route-page="@(ViewBag.Page - 1)"
+                       class="pagination-btn prev d-flex align-items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="9" height="11" viewBox="0 0 9 11" fill="none">
+                            <path d="M5.35714 1.25029C5.35714 0.973723 5.13951 0.720598 4.79129 0.589348C4.44308 0.458098 4.0212 0.47216 3.68973 0.626848L0.475446 2.12685C-0.0167411 2.35654 -0.147321 2.8206 0.180804 3.16747C0.508929 3.51435 1.17522 3.60575 1.66741 3.37607L3.21429 2.65185V9.50029H1.07143C0.478795 9.50029 0 9.83544 0 10.2503C0 10.6651 0.478795 11.0003 1.07143 11.0003H4.28571H7.5C8.09263 11.0003 8.57143 10.6651 8.57143 10.2503C8.57143 9.83544 8.09263 9.50029 7.5 9.50029H5.35714V1.25029Z" fill="white" />
+                        </svg>
+                        <span>Prev</span>
+                    </a>
+                }
+
+                <!-- Page numbers -->
+                <div class="pagination-numbers d-flex gap-2">
+                    @{
+                        int totalPages = (int)Math.Ceiling((double)ViewBag.TotalCount / ViewBag.PageSize);
+                        for (int i = 1; i <= totalPages; i++)
+                        {
+                            <a asp-action="Assignments"
+                               asp-route-status="@ViewBag.Status"
+                               asp-route-page="@i"
+                               class="page @(i == ViewBag.Page ? "active" : "")">
+                                @i
+                            </a>
+                        }
+                    }
+                </div>
+
+                <!-- Next -->
+                @if (ViewBag.Page < (int)Math.Ceiling((double)ViewBag.TotalCount / ViewBag.PageSize))
+                {
+                    <a asp-action="Assignments"
+                       asp-route-status="@ViewBag.Status"
+                       asp-route-page="@(ViewBag.Page + 1)"
+                       class="pagination-btn next">
+                        <span>Next</span>
+                    </a>
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
+<script>
+
+        const allButtons = document.querySelectorAll('.profile-btn');
+
+        function showSection(id, clickedBtn) {
+          document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+          document.getElementById(id).style.display = 'block';
+
+
+          allButtons.forEach(btn => {
+            btn.classList.remove('active');
+            const svgPath = btn.querySelector('svg path');
+            if (svgPath) svgPath.setAttribute('fill', '#12A994');
+          });
+
+          clickedBtn.classList.add('active');
+
+          const activeSvgPath = clickedBtn.querySelector('svg path');
+          if (activeSvgPath) activeSvgPath.setAttribute('fill', 'white');
+
+
+          localStorage.setItem("lastSection", id);
+        }
+
+        allButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            showSection(targetId, btn);
+          });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+          const lastSection = localStorage.getItem("lastSection") || "agents-section";
+          const btn = Array.from(allButtons).find(b => b.getAttribute('data-target') === lastSection);
+          if (btn) showSection(lastSection, btn);
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+          const assignBtn = document.querySelector(".btn-approve");
+          const mainContainer = document.querySelector(".container:not(#assign_company)");
+
+          assignBtn.addEventListener("click", function () {
+
+            mainContainer.style.display = "none";
+            assignBox.style.display = "block";
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          const btn = e.target.closest(".assign-btn[data-target='assign_company']");
+          if (!btn) return;
+
+          const tr = btn.closest("tr");
+          if (!tr) return;
+
+          const nameEl = tr.querySelector(".user-name");
+          const industryEl = tr.querySelector("td.text-gray");
+
+          const name = nameEl ? nameEl.textContent.trim() : "";
+          const type = industryEl ? industryEl.textContent.trim() : "";
+          const url =
+            "assign.html?company=" +
+            encodeURIComponent(name) +
+            "&type=" +
+            encodeURIComponent(type);
+          window.location.href = url;
+        });
+
+    // Open modal with row data
+    function openModal(button) {
+      const row = button.closest("tr");
+
+      const name = row.querySelector(".user-name").innerText;
+      const email = row.querySelector(".user-email").innerText;
+      const phone = row.children[1].innerText;
+      const role = row.children[2].innerText;
+      const message = row.children[3].innerText;
+
+      document.getElementById("modalName").innerText = name;
+      document.getElementById("modalEmail").innerText = email;
+      document.getElementById("modalPhone").innerText = phone;
+      document.getElementById("modalRole").innerText = role;
+      document.getElementById("modalMessage").innerText = message;
+
+      document.getElementById("contactModal").style.display = "flex";
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById("contactModal").style.display = "none";
+    }
+
+    // Attach events to all "View" buttons
+    document.querySelectorAll(".btn-approve").forEach(btn => {
+      btn.addEventListener("click", function() {
+        openModal(this);
+      });
+    });
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+

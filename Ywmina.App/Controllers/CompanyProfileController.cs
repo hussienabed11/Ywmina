@@ -6,21 +6,25 @@ using Ywmina.Infrastructure.DTOS.AuthDTO.StepCompany;
 using Ywmina.Infrastructure.Entites;
 using Microsoft.AspNetCore.Http;
 using Ywmina.Core.Services;
+using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
+using Ywmina.Infrastructure.Data;
 
 namespace Ywmina.App.Controllers
 {
-    [Authorize(Roles = "Company")]
+  //  [Authorize(Roles = "Company")]
     public class CompanyProfileController : Controller
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly ICompanyService _companyService;
         private readonly IWebHostEnvironment _env;
+        private readonly AppDbContext _db;
 
-        public CompanyProfileController(UserManager<AppUser> userManager, ICompanyService companyService, IWebHostEnvironment env)
+        public CompanyProfileController(UserManager<AppUser> userManager, ICompanyService companyService, IWebHostEnvironment env, AppDbContext db)
         {
             _userManager = userManager;
             _companyService = companyService;
             _env = env;
+            _db = db;
         }
 
         public async Task<IActionResult> Index()
@@ -231,6 +235,57 @@ namespace Ywmina.App.Controllers
                 return Json(new { success = false, errors = new[] { "An error occurred: " + ex.Message } });
             }
         }
+
+
+        public async Task<IActionResult> MyAgents()
+        {
+            return View();
+        }
+
+        public async Task<IActionResult> Shifts()
+        {
+            return View();
+        }
+
+        public async Task<IActionResult> HiringRequests()
+        {
+            var model = new CompanyRequestDto
+            {
+                Requests = await _companyService.GetRequestsAsync()
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> HiringRequests(CompanyRequestDto model)
+        {
+            if (!ModelState.IsValid)
+            {
+                // لو في خطأ رجع مع نفس الريكويستس
+                model.Requests = await _companyService.GetRequestsAsync();
+                return View(model);
+            }
+
+            await _companyService.AddRequestAsync(model.NewRequest);
+            return RedirectToAction(nameof(HiringRequests));
+        }
+        [HttpPost]
+        public async Task<IActionResult> DeleteRequest(int id)
+        {
+            var request = await _db.CompanyRequests.FindAsync(id);
+            if (request == null) return NotFound();
+
+            if (request.Status.ToString() == "Pending") // الحذف بس لو معلق
+            {
+                _db.CompanyRequests.Remove(request);
+                await _db.SaveChangesAsync();
+            }
+
+            return RedirectToAction("HiringRequests");
+        }
+
 
         public IActionResult ProfileCompleted()
         {

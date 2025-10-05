@@ -1,0 +1,210 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Ywmina.Infrastructure.Entites
+@inject UserManager<AppUser> UserManager
+@using Ywmina.Infrastructure.DTOS.ManageCompanyDTO
+@using Ywmina.Infrastructure.Enum
+@model RequestByIdDto
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var fullName = user?.FullName ?? "Guest";
+    var profilePicture = user?.ProfilePictureUrl;
+}
+
+@{
+    ViewData["Title"] = "Requests";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requests</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="~/dashboards/agent/agent.css" asp-append-version="true">
+</head>
+
+<body style="background-color:#D4EBE7 ; min-height:100vh; ">
+    <header class="top-header" style="background-color: #ffffff;">
+        <div class="logo">
+            <span class="logo-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 35 35" fill="none">
+                    <path d="M32.6983 29.6406L26.546 14.7383C26.4324 14.4631 26.2396 14.2278 25.9921 14.0622C25.7447 13.8967 25.4536 13.8083 25.1559 13.8083C24.8582 13.8083 24.5671 13.8967 24.3197 14.0622C24.0722 14.2278 23.8794 14.4631 23.7658 14.7383L17.6135 29.6406C17.537 29.8234 17.4973 30.0194 17.4968 30.2176C17.4963 30.4157 17.535 30.6119 17.6106 30.7951C17.6862 30.9782 17.7972 31.1446 17.9373 31.2847C18.0773 31.4248 18.2437 31.5359 18.4269 31.6115C18.61 31.6871 18.8062 31.7257 19.0044 31.7253C19.2025 31.7248 19.3986 31.6852 19.5813 31.6087C19.7641 31.5322 19.9299 31.4204 20.0693 31.2796C20.2087 31.1388 20.319 30.9719 20.3937 30.7884L21.6467 27.7539H28.6651L29.9182 30.7884C30.0317 31.0637 30.2245 31.2991 30.4721 31.4647C30.7196 31.6304 31.0108 31.7188 31.3086 31.7188C31.5557 31.7186 31.799 31.6576 32.0169 31.541C32.2348 31.4245 32.4207 31.256 32.558 31.0506C32.6953 30.8451 32.7799 30.609 32.8043 30.3631C32.8286 30.1172 32.792 29.869 32.6977 29.6406H32.6983ZM22.8888 24.7461L25.1562 19.2534L27.4237 24.7461H22.8888ZM18.3094 23.4418C18.543 23.1191 18.639 22.7168 18.5764 22.3233C18.5137 21.9299 18.2974 21.5773 17.9751 21.3432C17.9614 21.3329 16.9497 20.5823 15.4807 18.969C18.1911 15.2995 19.7265 11.1248 20.3526 9.16016H22.5586C22.9575 9.16016 23.34 9.00171 23.622 8.71967C23.9041 8.43764 24.0625 8.05511 24.0625 7.65625C24.0625 7.25739 23.9041 6.87486 23.622 6.59283C23.34 6.31079 22.9575 6.15234 22.5586 6.15234H14.6289V4.78516C14.6289 4.3863 14.4705 4.00377 14.1884 3.72173C13.9064 3.4397 13.5239 3.28125 13.125 3.28125C12.7261 3.28125 12.3436 3.4397 12.0616 3.72173C11.7795 4.00377 11.6211 4.3863 11.6211 4.78516V6.15234H3.69141C3.29255 6.15234 2.91002 6.31079 2.62798 6.59283C2.34595 6.87486 2.1875 7.25739 2.1875 7.65625C2.1875 8.05511 2.34595 8.43764 2.62798 8.71967C2.91002 9.00171 3.29255 9.16016 3.69141 9.16016H17.1753C16.5245 11.0024 15.3262 13.9111 13.4982 16.5676C11.3511 13.7184 10.5533 11.8747 10.5472 11.8597C10.39 11.4964 10.0959 11.2097 9.72874 11.0619C9.36158 10.914 8.95092 10.9169 8.58584 11.0698C8.22076 11.2227 7.9307 11.5134 7.77856 11.8789C7.62642 12.2443 7.62447 12.6549 7.77314 13.0218C7.81279 13.1161 8.76777 15.3617 11.3866 18.7592C11.4495 18.8405 11.5117 18.9198 11.5739 18.9991C8.8915 22.0309 6.25967 23.9114 5.1584 24.5185C4.80822 24.7095 4.54825 25.0317 4.43569 25.4144C4.32314 25.7971 4.3672 26.2088 4.5582 26.559C4.7492 26.9092 5.07149 27.1691 5.45416 27.2817C5.83684 27.3942 6.24855 27.3502 6.59873 27.1592C6.74639 27.0785 9.921 25.321 13.5461 21.3083C15.0855 22.9544 16.1438 23.731 16.2073 23.7761C16.3673 23.8923 16.5486 23.9758 16.7408 24.0218C16.9331 24.0679 17.1326 24.0756 17.3278 24.0444C17.523 24.0133 17.7102 23.944 17.8787 23.8405C18.0471 23.737 18.1934 23.6013 18.3094 23.4411V23.4418Z"
+                          fill="#569084" />
+                </svg>
+            </span>
+            <span class="logo-text">YWMINA</span>
+        </div>
+        @if (!string.IsNullOrEmpty(profilePicture))
+        {
+            <div class="user-info">
+                <img src="~/uploads/@profilePicture" alt="Profile" class="user-img" />
+                <span class="user-name">@fullName</span>
+            </div>
+        }
+        else
+        {
+            <div class="user-info">
+                <img src="/dashboards/agent/Ellipse 4.svg" alt="Default Profile" />
+                <span class="user-name">@fullName</span>
+            </div>
+        }
+    </header>
+
+    <div class="content-box" style="padding:50px;background-color:#D4EBE7 ; ">
+        <!-- hiring -->
+        <div id="hiring-section" class="table-responsive section">
+            <!-- Hiring Request Card -->
+            <!-- Back button -->
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-bottom:8px;">
+                <button class="btn btn-sm js-back-to-list" onclick="window.location.href='/Admin/HiringRequests'">← Back</button>
+
+            </div>
+          
+            <div class="hiring-card">
+                <!-- Header -->
+                <div class="card-header">
+                    <div class="left">
+                        <h3 class="job-title">@Model.Title</h3>
+                        <span class="req-id">@Model.Code</span>
+                    </div>
+                    <div class="right">
+                        <span class="priority high" @Model.UrgencyLevel.ToLower()>@Model.UrgencyLevel</span>
+                        <span class="status assigned">
+                            @Model.Status
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                                <path d="M1 6.5C1 9.25958 3.24042 11.5 6 11.5C8.75958 11.5 11 9.25958 11 6.5C11 3.74042 8.75958 1.5 6 1.5C3.24042 1.5 1 3.74042 1 6.5" stroke="#016630" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M4.5 6.5L5.5 7.5L7.5 5.5" stroke="#016630" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Job Description -->
+                <div class="job-section">
+                    <h4 class="section-title">Job Description</h4>
+                    <p class="job-desc">
+                        @Model.JobDescription
+                    </p>
+                </div>
+
+                <!--Team Size Needed-->
+                <div class="job-section">
+                    <h4 class="section-title">Team Size Needed</h4>
+                    <p class="job-desc">
+                        @Model.TeamSize
+                    </p>
+                </div>
+
+                <!-- Languages -->
+                <div class="job-section">
+                    <h4 class="section-title">Languages</h4>
+                    <p class="job-desc">
+                        @Model.Languages
+                    </p>
+                </div>
+
+                <!-- Requirements -->
+                <div class="job-section">
+                    <h4 class="section-title">Requirements</h4>
+                    <ul class="requirements">
+                        @Model.Requirements
+                    </ul>
+                </div>
+
+                <hr />
+
+                <!-- Footer Info -->
+                <div class="card-footer">
+                    <div class="info-block">
+                        <span class="label">Department</span>
+                        <span class="value">@Model.Department</span>
+                    </div>
+                    @* <div class="info-block">
+                        <span class="label">Requester</span>
+                        <span class="value">Sarah Mitchell</span>
+                    </div> *@
+                    <div class="info-block">
+                        <span class="label">Submitted</span>
+                        <span class="value">@Model.CreatedAt.ToShortDateString()</span>
+                    </div>
+                    <div class="info-block">
+                        <span class="label">Expected Start</span>
+                            <span class="value">@Model.ExpectedStartDate?.ToShortDateString()</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="side-card">
+                <!-- Change Status -->
+                <div class="section-block">
+                    <h4 class="title">Change Status</h4>
+                    <p class="subtitle">Update the company request status</p>
+
+                    <form asp-action="ChangeStatus" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <label class="label" for="status">Status</label>
+                        <select id="status" name="status" class="dropdown">
+                            <option value="Pending" selected="@(Model.Status == RequestStatus.Pending)">Pending</option>
+                            <option value="Review" selected="@(Model.Status == RequestStatus.Review)">In Review</option>
+                            <option value="Assigned" selected="@(Model.Status == RequestStatus.Assigned)">Assigned</option>
+                            <option value="Closed" selected="@(Model.Status == RequestStatus.Closed)">Closed</option>
+                        </select>
+                        <button type="submit" class="update-btn w-100">Update Status</button>
+                    </form>
+                </div>
+
+                <!-- Assign Agents -->
+                <div class="section-block">
+                    <div class="assign-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                            <path d="M10.6663 14.8V13.4667C10.6663 12.7595 10.3854 12.0812 9.88529 11.5811C9.3852 11.081 8.70692 10.8 7.99967 10.8H3.99967C3.29243 10.8 2.61415 11.081 2.11406 11.5811C1.61396 12.0812 1.33301 12.7595 1.33301 13.4667V14.8" stroke="#28433E" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M10.667 2.88538C11.2388 3.03362 11.7453 3.36755 12.1068 3.83475C12.4683 4.30195 12.6645 4.87597 12.6645 5.46671C12.6645 6.05745 12.4683 6.63147 12.1068 7.09867C11.7453 7.56587 11.2388 7.8998 10.667 8.04804" stroke="#28433E" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M14.667 14.8001V13.4667C14.6666 12.8759 14.4699 12.3019 14.1079 11.8349C13.7459 11.368 13.2391 11.0344 12.667 10.8867" stroke="#28433E" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M5.99967 8.13338C7.47243 8.13338 8.66634 6.93948 8.66634 5.46672C8.66634 3.99396 7.47243 2.80005 5.99967 2.80005C4.52692 2.80005 3.33301 3.99396 3.33301 5.46672C3.33301 6.93948 4.52692 8.13338 5.99967 8.13338Z" stroke="#28433E" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <h4 class="title">Assign Agents</h4>
+                    </div>
+                    <p class="subtitle">1 agent assigned</p>
+
+                    <div class="search-box">
+                        <input type="text" placeholder="Search..." />
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                            <path d="M10.6463 11.854C9.66034 12.6794 8.39034 13.1774 7.00567 13.1774C3.87434 13.1774 1.33301 10.636 1.33301 7.50537C1.33301 4.37471 3.87434 1.83337 7.00567 1.83337C10.1357 1.83337 12.6777 4.37471 12.6777 7.50537C12.6777 8.89071 12.1797 10.1614 11.3543 11.146L14.5203 14.3127C14.6177 14.41 14.6663 14.538 14.6663 14.6667C14.6663 15.058 14.3083 15.1667 14.1663 15.1667C14.0383 15.1667 13.9103 15.118 13.8123 15.02L10.6463 11.854ZM7.00567 2.83404C4.42701 2.83404 2.33434 4.92737 2.33434 7.50537C2.33434 10.0834 4.42701 12.1767 7.00567 12.1767C9.58301 12.1767 11.677 10.0834 11.677 7.50537C11.677 4.92737 9.58301 2.83404 7.00567 2.83404Z" fill="#6F757E" />
+                        </svg>
+                    </div>
+
+                    <div class="agent-item">
+                        <div class="agent-info">
+                            <span class="agent-name">Sarah Johnson</span>
+                            <span class="agent-email">sarah.j@ywmina.com</span>
+                        </div>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <path d="M11.6663 3.5L5.24967 9.91667L2.33301 7" stroke="white" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+
+
+
+                    <br>
+                </div>
+                <button class="update-btn">Save Assignments</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+</body>
+
+</html>

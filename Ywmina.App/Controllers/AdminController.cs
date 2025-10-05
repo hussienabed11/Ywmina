@@ -22,6 +22,7 @@ using System.Text;
 using Microsoft.Identity.Client;
 using System.Net.Http.Headers;
 using Ywmina.Infrastructure.DTOS;
+using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
 
 namespace Ywmina.App.Controllers
 {
@@ -321,6 +322,208 @@ namespace Ywmina.App.Controllers
 
             return RedirectToAction("Inquiries"); // أو رجعه لنفس الصفحة
         }
+
+        public async Task<IActionResult> Assignments(int page = 1, int pageSize = 10)
+        {
+            var comp = await _companyService.GetAllActiveCompAsync();
+
+            // حساب العدد الكلي
+            var totalCount = comp.Count;
+
+            // الباجينيشن
+            var pagedAgents = comp
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.TotalCount = totalCount;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+
+            return View(pagedAgents);
+        }
+        public async Task<IActionResult> Assign(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return NotFound();
+
+            // الشركة
+            var company = await _db.Companies.Include(c=>c.AppUser)
+                .FirstOrDefaultAsync(c => c.UserId == id);
+
+            if (company == null) return NotFound();
+
+            // الوكلاء (Agents)
+            var agents = await _db.AgentProfiles.Include(c => c.AppUser)
+                .Include(a => a.Company) // عشان نعرف هو متسجل مع مين
+                .ToListAsync();
+
+            // Assigned (اللي تبع الشركة دي)
+            var assignedAgents = agents
+                .Where(a => a.CompanyId == id)
+                .Select(a => new AgentDto
+                {
+                    Id = a.UserId,
+                    FullName = a.AppUser.FullName,
+                    Experience = a.YearsOfExperience ?? 0,
+                    ProfilePicture = a.AppUser.ProfilePictureUrl,
+                    Languages = a.Languages?.Split(',').ToList() ?? new List<string>()
+                })
+                .ToList();
+
+            // Available (اللي مش متسجل مع الشركة دي)
+            var availableAgents = agents
+                .Where(a => a.CompanyId != id || a.CompanyId == null)
+                .Select(a => new AgentDto
+                {
+                    Id = a.UserId,
+                    FullName = a.AppUser.FullName,
+                    Experience = a.YearsOfExperience ?? 0,
+                    ProfilePicture = a.AppUser.ProfilePictureUrl,
+                    Languages = a.Languages?.Split(',').ToList() ?? new List<string>()
+                })
+                .ToList();
+
+            // نجهز الـ DTO
+            var dto = new AssignAgentsDto
+            {
+                CompanyId = company.UserId,
+                CompanyName = company.AppUser.FullName,
+                Industry = company.Industry,
+                AvailableAgents = availableAgents,
+                AssignedAgents = assignedAgents
+            };
+
+            return View(dto);
+        }
+        [HttpPost]
+        public async Task<IActionResult> AssignAgentAjax([FromBody] AssignRequest req)
+        {
+            var agent = await _db.AgentProfiles.FindAsync(req.AgentId);
+            if (agent != null)
+            {
+                agent.CompanyId = req.CompanyId;
+                await _db.SaveChangesAsync();
+                return Json(new { success = true });
+            }
+            return Json(new { success = false });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AssignAgent(string companyId, string agentId)
+        {
+            var agent = await _db.AgentProfiles.FindAsync(agentId);
+            if (agent != null)
+            {
+                agent.CompanyId = companyId;
+                await _db.SaveChangesAsync();
+            }
+
+            return RedirectToAction("Assign", new { id = companyId });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UnassignAgent(string companyId, string agentId)
+        {
+            var agent = await _db.AgentProfiles.FindAsync(agentId);
+            if (agent != null)
+            {
+                agent.CompanyId = null;
+                await _db.SaveChangesAsync();
+            }
+
+            return RedirectToAction("Assign", new { id = companyId });
+        }
+
+
+
+
+
+        // Hiring Requests
+
+        public async Task<IActionResult> HiringRequests(int page = 1, int pageSize = 10)
+        {
+            var allRequests =await _db.CompanyRequests.OrderByDescending(x=>x.CreatedAt)
+                .Include(x=>x.Company)
+                .ThenInclude(x=>x.AppUser)
+                .Select(x => new AllRequestDtos
+                {
+                  Id = x.Id,
+                  Code = x.Code,
+                  Name =x.Company.AppUser.FullName,
+                  Email = x.Company.AppUser.Email,
+                  Title = x.Title,
+                  NumAgents = x.TeamSize,
+                  Languages = x.Languages,
+                  Status =x.Status.ToString(),
+                }).ToListAsync();
+
+            // حساب العدد الكلي
+            var totalCount = allRequests.Count;
+
+            // الباجينيشن
+            var pagedAgents = allRequests
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.TotalCount = totalCount;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+
+            return View(pagedAgents);
+        }
+
+        public async Task<IActionResult> Requests(int id)
+        {
+            var request = await _companyService.GetByIdRequestsAsync(id);
+
+            if (request == null)
+            {
+                return NotFound();
+            }
+      
+            return View(request);
+
+        }
+        [HttpPost]
+        public async Task<IActionResult> ChangeStatus(int id, string status)
+        {
+            var request = await _db.CompanyRequests.FindAsync(id);
+            if (request == null)
+                return NotFound();
+
+            request.Status = Enum.Parse<RequestStatus>(status, true);
+            await _db.SaveChangesAsync();
+
+            TempData["Message"] = "تم تحديث حالة الطلب بنجاح ✅";
+            return RedirectToAction(nameof(Requests), new { id });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AssignAgent(int id)
+        {
+            var request = await _db.CompanyRequests.FindAsync(id);
+            if (request == null)
+                return NotFound();
+
+            // نجيب الشركة اللي تابعة للطلب
+            var company = await _db.Companies.FindAsync(request.CompanyId);
+            if (company == null)
+                return NotFound();
+
+            // نضيف Agent جديد مرتبط بالشركة
+            var agent = new AgentProfile
+            {
+                CompanyId = company.UserId,
+            };
+
+            _db.AgentProfiles.Add(agent);
+            await _db.SaveChangesAsync();
+
+            TempData["Message"] = "تم تعيين الـ Agent بنجاح 👤";
+            return RedirectToAction(nameof(Requests), new { id });
+        }
+
 
     }
 

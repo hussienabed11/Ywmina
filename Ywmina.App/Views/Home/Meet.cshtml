@@ -66,7 +66,7 @@
                             }
                             else if (User.IsInRole("Company"))
                             {
-                                if (ViewBag.CompanyStatus == "Pending")
+                                if (ViewBag.CompanyStatus != "Approved")
                                 {
                                     <li class="nav-item d-lg-none">
                                         <a class="btn btn-login w-100 my-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#accountPopup">
@@ -151,7 +151,7 @@
                         }
                         else if (User.IsInRole("Company"))
                         {
-                            if (ViewBag.CompanyStatus == "Pending")
+                            if (ViewBag.CompanyStatus != "Approved")
                             {
                                 <button class="btn btn-login w-100 my-2" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#accountPopup">
                                     Dashboard

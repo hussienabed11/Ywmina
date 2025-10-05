@@ -14,5 +14,12 @@ namespace Ywmina.Core.Interface
         Task<bool> RejectCompanyAsync(string userId);
 
         Task<List<AllCompanyDTO>> GetAllAsync();
+        Task<List<AllCompanyDTO>> GetAllActiveCompAsync();
+
+
+        // Company Request
+        Task<List<CompanyRequest>> GetRequestsAsync();
+        Task AddRequestAsync(CompanyRequestInputDto dto);
+        Task<RequestByIdDto> GetByIdRequestsAsync(int id);
     }
 }
