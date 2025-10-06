@@ -25,6 +25,7 @@ namespace Ywmina.Infrastructure.DTOS.AuthDTO.StepAgent
 
         [Required(ErrorMessage = "Skills are required")]
         public string Skills { get; set; } = string.Empty;
+        public string LinkedInProfile { get; set; } = string.Empty;
 
         // ملف السيرة الذاتية
         [Display(Name = "Upload CV")]

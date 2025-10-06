@@ -53,46 +53,6 @@ namespace Ywmina.App.Controllers
         }
 
 
-        // 👇 Google يرجع هنا بعد التفويض
-        public async Task<IActionResult> GoogleResponse()
-        {
-            var authenticateResult = await HttpContext.AuthenticateAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme
-            );
-
-            if (!authenticateResult.Succeeded)
-            {
-                // فشل التفويض
-                return RedirectToAction("Login");
-            }
-
-            // خد بيانات المستخدم
-            var email = authenticateResult.Principal.FindFirstValue(ClaimTypes.Email);
-            var name = authenticateResult.Principal.FindFirstValue(ClaimTypes.Name);
-
-            // إذا كنت تستخدم Identity، ابحث أو أنشئ مستخدم
-            var user = await _userManager.FindByEmailAsync(email);
-            if (user == null)
-            {
-                user = new AppUser { UserName = email, Email = email, EmailConfirmed = true };
-                await _userManager.CreateAsync(user);
-            }
-
-            // 👇 احفظ الـ refresh_token في قاعدة البيانات (اختياري)
-            var refreshToken = authenticateResult.Properties.GetTokenValue("refresh_token");
-            if (!string.IsNullOrEmpty(refreshToken))
-            {
-                // لو عندك حقل GoogleRefreshToken في IdentityUser
-                user.GoogleRefreshToken = refreshToken;
-                await _userManager.UpdateAsync(user);
-            }
-
-            // سجّل دخول المستخدم
-            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
-                authenticateResult.Principal);
-
-            return RedirectToAction("Index", "Home");
-        }
 
         public async Task<IActionResult> ExternalLogin(string provider, string returnUrl = null)
         {
@@ -282,6 +242,10 @@ namespace Ywmina.App.Controllers
             return Ok(new { message = "Registered Successfully" });
 
         }
+
+
+
+
 
 
         [HttpPost]

@@ -1,0 +1,302 @@
+﻿@using Ywmina.Infrastructure.DTOS.ManageAgentDTO
+@model List<AgentDto>
+@{
+    ViewData["Title"] = "My Agents";
+    Layout = "~/Views/Shared/_CompanyDashboard.cshtml";
+}
+
+<div class="content-box">
+    <!-- my agents -->
+    <div class="table-responsive section">
+        <div class="search-box d-flex align-items-center justify-content-between">
+            <input type="text" class="search-text" placeholder="Search..." />
+            <span class="search-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M9.64659 10.354C8.66059 11.1793 7.39059 11.6773 6.00592 11.6773C2.87459 11.6773 0.333252 9.136 0.333252 6.00534C0.333252 2.87467 2.87459 0.333336 6.00592 0.333336C9.13592 0.333336 11.6779 2.87467 11.6779 6.00534C11.6779 7.39067 11.1799 8.66134 10.3546 9.646L13.5206 12.8127C13.6179 12.91 13.6666 13.038 13.6666 13.1667C13.6666 13.558 13.3086 13.6667 13.1666 13.6667C13.0386 13.6667 12.9106 13.618 12.8126 13.52L9.64659 10.354ZM6.00592 1.334C3.42725 1.334 1.33459 3.42734 1.33459 6.00534C1.33459 8.58334 3.42725 10.6767 6.00592 10.6767C8.58325 10.6767 10.6773 8.58334 10.6773 6.00534C10.6773 3.42734 8.58325 1.334 6.00592 1.334Z"
+                    fill="#6F757E" />
+                </svg>
+            </span>
+        </div>
+
+        <section class="agents-section container my-5">
+            <!-- Title -->
+            <h2 class="Agents-title">My Agents</h2> <br>
+
+            <!-- Cards -->
+            <div class="cards-wrapper">
+                <!-- Card 1 -->
+                <div class="agent-card">
+                    <p class="card-subtitle">Total Agents</p>
+                    <h3 class="card-number">@(Model.Count())</h3>
+                    <p class="card-info">+5 this week</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="agent-card">
+                    <p class="card-subtitle">Active Now</p>
+                    <h3 class="card-number">@(Model.Count())</h3>
+                    <p class="card-info">83% utilization</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="agent-card">
+                    <p class="card-subtitle">Avg Performance</p>
+                    <h3 class="card-number">4.6</h3>
+                    <p class="card-info">+0.2 this month</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="agent-card">
+                    <p class="card-subtitle">In Training</p>
+                    <h3 class="card-number">@ViewBag.CountRequest</h3>
+                    <p class="card-info">New hires</p>
+                </div>
+            </div>
+        </section>
+
+        <table class="table_align_middle">
+            <thead>
+                <tr>
+                    <th>Agent</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Experience</th>
+                    <th>Profile</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var agent in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex flex-column">
+                                <span class="user-name">@agent.FullName</span>
+                                <span class="user-email">@agent.Email</span>
+                            </div>
+                        </td>
+                        <td class="text-gray">@agent.Phone</td>
+                        <td class="text-gray">@agent.CurrentJobTitle</td>
+                        <td class="text-gray">@agent.Experience years</td>
+                        <td>
+                            <a asp-action="MyAgentDetails" asp-controller="CompanyProfile" asp-route-id="@agent.Id" class="status-btn btn-approvee">
+                                View Profile
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M10.0001 3.83333C7.67758 3.83333 5.61425 4.88083 4.14508 6.1775C3.40841 6.82833 2.80008 7.55833 2.37175 8.28666C1.95008 9.00083 1.66675 9.77499 1.66675 10.5C1.66675 11.225 1.95008 11.9992 2.37175 12.7133C2.80008 13.4408 3.40758 14.1717 4.14508 14.8225C5.61425 16.1192 7.67841 17.1667 10.0001 17.1667C12.3226 17.1667 14.3859 16.1192 15.8551 14.8225C16.5926 14.1717 17.2001 13.4408 17.6284 12.7133C18.0501 11.9992 18.3334 11.225 18.3334 10.5C18.3334 9.77499 18.0501 9.00083 17.6284 8.28666C17.2001 7.55916 16.5926 6.82833 15.8551 6.1775C14.3859 4.88083 12.3217 3.83333 10.0001 3.83333ZM11.6667 10.5C11.9667 10.5 12.2476 10.4208 12.4909 10.2825C12.5353 10.7935 12.4215 11.3058 12.1648 11.7499C11.9082 12.194 11.5211 12.5484 11.0562 12.765C10.5913 12.9817 10.0709 13.05 9.56582 12.9609C9.0607 12.8718 8.59523 12.6294 8.23253 12.2667C7.86984 11.904 7.62749 11.4385 7.53835 10.9334C7.4492 10.4283 7.51759 9.90798 7.73423 9.44305C7.95086 8.97812 8.30527 8.59108 8.74936 8.33442C9.19346 8.07776 9.70575 7.96392 10.2167 8.00833C10.0723 8.26196 9.99691 8.54909 9.99825 8.84099C9.9996 9.13289 10.0776 9.41932 10.2244 9.67162C10.3712 9.92391 10.5817 10.1332 10.8348 10.2786C11.088 10.424 11.3748 10.5003 11.6667 10.5Z" fill="#F1F9F7" />
+                                </svg>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <hr>
+        <div class="footer d-flex justify-content-between align-items-center">
+            <div class="footer-left">
+                Showing @(ViewBag.PageSize * (ViewBag.Page - 1) + Model.Count) of @ViewBag.TotalCount users
+            </div>
+
+            <div class="footer-right d-flex align-items-center gap-3">
+                <!-- Prev -->
+                @if (ViewBag.Page > 1)
+                {
+                    <a asp-action="MyAgents"
+                       asp-route-status="@ViewBag.Status"
+                       asp-route-page="@(ViewBag.Page - 1)"
+                       class="pagination-btn prev d-flex align-items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="9" height="11" viewBox="0 0 9 11" fill="none">
+                            <path d="M5.35714 1.25029C5.35714 0.973723 5.13951 0.720598 4.79129 0.589348C4.44308 0.458098 4.0212 0.47216 3.68973 0.626848L0.475446 2.12685C-0.0167411 2.35654 -0.147321 2.8206 0.180804 3.16747C0.508929 3.51435 1.17522 3.60575 1.66741 3.37607L3.21429 2.65185V9.50029H1.07143C0.478795 9.50029 0 9.83544 0 10.2503C0 10.6651 0.478795 11.0003 1.07143 11.0003H4.28571H7.5C8.09263 11.0003 8.57143 10.6651 8.57143 10.2503C8.57143 9.83544 8.09263 9.50029 7.5 9.50029H5.35714V1.25029Z" fill="white" />
+                        </svg>
+                        <span>Prev</span>
+                    </a>
+                }
+
+                <!-- Page numbers -->
+                <div class="pagination-numbers d-flex gap-2">
+                    @{
+                        int totalPages = (int)Math.Ceiling((double)ViewBag.TotalCount / ViewBag.PageSize);
+                        for (int i = 1; i <= totalPages; i++)
+                        {
+                            <a asp-action="MyAgents"
+                               asp-route-status="@ViewBag.Status"
+                               asp-route-page="@i"
+                               class="page @(i == ViewBag.Page ? "active" : "")">
+                                @i
+                            </a>
+                        }
+                    }
+                </div>
+
+                <!-- Next -->
+                @if (ViewBag.Page < (int)Math.Ceiling((double)ViewBag.TotalCount / ViewBag.PageSize))
+                {
+                    <a asp-action="MyAgents"
+                       asp-route-status="@ViewBag.Status"
+                       asp-route-page="@(ViewBag.Page + 1)"
+                       class="pagination-btn next">
+                        <span>Next</span>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Contact Details Modal -->
+<div id="contactModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+
+        <div class="modal-body">
+            <!-- Left side -->
+            <div class="modal-left">
+                <h4 class="section-title">Contact Information</h4>
+
+                <h2 id="modalName">John Smith</h2>
+
+                <div class="info-row">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M13.3333 6.66667V10.8333C13.3333 12.2131 14.4535 13.3333 15.8333 13.3333C17.2131 13.3333 18.3333 12.2131 18.3333 10.8333V10C18.3333 6.13519 15.676 2.77754 11.9146 1.88959C8.15318 1.00164 4.27484 2.81643 2.54644 6.27322C0.818043 9.73001 1.69322 13.9216 4.66044 16.3979C7.62765 18.8743 11.9081 18.9856 15 16.6667" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span id="modalEmail">john.doe@example.com</span>
+                </div>
+
+                <div class="info-row">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10.8333 1.66667C14.9727 1.66667 18.3333 5.0273 18.3333 9.16667" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M10.8333 5C13.133 5 15 6.86702 15 9.16667" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M11.5267 13.8067C11.8812 13.9695 12.3012 13.8646 12.5375 13.5542L12.8333 13.1667C13.1481 12.747 13.6421 12.5 14.1667 12.5H16.6667C17.5865 12.5 18.3333 13.2468 18.3333 14.1667V16.6667C18.3333 17.5865 17.5865 18.3333 16.6667 18.3333C8.38794 18.3333 1.66667 11.6121 1.66667 3.33333C1.66667 2.41286 2.41286 1.66667 3.33333 1.66667H5.83333C6.75319 1.66667 7.5 2.41347 7.5 3.33333V5.83333C7.5 6.35793 7.25301 6.85191 6.83333 7.16667L6.44333 7.45917C6.12789 7.70002 6.02609 8.12992 6.2 8.48667C7.3389 10.7999 9.21202 12.6707 11.5267 13.8067" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span id="modalPhone">+1 (555) 123-4567</span>
+                </div>
+
+                <p class="role-title">Role</p>
+                <span id="modalRole" class="role-pill">Company</span>
+            </div>
+
+            <!-- Right side -->
+            <div class="modal-right">
+                <h4 class="section-title">Message Details</h4>
+                <div class="message-box" id="modalMessage">
+                    I’m reaching out to explore a potential collaboration...
+                </div>
+
+                <!-- Footer buttons (في العمود اليمين) -->
+                <div class="modal-footer">
+                    <button class="btn-resolve">Mark as Resolved</button>
+                    <button class="btn-reply">Reply via Email</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+        const allButtons = document.querySelectorAll('.profile-btn');
+
+        function showSection(id, clickedBtn) {
+          document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+          document.getElementById(id).style.display = 'block';
+
+
+          allButtons.forEach(btn => {
+            btn.classList.remove('active');
+            const svgPath = btn.querySelector('svg path');
+            if (svgPath) svgPath.setAttribute('fill', '#12A994');
+          });
+
+          clickedBtn.classList.add('active');
+
+          const activeSvgPath = clickedBtn.querySelector('svg path');
+          if (activeSvgPath) activeSvgPath.setAttribute('fill', 'white');
+
+
+          localStorage.setItem("lastSection", id);
+        }
+
+        allButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            showSection(targetId, btn);
+          });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+          const lastSection = localStorage.getItem("lastSection") || "agents-section";
+          const btn = Array.from(allButtons).find(b => b.getAttribute('data-target') === lastSection);
+          if (btn) showSection(lastSection, btn);
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+          const assignBtn = document.querySelector(".btn-approve");
+          const mainContainer = document.querySelector(".container:not(#assign_company)");
+
+          assignBtn.addEventListener("click", function () {
+
+            mainContainer.style.display = "none";
+            assignBox.style.display = "block";
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          const btn = e.target.closest(".assign-btn[data-target='assign_company']");
+          if (!btn) return;
+
+          const tr = btn.closest("tr");
+          if (!tr) return;
+
+          const nameEl = tr.querySelector(".user-name");
+          const industryEl = tr.querySelector("td.text-gray");
+
+          const name = nameEl ? nameEl.textContent.trim() : "";
+          const type = industryEl ? industryEl.textContent.trim() : "";
+          const url =
+            "assign.html?company=" +
+            encodeURIComponent(name) +
+            "&type=" +
+            encodeURIComponent(type);
+          window.location.href = url;
+        });
+
+    // Open modal with row data
+    function openModal(button) {
+      const row = button.closest("tr");
+
+      const name = row.querySelector(".user-name").innerText;
+      const email = row.querySelector(".user-email").innerText;
+      const phone = row.children[1].innerText;
+      const role = row.children[2].innerText;
+      const message = row.children[3].innerText;
+
+      document.getElementById("modalName").innerText = name;
+      document.getElementById("modalEmail").innerText = email;
+      document.getElementById("modalPhone").innerText = phone;
+      document.getElementById("modalRole").innerText = role;
+      document.getElementById("modalMessage").innerText = message;
+
+      document.getElementById("contactModal").style.display = "flex";
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById("contactModal").style.display = "none";
+    }
+
+    // Attach events to all "View" buttons
+    document.querySelectorAll(".btn-approve").forEach(btn => {
+      btn.addEventListener("click", function() {
+        openModal(this);
+      });
+    });
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+

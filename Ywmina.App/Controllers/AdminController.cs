@@ -22,6 +22,7 @@ using System.Text;
 using Microsoft.Identity.Client;
 using System.Net.Http.Headers;
 using Ywmina.Infrastructure.DTOS;
+using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
 
 namespace Ywmina.App.Controllers
 {
@@ -34,19 +35,21 @@ namespace Ywmina.App.Controllers
         private readonly IWebHostEnvironment _env;
         private readonly UserManager<AppUser> _userManager;
         private readonly ICompanyService _companyService;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
 
         private readonly string AccountId = "6CxeAgWbQTu0A5odTAJa4A";       // ضع الـ Account ID هنا
         private readonly string ClientId = "UNwxituTT5WQ2ZKd5aGGzQ";         // ضع الـ Client ID هنا
         private readonly string ClientSecret = "FlP5yQYco9J7Ty06afhxqoHE2cZOIIjp"; // ضع الـ Client Secret هنا
 
-        public AdminController(AppDbContext db, IAgentService agentService, IWebHostEnvironment env, UserManager<AppUser> userManager, ICompanyService companyService)
+        public AdminController(AppDbContext db, IAgentService agentService, IWebHostEnvironment env, UserManager<AppUser> userManager, ICompanyService companyService, IHttpContextAccessor httpContextAccessor)
         {
             _db = db;
             _agentService = agentService;
             _env = env;
             _userManager = userManager;
             _companyService = companyService;
+            _httpContextAccessor = httpContextAccessor;
         }
 
 
@@ -321,6 +324,203 @@ namespace Ywmina.App.Controllers
 
             return RedirectToAction("Inquiries"); // أو رجعه لنفس الصفحة
         }
+
+        public async Task<IActionResult> Assignments(int page = 1, int pageSize = 10)
+        {
+            var comp = await _companyService.GetAllActiveCompAsync();
+            
+            // حساب العدد الكلي
+            var totalCount = comp.Count;
+
+            // الباجينيشن
+            var pagedAgents = comp
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.TotalCount = totalCount;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+
+            return View(pagedAgents);
+        }
+        public async Task<IActionResult> Assign(string id)
+        {
+            if (string.IsNullOrEmpty(id))
+                return NotFound();
+
+            // الشركة
+            var company = await _db.Companies
+                .Include(c => c.AppUser)
+                .FirstOrDefaultAsync(c => c.UserId == id);
+
+            if (company == null)
+                return NotFound();
+
+            // جميع الوكلاء
+            var agents = await _db.AgentProfiles
+                .Include(a => a.AppUser)
+                .ToListAsync();
+
+            // الوكلاء المرتبطين بالشركة دي من جدول CompanyAgents
+            var assignedAgentIds = await _db.CompanyAgents
+                .Where(ca => ca.CompanyId == id)
+                .Select(ca => ca.AgentId)
+                .ToListAsync();
+
+            // Assigned (الوكلاء المسندين للشركة)
+            var assignedAgents = agents
+                .Where(a => assignedAgentIds.Contains(a.UserId))
+                .Select(a => new AgentDto
+                {
+                    Id = a.UserId,
+                    FullName = a.AppUser.FullName,
+                    Experience = a.YearsOfExperience ?? 0,
+                    ProfilePicture = a.AppUser.ProfilePictureUrl,
+                    Languages = a.Languages?.Split(',').ToList() ?? new List<string>()
+                })
+                .ToList();
+
+            // Available (الوكلاء اللي مش مرتبطين بالشركة دي)
+            var availableAgents = agents
+                .Where(a => !assignedAgentIds.Contains(a.UserId))
+                .Select(a => new AgentDto
+                {
+                    Id = a.UserId,
+                    FullName = a.AppUser.FullName,
+                    Experience = a.YearsOfExperience ?? 0,
+                    ProfilePicture = a.AppUser.ProfilePictureUrl,
+                    Languages = a.Languages?.Split(',').ToList() ?? new List<string>()
+                })
+                .ToList();
+
+            // تجهيز DTO للعرض في الـ View
+            var dto = new AssignAgentsDto
+            {
+                CompanyId = company.UserId,
+                CompanyName = company.AppUser.FullName,
+                Industry = company.Industry,
+                AvailableAgents = availableAgents,
+                AssignedAgents = assignedAgents
+            };
+
+            return View(dto);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AssignAgentAjax([FromBody] AssignRequest req)
+        {
+            var agent = await _db.AgentProfiles.FindAsync(req.AgentId);
+            if (agent != null)
+            {
+                agent.CompanyId = req.CompanyId;
+                await _db.SaveChangesAsync();
+                return Json(new { success = true });
+            }
+            return Json(new { success = false });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AssignAgent(string companyId, string agentId)
+        {
+            var exists = await _db.CompanyAgents
+                .AnyAsync(x => x.CompanyId == companyId && x.AgentId == agentId);
+
+            if (!exists)
+            {
+                var companyAgent = new CompanyAgent
+                {
+                    CompanyId = companyId,
+                    AgentId = agentId
+                };
+                _db.CompanyAgents.Add(companyAgent);
+                await _db.SaveChangesAsync();
+            }
+
+            return Redirect(Request.Headers["Referer"].ToString());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UnassignAgent(string companyId, string agentId)
+        {
+            var companyAgent = await _db.CompanyAgents
+                .FirstOrDefaultAsync(ca => ca.CompanyId == companyId && ca.AgentId == agentId);
+
+            if (companyAgent != null)
+            {
+                _db.CompanyAgents.Remove(companyAgent);
+                await _db.SaveChangesAsync();
+            }
+
+            return Redirect(Request.Headers["Referer"].ToString());
+        }
+
+
+
+
+        // Hiring Requests
+
+        public async Task<IActionResult> HiringRequests(int page = 1, int pageSize = 10)
+        {
+            var allRequests =await _db.CompanyRequests.OrderByDescending(x=>x.CreatedAt)
+                .Include(x=>x.Company)
+                .ThenInclude(x=>x.AppUser)
+                .Select(x => new AllRequestDtos
+                {
+                  Id = x.Id,
+                  Code = x.Code,
+                  Name =x.Company.AppUser.FullName,
+                  Email = x.Company.AppUser.Email,
+                  Title = x.Title,
+                  NumAgents = x.TeamSize,
+                  Languages = x.Languages,
+                  Status =x.Status.ToString(),
+                }).ToListAsync();
+
+            // حساب العدد الكلي
+            var totalCount = allRequests.Count;
+
+            // الباجينيشن
+            var pagedAgents = allRequests
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.TotalCount = totalCount;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+
+            return View(pagedAgents);
+        }
+
+        public async Task<IActionResult> Requests(int id)
+        {
+            var request = await _companyService.GetByIdRequestsAsync(id);
+
+            if (request == null)
+            {
+                return NotFound();
+            }
+
+            return View(request);
+
+        }
+        [HttpPost]
+        public async Task<IActionResult> ChangeStatus(int id, string status)
+        {
+            var request = await _db.CompanyRequests.FindAsync(id);
+            if (request == null)
+                return NotFound();
+
+            request.Status = Enum.Parse<RequestStatus>(status, true);
+            await _db.SaveChangesAsync();
+
+            TempData["Message"] = "تم تحديث حالة الطلب بنجاح ✅";
+            return RedirectToAction(nameof(Requests), new { id });
+        }
+
+        
+
 
     }
 

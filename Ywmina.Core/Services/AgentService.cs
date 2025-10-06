@@ -176,7 +176,7 @@ namespace Ywmina.Core.Services
             profile.Skills = dto.Skills;
             profile.Languages = string.Join(",", dto.Language); // تخزين اللغات المختارة
 
-            // 👇 لو فيه تسجيل صوت جديد للغة معينة
+            // ✅ لو فيه تسجيل صوت جديد للغة معينة
             if (voiceFile != null && !string.IsNullOrEmpty(dto.SelectedLanguage))
             {
                 var fileName = await SaveFileAsync(voiceFile, "voices");
@@ -184,7 +184,7 @@ namespace Ywmina.Core.Services
                 // نحول الـ VoiceRecords لـ Dictionary
                 var records = ParseVoiceRecords(profile.VoiceRecord);
 
-                // نخزن/نستبدل التسجيل للغة دي — بس لو مفيش تسجيل قديم
+                // 🟢 نخزن التسجيل فقط لو مفيش تسجيل قديم
                 if (!records.ContainsKey(dto.SelectedLanguage))
                 {
                     records[dto.SelectedLanguage] = fileName;
@@ -222,6 +222,7 @@ namespace Ywmina.Core.Services
             profile.ExpectedSalary = dto.ExpectedSalary;
             profile.NotesCoverLetter = dto.CoverLetter;
             profile.Skills = dto.Skills;
+            profile.LinkedInProfile = dto.LinkedInProfile;
 
             if (cvFile != null)
                 profile.CvFilePath = await SaveFileAsync(cvFile, "cvs");

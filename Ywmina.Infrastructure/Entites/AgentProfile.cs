@@ -55,8 +55,13 @@ namespace Ywmina.Infrastructure.Entites
         public DateTime? InterviewDate { get; set; }
         public string? MeetLink { get; set; }
 
+        public string? CompanyId { get; set; }
+        public virtual Company? Company { get; set; }
 
         // الحالة
         public AgentStatus Status { get; set; } = AgentStatus.NewComing;
+
+        public ICollection<CompanyAgent> CompanyAgents { get; set; }
+
     }
 }

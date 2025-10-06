@@ -415,6 +415,77 @@ namespace Ywmina.Infrastructure.Migrations
                     b.ToTable("Companies");
                 });
 
+            modelBuilder.Entity("Ywmina.Infrastructure.Entites.CompanyAgent", b =>
+                {
+                    b.Property<string>("CompanyId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AgentId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("CompanyId", "AgentId");
+
+                    b.HasIndex("AgentId");
+
+                    b.ToTable("CompanyAgents");
+                });
+
+            modelBuilder.Entity("Ywmina.Infrastructure.Entites.CompanyRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CompanyId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Department")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ExpectedStartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("JobDescription")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Languages")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Requirements")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TeamSize")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UrgencyLevel")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.ToTable("CompanyRequests");
+                });
+
             modelBuilder.Entity("Ywmina.Infrastructure.Entites.Subscription", b =>
                 {
                     b.Property<int>("Id")
@@ -488,7 +559,7 @@ namespace Ywmina.Infrastructure.Migrations
                     b.HasOne("Ywmina.Infrastructure.Entites.Company", "Company")
                         .WithMany("Agents")
                         .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Ywmina.Infrastructure.Entites.AppUser", "AppUser")
                         .WithOne("AgentProfile")
@@ -512,6 +583,39 @@ namespace Ywmina.Infrastructure.Migrations
                     b.Navigation("AppUser");
                 });
 
+            modelBuilder.Entity("Ywmina.Infrastructure.Entites.CompanyAgent", b =>
+                {
+                    b.HasOne("Ywmina.Infrastructure.Entites.AgentProfile", "Agent")
+                        .WithMany("CompanyAgents")
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Ywmina.Infrastructure.Entites.Company", "Company")
+                        .WithMany("CompanyAgents")
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Agent");
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Ywmina.Infrastructure.Entites.CompanyRequest", b =>
+                {
+                    b.HasOne("Ywmina.Infrastructure.Entites.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId");
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Ywmina.Infrastructure.Entites.AgentProfile", b =>
+                {
+                    b.Navigation("CompanyAgents");
+                });
+
             modelBuilder.Entity("Ywmina.Infrastructure.Entites.AppUser", b =>
                 {
                     b.Navigation("AgentProfile");
@@ -522,6 +626,8 @@ namespace Ywmina.Infrastructure.Migrations
             modelBuilder.Entity("Ywmina.Infrastructure.Entites.Company", b =>
                 {
                     b.Navigation("Agents");
+
+                    b.Navigation("CompanyAgents");
                 });
 #pragma warning restore 612, 618
         }

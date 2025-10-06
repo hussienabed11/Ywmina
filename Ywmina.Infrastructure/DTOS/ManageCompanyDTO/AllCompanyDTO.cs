@@ -13,6 +13,7 @@ namespace Ywmina.Infrastructure.DTOS.ManageCompanyDTO
         public string Email { get; set; }
         public string Industry { get; set; }
         public string Status { get; set; }
+        public int CurrentAssignedAgents { get; set; }
 
     }
 }

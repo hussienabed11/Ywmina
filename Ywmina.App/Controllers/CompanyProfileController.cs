@@ -6,21 +6,31 @@ using Ywmina.Infrastructure.DTOS.AuthDTO.StepCompany;
 using Ywmina.Infrastructure.Entites;
 using Microsoft.AspNetCore.Http;
 using Ywmina.Core.Services;
+using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
+using Ywmina.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Ywmina.App.Controllers
 {
-    [Authorize(Roles = "Company")]
+  //  [Authorize(Roles = "Company")]
     public class CompanyProfileController : Controller
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly ICompanyService _companyService;
         private readonly IWebHostEnvironment _env;
+        private readonly AppDbContext _db;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IAgentService _agentService;
 
-        public CompanyProfileController(UserManager<AppUser> userManager, ICompanyService companyService, IWebHostEnvironment env)
+
+        public CompanyProfileController(UserManager<AppUser> userManager, ICompanyService companyService, IWebHostEnvironment env, AppDbContext db, IHttpContextAccessor httpContextAccessor, IAgentService agentService)
         {
             _userManager = userManager;
             _companyService = companyService;
             _env = env;
+            _db = db;
+            _httpContextAccessor = httpContextAccessor;
+            _agentService = agentService;
         }
 
         public async Task<IActionResult> Index()
@@ -231,6 +241,98 @@ namespace Ywmina.App.Controllers
                 return Json(new { success = false, errors = new[] { "An error occurred: " + ex.Message } });
             }
         }
+
+
+
+
+        public async Task<IActionResult> MyAgents(int page = 1, int pageSize = 10)
+        {
+            var userId = _httpContextAccessor.HttpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+
+            var countRequest = await _db.CompanyRequests
+              .Where(a => a.CompanyId == company.UserId)
+              .CountAsync();
+
+            var allData = await _companyService.GetAllMyAgents(userId);
+            if (allData == null)
+                return NotFound();
+            // حساب العدد الكلي
+            var totalCount = allData.Count;
+
+            // الباجينيشن
+            var pagedAgents = allData
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.TotalCount = totalCount;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+            ViewBag.CountRequest = countRequest;
+
+            return View(pagedAgents);
+        }
+
+        public async Task<IActionResult> MyAgentDetails(string id)
+        {
+            if (id == null)
+                return NotFound("User Not Exist!");
+            var data = await _agentService.GetAgentDetailsAsync(id);
+            return View(data);
+        }
+
+
+
+        public async Task<IActionResult> Shifts()
+        {
+            return View();
+        }
+
+
+
+
+
+
+        public async Task<IActionResult> HiringRequests()
+        {
+            var model = new CompanyRequestDto
+            {
+                Requests = await _companyService.GetRequestsAsync()
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> HiringRequests(CompanyRequestDto model)
+        {
+            if (!ModelState.IsValid)
+            {
+                // لو في خطأ رجع مع نفس الريكويستس
+                model.Requests = await _companyService.GetRequestsAsync();
+                return View(model);
+            }
+
+            await _companyService.AddRequestAsync(model.NewRequest);
+            return RedirectToAction(nameof(HiringRequests));
+        }
+        [HttpPost]
+        public async Task<IActionResult> DeleteRequest(int id)
+        {
+            var request = await _db.CompanyRequests.FindAsync(id);
+            if (request == null) return NotFound();
+
+            if (request.Status.ToString() == "Pending") // الحذف بس لو معلق
+            {
+                _db.CompanyRequests.Remove(request);
+                await _db.SaveChangesAsync();
+            }
+
+            return RedirectToAction("HiringRequests");
+        }
+
 
         public IActionResult ProfileCompleted()
         {

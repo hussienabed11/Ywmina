@@ -44,7 +44,13 @@ namespace Ywmina.Infrastructure.Entites
         public string? WebsiteUrl { get; set; }
         public string? VATNumber { get; set; }
 
+      
+        public ICollection<AgentProfile> Agents { get; set; }
+
+
         public CompanyStatus Status { get; set; } = CompanyStatus.Pending;
+        public ICollection<CompanyAgent> CompanyAgents { get; set; }
+
         //public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }
