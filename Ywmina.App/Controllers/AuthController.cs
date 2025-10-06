@@ -12,6 +12,10 @@ using System.ComponentModel.DataAnnotations;
 using System.Data;
 using Ywmina.Infrastructure.Data;
 using Ywmina.Infrastructure.Enum;
+using MailKit.Net.Smtp;
+using MimeKit;
+using MimeKit.Text;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Ywmina.App.Controllers
 {
@@ -22,13 +26,15 @@ namespace Ywmina.App.Controllers
         private readonly SignInManager<AppUser> _signInManager;
         private readonly UserManager<AppUser> _userManager;
         private readonly AppDbContext _db;
+        private readonly IConfiguration _config;
 
-        public AuthController(IAuthService authService, SignInManager<AppUser> signInManager, UserManager<AppUser> userManager, AppDbContext db)
+        public AuthController(IAuthService authService, SignInManager<AppUser> signInManager, UserManager<AppUser> userManager, AppDbContext db, IConfiguration config)
         {
             _authService = authService;
             _signInManager = signInManager;
             _userManager = userManager;
             _db = db;
+            _config = config;
         }
 
         [HttpGet]
@@ -284,6 +290,111 @@ namespace Ywmina.App.Controllers
         {
             await _signInManager.SignOutAsync();
             return RedirectToAction("Index", "Home");
+        }
+
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> SendResetLink(string email)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user == null)
+            {
+                TempData["Message"] = "No user found with this email.";
+                return RedirectToAction("ForgotPassword");
+            }
+
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+            var encodedToken = System.Web.HttpUtility.UrlEncode(token);
+
+            var resetLink = Url.Action(
+                "ResetPassword",
+                "Auth",
+                new { email = user.Email, token = encodedToken },
+                Request.Scheme
+            );
+
+            // ✅ نقرأ الإعدادات من appsettings.json
+            var emailSettings = _config.GetSection("EmailSettings");
+            var smtpServer = emailSettings["SmtpServer"];
+            var port = int.Parse(emailSettings["Port"]);
+            var username = emailSettings["Username"];
+            var password = emailSettings["Password"];
+            var senderName = emailSettings["SenderName"];
+            var senderEmail = emailSettings["SenderEmail"];
+
+            // ✅ نستخدم القيم اللي فوق هنا بدل الكتابة اليدوية
+            var emailMessage = new MimeMessage();
+            emailMessage.From.Add(new MailboxAddress(senderName, senderEmail));
+            emailMessage.To.Add(MailboxAddress.Parse(user.Email));
+            emailMessage.Subject = "Reset your Ywmina password";
+
+            var builder = new BodyBuilder
+            {
+                HtmlBody = $@"
+            <p>Hello {user.UserName},</p>
+            <p>Click the link below to reset your password:</p>
+            <p><a href='{resetLink}'>Reset Password</a></p>
+            <p>If you didn’t request this, please ignore this email.</p>"
+            };
+
+            emailMessage.Body = builder.ToMessageBody();
+
+            using var smtp = new MailKit.Net.Smtp.SmtpClient();
+            await smtp.ConnectAsync(smtpServer, port, MailKit.Security.SecureSocketOptions.StartTls);
+            await smtp.AuthenticateAsync(username, password);
+            await smtp.SendAsync(emailMessage);
+            await smtp.DisconnectAsync(true);
+
+            TempData["Message"] = "Reset link sent! Check your email inbox.";
+            return RedirectToAction("ForgotPassword");
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult ResetPassword(string email, string token)
+        {
+            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(token))
+                return BadRequest("Invalid password reset link.");
+
+            ViewBag.Email = email;
+            ViewBag.Token = token;
+            return View();
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> ResetPassword(string email, string token, string newPassword)
+        {
+            if (token != null)
+                token = System.Web.HttpUtility.UrlDecode(token);
+
+            var user = await _userManager.FindByEmailAsync(email);
+
+            if (user == null)
+            {
+                ViewBag.Message = "Invalid user.";
+                return View();
+            }
+
+            var result = await _userManager.ResetPasswordAsync(user, token, newPassword);
+            if (!result.Succeeded)
+            {
+                string errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                ViewBag.Message = "Error resetting password: " + errors;
+                ViewBag.Email = email;
+                ViewBag.Token = token;
+                return View();
+            }
+
+            TempData["Message"] = "Password reset successfully! Please login.";
+            return RedirectToAction("Login");
         }
 
 
