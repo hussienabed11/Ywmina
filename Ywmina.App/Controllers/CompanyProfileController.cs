@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Http;
 using Ywmina.Core.Services;
 using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
 using Ywmina.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Ywmina.App.Controllers
 {
@@ -18,13 +19,18 @@ namespace Ywmina.App.Controllers
         private readonly ICompanyService _companyService;
         private readonly IWebHostEnvironment _env;
         private readonly AppDbContext _db;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IAgentService _agentService;
 
-        public CompanyProfileController(UserManager<AppUser> userManager, ICompanyService companyService, IWebHostEnvironment env, AppDbContext db)
+
+        public CompanyProfileController(UserManager<AppUser> userManager, ICompanyService companyService, IWebHostEnvironment env, AppDbContext db, IHttpContextAccessor httpContextAccessor, IAgentService agentService)
         {
             _userManager = userManager;
             _companyService = companyService;
             _env = env;
             _db = db;
+            _httpContextAccessor = httpContextAccessor;
+            _agentService = agentService;
         }
 
         public async Task<IActionResult> Index()
@@ -237,15 +243,56 @@ namespace Ywmina.App.Controllers
         }
 
 
-        public async Task<IActionResult> MyAgents()
+
+
+        public async Task<IActionResult> MyAgents(int page = 1, int pageSize = 10)
         {
-            return View();
+            var userId = _httpContextAccessor.HttpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+
+            var countRequest = await _db.CompanyRequests
+              .Where(a => a.CompanyId == company.UserId)
+              .CountAsync();
+
+            var allData = await _companyService.GetAllMyAgents(userId);
+            if (allData == null)
+                return NotFound();
+            // حساب العدد الكلي
+            var totalCount = allData.Count;
+
+            // الباجينيشن
+            var pagedAgents = allData
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.TotalCount = totalCount;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+            ViewBag.CountRequest = countRequest;
+
+            return View(pagedAgents);
         }
+
+        public async Task<IActionResult> MyAgentDetails(string id)
+        {
+            if (id == null)
+                return NotFound("User Not Exist!");
+            var data = await _agentService.GetAgentDetailsAsync(id);
+            return View(data);
+        }
+
+
 
         public async Task<IActionResult> Shifts()
         {
             return View();
         }
+
+
+
+
+
 
         public async Task<IActionResult> HiringRequests()
         {

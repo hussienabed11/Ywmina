@@ -15,6 +15,7 @@ namespace Ywmina.Infrastructure.Data
         public virtual DbSet<AgentProfile> AgentProfiles { get; set; }
         public virtual DbSet<Company> Companies { get; set; }
         public virtual DbSet<CompanyRequest> CompanyRequests { get; set; }
+        public virtual DbSet<CompanyAgent> CompanyAgents { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder builder)
@@ -34,7 +35,24 @@ namespace Ywmina.Infrastructure.Data
                    .HasOne(a => a.Company)
                    .WithMany(c => c.Agents)
                    .HasForeignKey(a => a.CompanyId)
-                   .OnDelete(DeleteBehavior.Restrict); 
+                   .OnDelete(DeleteBehavior.Restrict);
+
+
+
+            builder.Entity<CompanyAgent>()
+        .HasKey(ca => new { ca.CompanyId, ca.AgentId });
+
+            builder.Entity<CompanyAgent>()
+                .HasOne(ca => ca.Company)
+                .WithMany(c => c.CompanyAgents)
+                .HasForeignKey(ca => ca.CompanyId)
+                .OnDelete(DeleteBehavior.NoAction);  // 👈 الحل هنا
+
+            builder.Entity<CompanyAgent>()
+                .HasOne(ca => ca.Agent)
+                .WithMany(a => a.CompanyAgents)
+                .HasForeignKey(ca => ca.AgentId)
+                .OnDelete(DeleteBehavior.NoAction);  // 👈 وهنا كمان
         }
 
     }

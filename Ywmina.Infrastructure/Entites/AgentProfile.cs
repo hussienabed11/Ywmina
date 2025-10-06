@@ -60,5 +60,8 @@ namespace Ywmina.Infrastructure.Entites
 
         // الحالة
         public AgentStatus Status { get; set; } = AgentStatus.NewComing;
+
+        public ICollection<CompanyAgent> CompanyAgents { get; set; }
+
     }
 }

@@ -1,10 +1,19 @@
-﻿@using Ywmina.Infrastructure.DTOS.ManageAgentDTO
+﻿@using Microsoft.AspNetCore.Identity
+@using Ywmina.Infrastructure.Entites
+@inject UserManager<AppUser> UserManager
+@using Ywmina.Infrastructure.DTOS.ManageAgentDTO
 @model AssignAgentsDto
 @{
     ViewData["Title"] = "Assign";
     Layout = null;
 
 }
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var fullName = user?.FullName ?? "Guest";
+    var profilePicture = user?.ProfilePictureUrl;
+}
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -32,10 +41,20 @@
             </span>
             <span class="logo-text">YWMINA</span>
         </div>
-        <div class="user-info">
-            <img src="../dashboards/agent/Ellipse 4.svg" alt="Profile" class="user-img">
-            <span class="user-name">Aiden Max</span>
-        </div>
+        @if (!string.IsNullOrEmpty(profilePicture))
+        {
+            <div class="user-info">
+                <img src="~/uploads/@profilePicture" alt="Profile" class="user-img" />
+                <span class="user-name">@fullName</span>
+            </div>
+        }
+        else
+        {
+            <div class="user-info">
+                <img src="/dashboards/agent/Ellipse 4.svg" alt="Default Profile" />
+                <span class="user-name">@fullName</span>
+            </div>
+        }
     </header>
     <div class="container">
         <div class="row justify-content-center">
@@ -89,7 +108,7 @@
                             <form asp-action="AssignAgent" method="post">
                                 <input type="hidden" name="companyId" value="@Model.CompanyId" />
                                 <input type="hidden" name="agentId" value="@agent.Id" />
-                                <button type="submit" class="btn assign-btn px-3 py-1">Assign</button>
+                                <button type="submit" class="status-btn btn-approve assign-btn text-center">Assign</button>
                             </form>
                         </div>
                         <div class="mt-2 d-flex gap-2">

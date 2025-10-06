@@ -21,6 +21,9 @@ namespace Ywmina.Infrastructure.DTOS.ManageAgentDTO
     {
         public string Id { get; set; }
         public string FullName { get; set; }
+        public string Email { get; set; }
+        public string Phone { get; set; }
+        public string CurrentJobTitle { get; set; }
         public int Experience { get; set; }
         public string ProfilePicture { get; set; }
         public List<string> Languages { get; set; }

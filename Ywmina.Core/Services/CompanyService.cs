@@ -11,6 +11,7 @@ using Ywmina.Infrastructure.DTOS.ManageAgentDTO;
 using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 using AutoMapper;
+using System.Numerics;
 
 namespace Ywmina.Core.Services
 {
@@ -56,18 +57,26 @@ namespace Ywmina.Core.Services
         //Assignments
         public async Task<List<AllCompanyDTO>> GetAllActiveCompAsync()
         {
-            return await _db.Companies.OrderByDescending(p => p.AppUser.CreatedAt)
-                 .Where(p => p.Status == CompanyStatus.Approved)
-                 .Include(p => p.AppUser)
-                 .Select(p => new AllCompanyDTO
-                 {
-                     Id = p.UserId,
-                     Name = p.AppUser.FullName,
-                     Email = p.AppUser.Email,
-                     Industry = p.Industry,
-                     Status = p.Status.ToString(),
-                 })
-                 .ToListAsync();
+            var companies = await _db.Companies
+                .Where(p => p.Status == CompanyStatus.Approved)
+                .Include(p => p.AppUser)
+                .Include(p=>p.CompanyAgents)
+                .OrderByDescending(p => p.AppUser.CreatedAt)
+                .Select(p => new AllCompanyDTO
+                {
+                    Id = p.UserId,
+                    Name = p.AppUser.FullName,
+                    Email = p.AppUser.Email,
+                    Industry = p.Industry,
+                    Status = p.Status.ToString(),
+
+                    // هنا بنحسب عدد الـ Agents لكل شركة
+                    CurrentAssignedAgents = p.CompanyAgents
+                        .Count()
+                })
+                .ToListAsync();
+
+            return companies;
         }
 
 
@@ -178,16 +187,64 @@ namespace Ywmina.Core.Services
         // Company Request
         public async Task<List<CompanyRequest>> GetRequestsAsync()
         {
-            return await _db.CompanyRequests
+            var userId = _httpContextAccessor.HttpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+            // جلب الشركة المرتبطة بالمستخدم الحالي
+            var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+            return await _db.CompanyRequests.Where(x=>x.CompanyId == company.UserId)
                 .OrderByDescending(r => r.CreatedAt)
                 .ToListAsync();
         }
         public async Task<RequestByIdDto> GetByIdRequestsAsync(int id)
         {
-            var request = await _db.CompanyRequests.FindAsync(id);
+            var request = await _db.CompanyRequests
+                .Include(c => c.Company)
+                .ThenInclude(c => c.AppUser)
+                .FirstOrDefaultAsync(c => c.Id == id);
+
             if (request == null)
                 return null!;
 
+            // جميع الوكلاء
+            var agents = await _db.AgentProfiles
+                .Include(a => a.AppUser)
+                .ToListAsync();
+
+            // الوكلاء المرتبطين بالشركة الحالية من جدول CompanyAgents
+            var assignedAgentIds = await _db.CompanyAgents
+                .Where(ca => ca.CompanyId == request.CompanyId)
+                .Select(ca => ca.AgentId)
+                .ToListAsync();
+
+            // Assigned Agents (المسندين للشركة)
+            var assignedAgents = agents
+                .Where(a => assignedAgentIds.Contains(a.UserId))
+                .Select(a => new AgentDto
+                {
+                    Id = a.UserId,
+                    FullName = a.AppUser.FullName,
+                    Email = a.AppUser.Email,
+                    Experience = a.YearsOfExperience ?? 0,
+                    ProfilePicture = a.AppUser.ProfilePictureUrl,
+                    Languages = a.Languages?.Split(',').ToList() ?? new List<string>()
+                })
+                .ToList();
+
+            // Available Agents (اللي مش مرتبطين بالشركة دي)
+            var availableAgents = agents
+                .Where(a => !assignedAgentIds.Contains(a.UserId))
+                .Select(a => new AgentDto
+                {
+                    Id = a.UserId,
+                    FullName = a.AppUser.FullName,
+                    Email = a.AppUser.Email,
+                    Experience = a.YearsOfExperience ?? 0,
+                    ProfilePicture = a.AppUser.ProfilePictureUrl,
+                    Languages = a.Languages?.Split(',').ToList() ?? new List<string>()
+                })
+                .ToList();
+
+            // بناء الـ DTO النهائي
             var dto = new RequestByIdDto
             {
                 Id = request.Id,
@@ -202,11 +259,50 @@ namespace Ywmina.Core.Services
                 JobDescription = request.JobDescription,
                 Code = request.Code,
                 Status = request.Status,
-                CompanyId = request.CompanyId
+                CompanyId = request.CompanyId,
+                AssignedAgents = assignedAgents,
+                AvailableAgents = availableAgents
             };
 
             return dto;
         }
+
+
+        public async Task<List<AgentDto>> GetAllMyAgents(string userId)
+        {
+            // جلب الشركة الخاصة بالمستخدم الحالي
+            var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+            if (company == null)
+                throw new Exception("No company found for the logged-in user.");
+
+            // جلب الـ Agents المرتبطين بهذه الشركة من الجدول الوسيط
+            var agentIds = await _db.CompanyAgents
+                .Where(ca => ca.CompanyId == company.UserId)
+                .Select(ca => ca.AgentId)
+                .ToListAsync();
+
+            // جلب بيانات الـ Agents الكاملة
+            var agents = await _db.AgentProfiles
+                .Include(a => a.AppUser)
+                .Where(a => agentIds.Contains(a.UserId))
+                .ToListAsync();
+
+            // تحويل البيانات إلى DTO
+            var agentDtos = agents.Select(a => new AgentDto
+            {
+                Id = a.UserId,
+                FullName = a.AppUser.FullName,
+                Email = a.AppUser.Email,
+                Phone = a.PhoneNumber,
+                CurrentJobTitle = a.CurrentJobTitle,
+                Experience = a.YearsOfExperience ?? 0,
+                ProfilePicture = a.AppUser.ProfilePictureUrl,
+                Languages = a.Languages?.Split(',').ToList() ?? new List<string>()
+            }).ToList();
+
+            return agentDtos;
+        }
+
 
 
         public async Task AddRequestAsync(CompanyRequestInputDto dto)

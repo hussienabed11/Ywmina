@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Ywmina.Infrastructure.DTOS.ManageAgentDTO;
 using Ywmina.Infrastructure.Entites;
 using Ywmina.Infrastructure.Enum;
 
@@ -37,5 +38,9 @@ namespace Ywmina.Infrastructure.DTOS.ManageCompanyDTO
         public RequestStatus Status { get; set; }
 
         public string? CompanyId { get; set; }
+
+        public List<AgentDto> AssignedAgents { get; set; }
+        public List<AgentDto> AvailableAgents { get; set; }
+
     }
 }

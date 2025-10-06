@@ -49,6 +49,8 @@ namespace Ywmina.Infrastructure.Entites
 
 
         public CompanyStatus Status { get; set; } = CompanyStatus.Pending;
+        public ICollection<CompanyAgent> CompanyAgents { get; set; }
+
         //public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }

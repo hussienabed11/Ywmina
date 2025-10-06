@@ -31,9 +31,9 @@
                         </td>
                         <td class="text-gray">@company.Industry</td>
                         <td class="user-name user-status status-completed">@company.Status</td>
-                        <td class="text-gray text-center">10</td>
+                        <td class="text-gray text-center">@company.CurrentAssignedAgents</td>
                         <td>
-                            <a asp-action="Assign" asp-controller="Admin" asp-route-id="@company.Id" class="status-btn btn-approve assign-btn">
+                            <a asp-action="Assign" asp-controller="Admin" asp-route-id="@company.Id" class="status-btn btn-approve assign-btn text-center">
                                 Assign
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
                                     <path ... fill="#F1F9F7" />

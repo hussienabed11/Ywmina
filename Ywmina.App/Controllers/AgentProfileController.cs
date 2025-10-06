@@ -58,6 +58,7 @@ namespace Ywmina.App.Controllers
             ViewBag.ExpectedSalary = profile?.ExpectedSalary ?? 0m;
             ViewBag.CoverLetter = profile?.NotesCoverLetter ?? "";
             ViewBag.SkillsStep3 = profile?.Skills ?? "";
+            ViewBag.LinkedIn = profile?.LinkedInProfile ?? "";
             ViewBag.CvFileUrl = profile?.CvFilePath ?? "";
 
             return View();

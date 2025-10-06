@@ -35,19 +35,21 @@ namespace Ywmina.App.Controllers
         private readonly IWebHostEnvironment _env;
         private readonly UserManager<AppUser> _userManager;
         private readonly ICompanyService _companyService;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
 
         private readonly string AccountId = "6CxeAgWbQTu0A5odTAJa4A";       // ضع الـ Account ID هنا
         private readonly string ClientId = "UNwxituTT5WQ2ZKd5aGGzQ";         // ضع الـ Client ID هنا
         private readonly string ClientSecret = "FlP5yQYco9J7Ty06afhxqoHE2cZOIIjp"; // ضع الـ Client Secret هنا
 
-        public AdminController(AppDbContext db, IAgentService agentService, IWebHostEnvironment env, UserManager<AppUser> userManager, ICompanyService companyService)
+        public AdminController(AppDbContext db, IAgentService agentService, IWebHostEnvironment env, UserManager<AppUser> userManager, ICompanyService companyService, IHttpContextAccessor httpContextAccessor)
         {
             _db = db;
             _agentService = agentService;
             _env = env;
             _userManager = userManager;
             _companyService = companyService;
+            _httpContextAccessor = httpContextAccessor;
         }
 
 
@@ -326,7 +328,7 @@ namespace Ywmina.App.Controllers
         public async Task<IActionResult> Assignments(int page = 1, int pageSize = 10)
         {
             var comp = await _companyService.GetAllActiveCompAsync();
-
+            
             // حساب العدد الكلي
             var totalCount = comp.Count;
 
@@ -344,22 +346,31 @@ namespace Ywmina.App.Controllers
         }
         public async Task<IActionResult> Assign(string id)
         {
-            if (string.IsNullOrEmpty(id)) return NotFound();
+            if (string.IsNullOrEmpty(id))
+                return NotFound();
 
             // الشركة
-            var company = await _db.Companies.Include(c=>c.AppUser)
+            var company = await _db.Companies
+                .Include(c => c.AppUser)
                 .FirstOrDefaultAsync(c => c.UserId == id);
 
-            if (company == null) return NotFound();
+            if (company == null)
+                return NotFound();
 
-            // الوكلاء (Agents)
-            var agents = await _db.AgentProfiles.Include(c => c.AppUser)
-                .Include(a => a.Company) // عشان نعرف هو متسجل مع مين
+            // جميع الوكلاء
+            var agents = await _db.AgentProfiles
+                .Include(a => a.AppUser)
                 .ToListAsync();
 
-            // Assigned (اللي تبع الشركة دي)
+            // الوكلاء المرتبطين بالشركة دي من جدول CompanyAgents
+            var assignedAgentIds = await _db.CompanyAgents
+                .Where(ca => ca.CompanyId == id)
+                .Select(ca => ca.AgentId)
+                .ToListAsync();
+
+            // Assigned (الوكلاء المسندين للشركة)
             var assignedAgents = agents
-                .Where(a => a.CompanyId == id)
+                .Where(a => assignedAgentIds.Contains(a.UserId))
                 .Select(a => new AgentDto
                 {
                     Id = a.UserId,
@@ -370,9 +381,9 @@ namespace Ywmina.App.Controllers
                 })
                 .ToList();
 
-            // Available (اللي مش متسجل مع الشركة دي)
+            // Available (الوكلاء اللي مش مرتبطين بالشركة دي)
             var availableAgents = agents
-                .Where(a => a.CompanyId != id || a.CompanyId == null)
+                .Where(a => !assignedAgentIds.Contains(a.UserId))
                 .Select(a => new AgentDto
                 {
                     Id = a.UserId,
@@ -383,7 +394,7 @@ namespace Ywmina.App.Controllers
                 })
                 .ToList();
 
-            // نجهز الـ DTO
+            // تجهيز DTO للعرض في الـ View
             var dto = new AssignAgentsDto
             {
                 CompanyId = company.UserId,
@@ -395,6 +406,7 @@ namespace Ywmina.App.Controllers
 
             return View(dto);
         }
+
         [HttpPost]
         public async Task<IActionResult> AssignAgentAjax([FromBody] AssignRequest req)
         {
@@ -411,29 +423,37 @@ namespace Ywmina.App.Controllers
         [HttpPost]
         public async Task<IActionResult> AssignAgent(string companyId, string agentId)
         {
-            var agent = await _db.AgentProfiles.FindAsync(agentId);
-            if (agent != null)
+            var exists = await _db.CompanyAgents
+                .AnyAsync(x => x.CompanyId == companyId && x.AgentId == agentId);
+
+            if (!exists)
             {
-                agent.CompanyId = companyId;
+                var companyAgent = new CompanyAgent
+                {
+                    CompanyId = companyId,
+                    AgentId = agentId
+                };
+                _db.CompanyAgents.Add(companyAgent);
                 await _db.SaveChangesAsync();
             }
 
-            return RedirectToAction("Assign", new { id = companyId });
+            return Redirect(Request.Headers["Referer"].ToString());
         }
 
         [HttpPost]
         public async Task<IActionResult> UnassignAgent(string companyId, string agentId)
         {
-            var agent = await _db.AgentProfiles.FindAsync(agentId);
-            if (agent != null)
+            var companyAgent = await _db.CompanyAgents
+                .FirstOrDefaultAsync(ca => ca.CompanyId == companyId && ca.AgentId == agentId);
+
+            if (companyAgent != null)
             {
-                agent.CompanyId = null;
+                _db.CompanyAgents.Remove(companyAgent);
                 await _db.SaveChangesAsync();
             }
 
-            return RedirectToAction("Assign", new { id = companyId });
+            return Redirect(Request.Headers["Referer"].ToString());
         }
-
 
 
 
@@ -481,7 +501,7 @@ namespace Ywmina.App.Controllers
             {
                 return NotFound();
             }
-      
+
             return View(request);
 
         }
@@ -499,30 +519,7 @@ namespace Ywmina.App.Controllers
             return RedirectToAction(nameof(Requests), new { id });
         }
 
-        [HttpPost]
-        public async Task<IActionResult> AssignAgent(int id)
-        {
-            var request = await _db.CompanyRequests.FindAsync(id);
-            if (request == null)
-                return NotFound();
-
-            // نجيب الشركة اللي تابعة للطلب
-            var company = await _db.Companies.FindAsync(request.CompanyId);
-            if (company == null)
-                return NotFound();
-
-            // نضيف Agent جديد مرتبط بالشركة
-            var agent = new AgentProfile
-            {
-                CompanyId = company.UserId,
-            };
-
-            _db.AgentProfiles.Add(agent);
-            await _db.SaveChangesAsync();
-
-            TempData["Message"] = "تم تعيين الـ Agent بنجاح 👤";
-            return RedirectToAction(nameof(Requests), new { id });
-        }
+        
 
 
     }

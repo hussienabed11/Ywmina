@@ -7,17 +7,10 @@
 <section class="dashboard">
     <aside class="drawer">
         <button class="profile-btn">
-            <span>Profile</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <g clip-path="url(#clip0_781_6820)">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M13.3327 7.49984C13.3327 8.38389 12.9815 9.23174 12.3564 9.85686C11.7313 10.482 10.8834 10.8332 9.99935 10.8332C9.11529 10.8332 8.26745 10.482 7.64233 9.85686C7.0172 9.23174 6.66602 8.38389 6.66602 7.49984C6.66602 6.61578 7.0172 5.76794 7.64233 5.14281C8.26745 4.51769 9.11529 4.1665 9.99935 4.1665C10.8834 4.1665 11.7313 4.51769 12.3564 5.14281C12.9815 5.76794 13.3327 6.61578 13.3327 7.49984ZM11.666 7.49984C11.666 7.94186 11.4904 8.36579 11.1779 8.67835C10.8653 8.99091 10.4414 9.1665 9.99935 9.1665C9.55732 9.1665 9.1334 8.99091 8.82084 8.67835C8.50828 8.36579 8.33268 7.94186 8.33268 7.49984C8.33268 7.05781 8.50828 6.63389 8.82084 6.32133C9.1334 6.00877 9.55732 5.83317 9.99935 5.83317C10.4414 5.83317 10.8653 6.00877 11.1779 6.32133C11.4904 6.63389 11.666 7.05781 11.666 7.49984Z" fill="#F1F9F7" />
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.99967 0.833252C4.93717 0.833252 0.833008 4.93742 0.833008 9.99992C0.833008 15.0624 4.93717 19.1666 9.99967 19.1666C15.0622 19.1666 19.1663 15.0624 19.1663 9.99992C19.1663 4.93742 15.0622 0.833252 9.99967 0.833252ZM2.49967 9.99992C2.49967 11.7416 3.09384 13.3449 4.08967 14.6183C4.78921 13.7 5.69147 12.9559 6.72604 12.4439C7.76061 11.9319 8.89951 11.6658 10.0538 11.6666C11.1933 11.6653 12.3181 11.9242 13.3423 12.4236C14.3665 12.923 15.2631 13.6497 15.9638 14.5483C16.6859 13.6013 17.172 12.4959 17.3821 11.3237C17.5921 10.1516 17.52 8.9462 17.1718 7.80741C16.8235 6.66861 16.209 5.62913 15.3792 4.77495C14.5495 3.92077 13.5282 3.27647 12.4 2.89534C11.2718 2.51422 10.069 2.40723 8.89122 2.58323C7.71344 2.75923 6.5945 3.21316 5.62698 3.90746C4.65946 4.60177 3.87118 5.51648 3.32737 6.57592C2.78355 7.63535 2.49983 8.80906 2.49967 9.99992ZM9.99967 17.4999C8.27793 17.5027 6.60813 16.9104 5.27301 15.8233C5.81035 15.0538 6.52567 14.4255 7.35807 13.992C8.19047 13.5584 9.11531 13.3324 10.0538 13.3333C10.9807 13.3324 11.8943 13.5528 12.7188 13.976C13.5434 14.3992 14.255 15.0131 14.7947 15.7666C13.4492 16.8891 11.7519 17.5027 9.99967 17.4999Z" fill="#F1F9F7" />
-                </g>
-                <defs>
-                    <clipPath id="clip0_781_6820">
-                        <rect width="20" height="20" fill="white" />
-                    </clipPath>
-                </defs>
+            <span class="navigatdrawer">Profile</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M13 9V3H21V9H13ZM3 13V3H11V13H3ZM13 21V11H21V21H13ZM3 21V15H11V21H3ZM5 11H9V5H5V11ZM15 19H19V13H15V19ZM15 7H19V5H15V7ZM5 19H9V17H5V19Z"
+                      fill="#12A994" />
             </svg>
         </button>
         <form asp-controller="Auth" asp-action="Logout" method="post" id="logoutForm">
@@ -39,6 +32,12 @@
                 document.cookie = c.trim().split("=")[0] +
                                  "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/";
             });
+        });
+              document.getElementById("logoutForm").addEventListener("submit", function () {
+            // حذف البيانات من Local Storage و Session Storage
+            localStorage.clear();
+            sessionStorage.clear();
+            console.log("✅ Local & Session Storage cleared successfully.");
         });
     </script>
     <br />
@@ -152,11 +151,24 @@
                     <div class="form-section">
                         <h3 class="section-title">Education Information</h3>
                         <div class="form-row">
-                            <div class="form-group col-md-6">
+                            @*   <div class="form-group col-md-6">
                                 <label for="EducationLevel" class="form-label">Level of Education</label>
                                 <input name="EducationLevel" id="EducationLevel" class="form-control" placeholder="Enter education level" value="@ViewBag.EducationLevel" />
                                 <span class="text-danger field-validation" data-valmsg-for="EducationLevel"></span>
+                            </div> *@
+                            <div class="form-group col-md-6">
+                                <label for="EducationLevel" class="form-label">Level of Education</label>
+                                <select name="EducationLevel" id="EducationLevel" class="form-control">
+                                    <option  value="">-- Select education level --</option>
+                                    <option value="First Year" selected="@(ViewBag.EducationLevel == "First Year" ? "selected" : "")">First Year</option>
+                                    <option value="Second Year" selected="@(ViewBag.EducationLevel == "Second Year" ? "selected" : "")">Second Year</option>
+                                    <option value="Third Year" selected="@(ViewBag.EducationLevel == "Third Year" ? "selected" : "")">Third Year</option>
+                                    <option value="Fourth Year" selected="@(ViewBag.EducationLevel == "Fourth Year" ? "selected" : "")">Fourth Year</option>
+                                    <option value="Graduate" selected="@(ViewBag.EducationLevel == "Graduate" ? "selected" : "")">Graduate</option>
+                                </select>
+                                <span class="text-danger field-validation" data-valmsg-for="EducationLevel"></span>
                             </div>
+
                             <div class="form-group col-md-6">
                                 <label for="FieldOfStudy" class="form-label">Field of Study</label>
                                 <input name="FieldOfStudy" id="FieldOfStudy" class="form-control" placeholder="Enter field of study" value="@ViewBag.FieldOfStudy" />
@@ -179,7 +191,7 @@
 
                         <div class="form-row">
                             <div class="form-group col-md-6">
-                                <label for="EndDate" class="form-label">End Date</label>
+                                <label for="EndDate" class="form-label">Year of Graduation</label>
                                 <input name="EndDate" type="date" id="EndDate" class="form-control" value="@ViewBag.EndDate" />
                                 <span class="text-danger field-validation" data-valmsg-for="EndDate"></span>
                             </div>
@@ -316,6 +328,13 @@
                                 <label for="Skills" class="form-label">Additional Skills</label>
                                 <input name="Skills" class="form-control" placeholder="Additional Skills" value="@ViewBag.SkillsStep3" />
                                 <span class="text-danger field-validation" data-valmsg-for="Skills"></span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="LinkedIn" class="form-label">LinkedIn URL</label>
+                                <input name="LinkedIn" class="form-control" placeholder="LinkedIn URL" value="@ViewBag.LinkedIn" />
+                                <span class="text-danger field-validation" data-valmsg-for="LinkedIn"></span>
                             </div>
                         </div>
                     </div>
@@ -954,125 +973,119 @@
 
     /* Mobile Responsive */
     @@media (max-width: 768px) {
-        .content
+        .content {
+            padding: 10px;
+        }
 
-    {
-        padding: 10px;
-    }
+        .content-card {
+            padding: 20px;
+            margin: 10px;
+            border-radius: var(--border-radius);
+        }
 
-    .content-card {
-        padding: 20px;
-        margin: 10px;
-        border-radius: var(--border-radius);
-    }
+        .content-title {
+            font-size: 2rem;
+        }
 
-    .content-title {
-        font-size: 2rem;
-    }
+        .steps {
+            gap: 15px;
+        }
 
-    .steps {
-        gap: 15px;
-    }
+        .step-circle {
+            width: 40px;
+            height: 40px;
+        }
 
-    .step-circle {
-        width: 40px;
-        height: 40px;
-    }
+        .step-text {
+            font-size: 0.8rem;
+        }
 
-    .step-text {
-        font-size: 0.8rem;
-    }
+        .step-line {
+            width: 40px;
+        }
 
-    .step-line {
-        width: 40px;
-    }
+        .form-row {
+            flex-direction: column;
+            gap: 0;
+        }
 
-    .form-row {
-        flex-direction: column;
-        gap: 0;
-    }
+        .col-md-6 {
+            min-width: 100%;
+        }
 
-    .col-md-6 {
-        min-width: 100%;
-    }
+        .form-group {
+            min-width: 100%;
+        }
 
-    .form-group {
-        min-width: 100%;
-    }
+        .form-section {
+            padding: 20px 15px;
+        }
 
-    .form-section {
-        padding: 20px 15px;
-    }
+        .language-selection {
+            flex-direction: column;
+        }
 
-    .language-selection {
-        flex-direction: column;
-    }
+        .btn-check + .btn {
+            width: 100%;
+            min-width: unset;
+        }
 
-    .btn-check + .btn {
-        width: 100%;
-        min-width: unset;
-    }
+        .form-actions {
+            flex-direction: column;
+            gap: 10px;
+        }
 
-    .form-actions {
-        flex-direction: column;
-        gap: 10px;
-    }
+        .btn {
+            width: 100%;
+            min-width: unset;
+        }
 
-    .btn {
-        width: 100%;
-        min-width: unset;
-    }
+        .profile-preview-img {
+            width: 100px;
+            height: 100px;
+        }
 
-    .profile-preview-img {
-        width: 100px;
-        height: 100px;
-    }
+        .upload-overlay {
+            width: 35px;
+            height: 35px;
+        }
 
-    .upload-overlay {
-        width: 35px;
-        height: 35px;
-    }
-
-    .file-upload-container {
-        padding: 30px 15px;
-    }
-
+        .file-upload-container {
+            padding: 30px 15px;
+        }
     }
 
     @@media (max-width: 480px) {
-        .content-title
+        .content-title {
+            font-size: 1.8rem;
+        }
 
-    {
-        font-size: 1.8rem;
-    }
+        .steps {
+            flex-direction: column;
+            gap: 20px;
+        }
 
-    .steps {
-        flex-direction: column;
-        gap: 20px;
-    }
+        .step {
+            flex-direction: row;
+            align-items: center;
+            gap: 15px;
+        }
 
-    .step {
-        flex-direction: row;
-        align-items: center;
-        gap: 15px;
-    }
+        .step-circle {
+            margin-bottom: 0;
+        }
 
-    .step-circle {
-        margin-bottom: 0;
-    }
+        .step-line {
+            display: none;
+        }
 
-    .step-line {
-        display: none;
-    }
+        .content-card {
+            padding: 15px;
+        }
 
-    .content-card {
-        padding: 15px;
-    }
-
-    .form-section {
-        padding: 15px 10px;
-    }
-
+        .form-section {
+            padding: 15px 10px;
+        }
     }
 
     /* Loading Animation */
@@ -1096,32 +1109,26 @@
         }
 
     @@keyframes spin {
-        0%
+        0% {
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
 
-    {
-        transform: translate(-50%, -50%) rotate(0deg);
-    }
-
-    100% {
-        transform: translate(-50%, -50%) rotate(360deg);
-    }
-
+        100% {
+            transform: translate(-50%, -50%) rotate(360deg);
+        }
     }
 
     /* Success Animation */
     @@keyframes fadeInUp {
-        from
+        from {
+            opacity: 0;
+            transform: translate3d(0, 30px, 0);
+        }
 
-    {
-        opacity: 0;
-        transform: translate3d(0, 30px, 0);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-    }
-
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
     }
 
     .form-step.active {
@@ -1179,7 +1186,7 @@
             });
         });
 
-        function renderVoiceRecordings() {
+                  function renderVoiceRecordings() {
             const container = document.getElementById('voiceRecordingsContainer');
             const languageCheckboxes = document.querySelectorAll('input[name="Language"]:checked');
 
@@ -1197,7 +1204,6 @@
 
             languageCheckboxes.forEach(checkbox => {
                 const lang = checkbox.value;
-                const langCode = lang.substring(0, 2).toLowerCase();
 
                 const card = document.createElement('div');
                 card.className = 'voice-card mb-4 p-3 border rounded';
@@ -1208,28 +1214,33 @@
                     </div>
                 `;
 
-                if (recordings[langCode]) {
-                    const fileName = recordings[langCode];
+                if (recordings[lang]) {
+                    // التسجيل موجود بالفعل — لا يمكن التسجيل مرة أخرى
+                    const filePath = recordings[lang];
                     content += `
                         <audio controls class="w-100 mb-2">
-                            <source src="/uploads/voices/${fileName}" type="audio/wav">
+                            <source src="${filePath}" type="audio/wav">
                             Your browser does not support the audio element.
                         </audio>
                         <div class="alert alert-success small mb-0">
-                            <i class="bi bi-check-circle"></i> Recording saved. Cannot be modified.
+                            <i class="bi bi-check-circle"></i> Recording saved. You cannot record again.
                         </div>
                     `;
                 } else {
+                    // لا يوجد تسجيل — نعرض زر التسجيل
                     content += `
-                        <button type="button" class="record-btn mb-2" onclick="startRecording('${langCode}', this, '${lang}')">
-                            <span>Record ${lang}</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
-                                <path d="M5 6.5A1.5 1.5 0 0 1 6.5 5h3A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-3A1.5 1.5 0 0 1 5 9.5v-3z"/>
-                            </svg>
-                        </button>
-                        <div id="recordingStatus-${langCode}" class="text-muted small"></div>
-                        <audio id="audioPlayer-${langCode}" controls style="display:none; width:100%; margin-top:10px;"></audio>
+                        <div class="recording-controls">
+                            <button type="button" class="record-btn mb-2 btn btn-outline-primary"
+                                    onclick="startRecording('${lang}', this)">
+                                🎙️ Record ${lang}
+                            </button>
+                            <button type="button" class="cancel-btn mb-2 btn btn-outline-danger"
+                                    style="display:none;" onclick="cancelRecording('${lang}', this)">
+                                ✖ Cancel
+                            </button>
+                        </div>
+                        <div id="recordingStatus-${lang}" class="text-muted small"></div>
+                        <audio id="audioPlayer-${lang}" controls style="display:none; width:100%; margin-top:10px;"></audio>
                     `;
                 }
 
@@ -1238,53 +1249,77 @@
             });
         }
 
-        async function startRecording(langCode, button, languageName) {
-            const statusDiv = document.getElementById(`recordingStatus-${langCode}`);
-            const audioPlayer = document.getElementById(`audioPlayer-${langCode}`);
+        // ✅ تعريف المتغيرات مرة واحدة فقط في النطاق العام
+        window.currentMediaRecorder = null;
+        window.currentAudioChunks = [];
+        window.isRecording = false;
+
+        async function startRecording(lang, button) {
+            const statusDiv = document.getElementById(`recordingStatus-${lang}`);
+            const audioPlayer = document.getElementById(`audioPlayer-${lang}`);
+            const cancelButton = button.parentElement.querySelector('.cancel-btn');
             const base64Input = document.getElementById('VoiceFileBase64');
             const selectedLanguageInput = document.getElementById('SelectedLanguage');
 
-            if (isRecording) {
-                currentMediaRecorder.stop();
+            if (window.isRecording) {
+                // إيقاف التسجيل
+                window.currentMediaRecorder.stop();
                 return;
             }
 
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                currentMediaRecorder = new MediaRecorder(stream);
+                window.currentMediaRecorder = new MediaRecorder(stream);
+                window.currentAudioChunks = [];
 
-                currentAudioChunks = [];
-                currentMediaRecorder.ondataavailable = event => {
-                    currentAudioChunks.push(event.data);
-                };
+                window.currentMediaRecorder.ondataavailable = e => window.currentAudioChunks.push(e.data);
 
-                currentMediaRecorder.onstop = () => {
-                    const audioBlob = new Blob(currentAudioChunks, { type: 'audio/wav' });
+                window.currentMediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(window.currentAudioChunks, { type: 'audio/wav' });
                     const audioUrl = URL.createObjectURL(audioBlob);
                     audioPlayer.src = audioUrl;
                     audioPlayer.style.display = 'block';
-                    statusDiv.innerHTML = '<div class="alert alert-success small">✅ Recording saved. Click "Next" to save it.</div>';
+                    statusDiv.innerHTML = `<div class="alert alert-success small">✅ Recording ready. Click "Next" to save.</div>`;
 
                     const reader = new FileReader();
                     reader.onload = () => {
                         base64Input.value = reader.result.split(',')[1];
-                        selectedLanguageInput.value = languageName;
+                        selectedLanguageInput.value = lang;
                     };
                     reader.readAsDataURL(audioBlob);
 
-                    isRecording = false;
-                    button.innerHTML = `<span>Record Again</span>`;
+                    window.isRecording = false;
+                    button.innerHTML = `🎙️ Record Again`;
+                    cancelButton.style.display = 'none';
                 };
 
-                currentMediaRecorder.start();
-                isRecording = true;
-                button.innerHTML = `<span>Stop Recording</span>`;
-                statusDiv.innerHTML = `<div class="alert alert-info small">🎙️ Recording... Speak now in ${languageName}</div>`;
+                window.currentMediaRecorder.start();
+                window.isRecording = true;
+                button.innerHTML = `⏹ Stop Recording`;
+                cancelButton.style.display = 'inline-block';
+                statusDiv.innerHTML = `<div class="alert alert-info small">Recording... speak now in ${lang}</div>`;
 
             } catch (err) {
                 alert("Microphone access denied.");
                 console.error(err);
             }
+        }
+
+        function cancelRecording(lang, button) {
+            if (window.isRecording && window.currentMediaRecorder) {
+                window.currentMediaRecorder.stop();
+                window.isRecording = false;
+            }
+
+            const recordBtn = button.parentElement.querySelector('.record-btn');
+            const statusDiv = document.getElementById(`recordingStatus-${lang}`);
+            const audioPlayer = document.getElementById(`audioPlayer-${lang}`);
+
+            // إعادة الحالة الافتراضية
+            recordBtn.innerHTML = `🎙️ Record ${lang}`;
+            audioPlayer.style.display = 'none';
+            statusDiv.innerHTML = '';
+            button.style.display = 'none';
         }
 
         function showStep(step) {

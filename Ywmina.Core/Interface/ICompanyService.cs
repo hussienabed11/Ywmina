@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Ywmina.Infrastructure.DTOS.AuthDTO.StepCompany;
+using Ywmina.Infrastructure.DTOS.ManageAgentDTO;
 using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
 using Ywmina.Infrastructure.Entites;
 
@@ -21,5 +22,6 @@ namespace Ywmina.Core.Interface
         Task<List<CompanyRequest>> GetRequestsAsync();
         Task AddRequestAsync(CompanyRequestInputDto dto);
         Task<RequestByIdDto> GetByIdRequestsAsync(int id);
+        Task<List<AgentDto>> GetAllMyAgents(string userId);
     }
 }
