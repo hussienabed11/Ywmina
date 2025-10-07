@@ -103,7 +103,6 @@
 
 
                 <form class="new-request-form card shadow p-4" asp-action="HiringRequests" method="post">
-                    <h4 class="mb-3 text-primary">Create Hiring Request</h4>
 
                     <!-- Position Title -->
                     <div class="mb-3">
@@ -119,30 +118,123 @@
 
                     <!-- Languages -->
                     <div class="mb-3">
-                        <label class="form-label fw-bold">Languages</label>
+                        <label class="form-label fw-bold fs-5 text-dark">Languages</label>
                         <div class="languages-container">
                             <div class="language-option">
-                                <label for="langEnglish">English</label>
                                 <input type="checkbox" name="NewRequest.Languages" value="English" id="langEnglish" />
+                                <label for="langEnglish" class="d-flex flex-column align-items-center justify-content-center">
+                                    <i class="bi bi-translate"></i>
+                                    <span class="mt-1">English</span>
+                                </label>
                             </div>
                             <div class="language-option">
-                                <label for="langGerman">German</label>
                                 <input type="checkbox" name="NewRequest.Languages" value="German" id="langGerman" />
+                                <label for="langGerman" class="d-flex flex-column align-items-center justify-content-center">
+                                    <i class="bi bi-translate"></i>
+                                    <span class="mt-1">German</span>
+                                </label>
                             </div>
+                            <!-- يمكنك إضافة المزيد من اللغات هنا بنفس الهيكل -->
                         </div>
-                        <small class="text-muted d-block mt-2">Select one or more languages required for the position.</small>
+                        <small class="text-muted d-block mt-4">
+                            Select one or more languages required for the position.
+                        </small>
                     </div>
 
+                    <style>
+                        /* 🌿 Modern Language Selector - Custom Green Accent */
+                        .languages-container {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 12px; /* مسافة أصغر بين البطاقات */
+                            margin-top: 10px;
+                        }
 
+                        .language-option {
+                            position: relative;
+                            width: 120px;
+                            height: 96px; /* أصغر قليلاً */
+                            cursor: pointer;
+                        }
+
+                            .language-option input[type="checkbox"] {
+                                position: absolute;
+                                opacity: 0;
+                                pointer-events: none;
+                            }
+
+                            .language-option label {
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                justify-content: center;
+                                width: 100%;
+                                height: 100%;
+                                background: #fff;
+                                border: 2px solid #dee2e6;
+                                border-radius: 12px; /* زوايا أنعم قليلاً */
+                                padding: 8px; /* padding أصغر */
+                                font-weight: 600;
+                                color: #495057;
+                                text-align: center;
+                                transition: all 0.2s ease;
+                                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+                                font-size: 0.92rem;
+                            }
+
+                            .language-option:hover label {
+                                border-color: #2E8B57; /* لون أخضر داكن للتحويم */
+                                background-color: #f8fdfa;
+                                transform: translateY(-2px);
+                                box-shadow: 0 4px 8px rgba(46, 139, 87, 0.12);
+                            }
+
+                            .language-option input[type="checkbox"]:checked + label {
+                                background-color: #DCFCE7; /* ✅ لونك المطلوب */
+                                color: #166534; /* نص أخضر داكن للقراءة الواضحة */
+                                border-color: #A7F3D0; /* حدود فاتحة تتناسق مع الخلفية */
+                                box-shadow: 0 3px 8px rgba(46, 139, 87, 0.18);
+                                transform: translateY(-2px);
+                            }
+
+                            .language-option i {
+                                font-size: 1.25rem;
+                                margin-bottom: 4px; /* مسافة أصغر بين الأيقونة والنص */
+                            }
+
+                        /* 📱 Mobile Responsive */
+                        @@media (max-width: 768px) {
+                            .languages-container
+
+                        {
+                            gap: 10px;
+                        }
+
+                        .language-option {
+                            width: calc(50% - 6px);
+                        }
+
+                        }
+
+                        @@media (max-width: 480px) {
+                            .language-option
+
+                        {
+                            width: 100%;
+                            height: 90px;
+                        }
+
+                        }
+                    </style>
+
+                    <!-- Bootstrap Icons (رابط نظيف) -->
+                    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
                     <!-- Department -->
                     <div class="mb-3">
                         <label asp-for="NewRequest.Department" class="form-label fw-bold">Department</label>
-                        <select asp-for="NewRequest.Department" class="form-select">
-                            <option value="">-- Select Department --</option>
-                            <option>Sales</option>
-                            <option>Marketing</option>
-                        </select>
+                        <input asp-for="NewRequest.Department" class="form-select" />
+                          
                     </div>
 
                     <!-- Urgency Level -->
@@ -177,8 +269,8 @@
                     </div>
 
                     <!-- Submit Button -->
-                    <div class="text-end">
-                        <button type="submit" class="btn btn-primary text-sm-center px-4">Submit Request</button>
+                    <div class="text-center">
+                        <button type="submit" class="btn w-100" style="background-color:#12A994; color:#fff">Submit Request</button>
                     </div>
                 </form>
             </div>
@@ -188,60 +280,6 @@
 
 
 </div>
-<style>
-    .btn-outline-danger {
-        transition: all 0.3s ease-in-out;
-        font-weight: 500;
-    }
-
-        .btn-outline-danger:hover {
-            background-color: #dc3545;
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.4);
-        }
-
-
-    .languages-container {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .language-option {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        width: 120px;
-        padding: 15px;
-        border: 2px solid #dee2e6;
-        border-radius: 10px;
-        transition: all 0.3s ease;
-        cursor: pointer;
-        background-color: #f8f9fa;
-        text-align: center;
-    }
-
-        .language-option:hover {
-            border-color: #0d6efd;
-            background-color: #e9f2ff;
-            transform: translateY(-3px);
-            box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .language-option label {
-            font-weight: 600;
-            margin-bottom: 8px;
-            cursor: pointer;
-        }
-
-        .language-option input[type="checkbox"] {
-            transform: scale(1.3);
-            cursor: pointer;
-        }
-
-</style>
 <script>
     document.querySelectorAll(".delete-btn").forEach(btn => {
         btn.addEventListener("click", function (e) {

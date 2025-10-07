@@ -157,8 +157,12 @@ namespace Ywmina.App.Controllers
             // جلب اليوزر
             var user = await _userManager.FindByEmailAsync(dto.Email);
             var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == user.Id);
+            
+                if (user.EmailConfirmed == false)
+                {
 
-            if (user == null)
+                 }
+                if (user == null)
             {
                 ModelState.AddModelError(string.Empty, "Invalid email or password.");
                 return View(dto);
@@ -302,10 +306,33 @@ namespace Ywmina.App.Controllers
             var builder = new BodyBuilder
             {
                 HtmlBody = $@"
-            <p>Hello {user.UserName},</p>
-            <p>Click the link below to reset your password:</p>
-            <p><a href='{resetLink}'>Reset Password</a></p>
-            <p>If you didn’t request this, please ignore this email.</p>"
+<div style='font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 30px;'>
+    <div style='max-width: 600px; margin: auto; background-color: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 25px;'>
+        <h2 style='color: #333; text-align: center;'>Password Reset Request</h2>
+        <p style='font-size: 16px; color: #555;'>Hello <strong>{user.UserName}</strong>,</p>
+        <p style='font-size: 16px; color: #555;'>
+            You recently requested to reset your password. Click the button below to continue:
+        </p>
+
+        <div style='text-align: center; margin: 30px 0;'>
+            <a href='{resetLink}' 
+               style='background-color: #e74818; color: white; text-decoration: none; padding: 12px 25px; border-radius: 8px; font-size: 16px; display: inline-block;'>
+                Reset Password
+            </a>
+        </div>
+
+        <p style='font-size: 14px; color: #777;'>
+            If you didn’t request this password reset, you can safely ignore this email.
+        </p>
+
+        <hr style='margin: 30px 0; border: none; border-top: 1px solid #eee;'>
+
+        <p style='font-size: 12px; color: #aaa; text-align: center;'>
+            © {DateTime.Now.Year} Ywmina. All rights reserved.
+        </p>
+    </div>
+</div>"
+
             };
 
             emailMessage.Body = builder.ToMessageBody();

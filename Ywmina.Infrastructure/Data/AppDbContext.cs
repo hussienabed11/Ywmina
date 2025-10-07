@@ -46,13 +46,13 @@ namespace Ywmina.Infrastructure.Data
                 .HasOne(ca => ca.Company)
                 .WithMany(c => c.CompanyAgents)
                 .HasForeignKey(ca => ca.CompanyId)
-                .OnDelete(DeleteBehavior.NoAction);  // 👈 الحل هنا
+                .OnDelete(DeleteBehavior.NoAction);  
 
             builder.Entity<CompanyAgent>()
                 .HasOne(ca => ca.Agent)
                 .WithMany(a => a.CompanyAgents)
                 .HasForeignKey(ca => ca.AgentId)
-                .OnDelete(DeleteBehavior.NoAction);  // 👈 وهنا كمان
+                .OnDelete(DeleteBehavior.NoAction); 
         }
 
     }
