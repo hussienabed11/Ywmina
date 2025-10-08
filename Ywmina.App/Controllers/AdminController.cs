@@ -576,7 +576,14 @@ namespace Ywmina.App.Controllers
             return RedirectToAction(nameof(Requests), new { id });
         }
 
-        
+        //Shifts
+
+        public async Task<IActionResult> Shifts(string id)
+        {
+            return View();
+        }
+
+
 
 
     }
