@@ -12,6 +12,7 @@ using Ywmina.Infrastructure.Data;
 using Ywmina.Infrastructure.Entites;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 
 // Add services to the container.
