@@ -978,6 +978,7 @@ tbody td {
     padding: 8px 16px;
     border-radius: 8px;
     cursor: pointer;
+    text-decoration: none !important;
 }
 
 .btn-reply {
@@ -988,6 +989,7 @@ tbody td {
     padding: 8px 16px;
     border-radius: 8px;
     cursor: pointer;
+    text-decoration: none !important;
 }
 
 .close-btn {
@@ -996,6 +998,7 @@ tbody td {
     right: 16px;
     font-size: 20px;
     cursor: pointer;
+    text-decoration: none !important;
 }
 
 .modal-body {

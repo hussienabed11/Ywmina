@@ -200,61 +200,28 @@
     <button class="floating-btn" onclick="scrollToTop()" fdprocessedid="oidklb">
         <img src="../images/ri_arrow-up-line.svg" alt="@L.GetValue("ScrollToTop")">
     </button>
-
     <!-- Booking Form Section -->
     <div data-aos="fade-up" id="book" class="page-wrapper">
         <div class="booking-outer-container">
             <div class="booking-wrapper">
-                <div class="booking-left">
-                    <h3>@L.GetValue("SelectTimeZone")</h3>
-                    <select id="timeZone">
-                        <option value="">(GMT-05:00) Eastern Time - Auto-detect</option>
-                    </select>
-
-                    <h3>@L.GetValue("ChooseDateTime")</h3>
-                    <input type="datetime-local" id="dateTime">
-                    <small class="error-text" id="dateTimeError"></small>
-                </div>
-
+        
                 <div class="booking-right">
-                    <h3>@L.GetValue("EnterDetails")</h3>
                     <form id="bookingForm">
-                        <div class="form-group">
-                            <label>@L.GetValue("FullName")*</label>
-                            <input type="text" id="fullName">
-                            <small class="error-text" id="fullNameError"></small>
-                        </div>
+                        <div class="booking-left text-center">
+                            <h3 class="mb-4">Select a Date & Time</h3>
 
-                        <div class="form-group">
-                            <label>@L.GetValue("CompanyName")*</label>
-                            <input type="text" id="companyName">
-                            <small class="error-text" id="companyError"></small>
-                        </div>
+                            <!-- Calendly Embed -->
+                            <div class="calendly-inline-widget"
+                                 data-url="https://calendly.com/fahmyroma690/30min"
+                                 style="min-width:320px; height:750px;">
+                            </div>
 
-                        <div class="form-group">
-                            <label>@L.GetValue("Industry")*</label>
-                            <input type="text" id="industry">
-                            <small class="error-text" id="industryError"></small>
+                            <!-- Calendly Script -->
+                            <script type="text/javascript"
+                                    src="https://assets.calendly.com/assets/external/widget.js"
+                                    async>
+                            </script>
                         </div>
-
-                        <div class="form-group">
-                            <label>@L.GetValue("Phone")*</label>
-                            <input type="text" id="phone">
-                            <small class="error-text" id="phoneError"></small>
-                        </div>
-
-                        <div class="form-group">
-                            <label>@L.GetValue("Email")*</label>
-                            <input type="text" id="email">
-                            <small class="error-text" id="emailError"></small>
-                        </div>
-
-                        <div class="form-group">
-                            <label>@L.GetValue("NotesOptional")</label>
-                            <textarea id="notes"></textarea>
-                        </div>
-
-                        <button type="submit">@L.GetValue("ConfirmBooking")</button>
                     </form>
                 </div>
             </div>

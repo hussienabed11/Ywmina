@@ -171,7 +171,13 @@
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="id" value="@item.Id" />
                                         <button type="submit" name="actionType" value="resolved" class="btn-resolve">Mark as Resolved</button>
-                                        <button class="btn-reply">Reply via Email</button>
+                                            @{
+                                                var to = item?.Email ?? "";
+                                                var subject = Uri.EscapeDataString("Contact Us");
+                                                var body = Uri.EscapeDataString($"Hello {item?.Email ?? ""}.");
+                                                var gmailUrl = $"https://mail.google.com/mail/?view=cm&fs=1&to={Uri.EscapeDataString(to)}&su={subject}&body={body}";
+                                            }
+                                            <a href="@gmailUrl" target="_blank" rel="noopener" class="btn-reply">Reply via Gmail</a>
                                         </form>
                                     </div>
                                 </div>

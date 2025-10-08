@@ -1927,3 +1927,67 @@ a {
   background: #12A994;
   color: #fff;
 }
+
+
+
+
+
+
+
+.cancel-btn {
+    color: var(--Gray-700, #414651);
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 150% */
+
+    border-radius: 8px;
+    border: 1px solid var(--Gray-300, #D5D7DA);
+    background: var(--Base-White, #FFF);
+    padding: 8px 16px;
+    cursor: pointer;
+    /* Shadow/xs */
+    box-shadow: 0 1px 2px 0 rgba(10, 13, 18, 0.05);
+}
+
+    .cancel-btn:hover {
+        background: #f9f9f9;
+    }
+
+.done-btn {
+    color: var(--Base-White, #FFF);
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 150% */
+
+    border-radius: 8px;
+    border: 1px solid var(--Error-600, #D92D20);
+    background: var(--Error-600, #D92D20);
+    padding: 8px 16px;
+    cursor: pointer;
+    /* Shadow/xs */
+    box-shadow: 0 1px 2px 0 rgba(10, 13, 18, 0.05);
+}
+
+#addRowBtn {
+    background: #12A994;
+    margin-top: 13px;
+    padding: 10px 26px;
+    border: none;
+    color: #fff;
+}
+
+.table-container {
+    position: relative;
+    top: 70px;
+    padding: 0 120px; /* «·„”«›… Ì„Ì‰ Ê‘„«· */
+    overflow-x: auto; /* ·Ê «·⁄—÷ √ﬂ»— „‰ «·‘«‘… Ì”„Õ »«·”ﬂ—Ê· */
+}
+
+.table_align_middle {
+    width: 100%; /* Œ·Ì «·⁄—÷ 100% „‰ «·‹ container */
+    border-collapse: collapse;
+}

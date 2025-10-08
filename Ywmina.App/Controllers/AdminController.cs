@@ -23,6 +23,8 @@ using Microsoft.Identity.Client;
 using System.Net.Http.Headers;
 using Ywmina.Infrastructure.DTOS;
 using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
+using System.Net.Mail;
+using System.Net;
 
 namespace Ywmina.App.Controllers
 {
@@ -77,13 +79,11 @@ namespace Ywmina.App.Controllers
             dynamic json = JsonConvert.DeserializeObject(content);
             return (string)json.access_token;
         }
-
         [HttpPost]
         public async Task<JsonResult> ScheduleInterview([FromBody] InterviewDTO model)
         {
             try
             {
-                // تحويل التاريخ/الوقت لو DTO عندك منفصل (تأكد DTO يجيب DateTime صالح)
                 var start = model.InterviewDate.Date + model.InterviewTime;
 
                 // 1) Get token
@@ -122,38 +122,95 @@ namespace Ywmina.App.Controllers
                 dynamic meetingJson = JsonConvert.DeserializeObject(createContent);
                 string joinUrl = meetingJson.join_url;
                 string startUrl = meetingJson.start_url;
+
                 var agentProfile = _db.AgentProfiles.FirstOrDefault(a => a.UserId == model.AgentId);
 
-                if (agentProfile.UserId == null)
+                if (agentProfile == null)
                 {
                     agentProfile = new AgentProfile
                     {
                         UserId = model.AgentId,
-                        MeetLink = joinUrl
+                        MeetLink = joinUrl,
+                        InterviewDate = start,
+                        Status = AgentStatus.InterviewPending
                     };
 
                     _db.AgentProfiles.Add(agentProfile);
                 }
                 else
                 {
-                    // لو موجود، عدّل الرابط بس
                     agentProfile.MeetLink = joinUrl;
+                    agentProfile.InterviewDate = start;
                     agentProfile.Status = AgentStatus.InterviewPending;
                     _db.AgentProfiles.Update(agentProfile);
                 }
 
-                _db.SaveChanges();
+                await _db.SaveChangesAsync();
+
+                // 3) Send email to user
+                var user = await _db.Users.FindAsync(model.AgentId);
+                if (user != null)
+                {
+                    await SendInterviewEmailAsync(user.Email, user.FullName, start, joinUrl);
+                }
 
                 return Json(new { success = true, meetingUrl = joinUrl, startUrl = startUrl });
-
             }
             catch (Exception ex)
             {
-                // رجع رسالة واضحة
                 return Json(new { success = false, message = ex.Message });
             }
         }
 
+        private async Task SendInterviewEmailAsync(string toEmail, string userName, DateTime interviewTime, string meetingLink)
+        {
+            var smtpClient = new SmtpClient("smtp.gmail.com")
+            {
+                Port = 587,
+                Credentials = new NetworkCredential("rawanhejaziiii@gmail.com", "foraycpzwifjlkma"),
+                EnableSsl = true,
+            };
+
+            var formattedDate = interviewTime.ToString("dddd, dd MMMM yyyy hh:mm tt");
+
+            var mail = new MailMessage
+            {
+                From = new MailAddress("rawanhejaziiii@gmail.com", "Ywmina Support"),
+                Subject = "Your Interview Schedule",
+                IsBodyHtml = true,
+                Body = $@"
+        <div style='font-family:Arial,sans-serif;background-color:#f9f9f9;padding:30px;'>
+            <div style='max-width:600px;margin:auto;background:#fff;border-radius:10px;padding:25px;box-shadow:0 2px 8px rgba(0,0,0,0.1);'>
+                <h2 style='color:#333;text-align:center;'>Interview Scheduled</h2>
+                <p style='font-size:16px;color:#555;'>Hello <strong>{userName}</strong>,</p>
+                <p style='font-size:16px;color:#555;'>
+                    Your interview has been scheduled successfully.
+                </p>
+                <p style='font-size:16px;color:#555;'>
+                    <strong>Date & Time:</strong> {formattedDate}<br/>
+                    <strong>Meeting Link:</strong> <a href='{meetingLink}'>{meetingLink}</a>
+                </p>
+
+                <div style='text-align:center;margin-top:30px;'>
+                    <a href='{meetingLink}' style='background-color:#e74818;color:white;text-decoration:none;padding:12px 25px;border-radius:8px;font-size:16px;'>Join Meeting</a>
+                </div>
+
+                <p style='font-size:14px;color:#777;margin-top:30px;'>
+                    Please make sure to join on time. If you have any issues, contact our support team.
+                </p>
+
+                <hr style='border:none;border-top:1px solid #eee;margin:30px 0;'/>
+
+                <p style='font-size:12px;color:#aaa;text-align:center;'>
+                    © {DateTime.Now.Year} Ywmina Support. All rights reserved.
+                </p>
+            </div>
+        </div>"
+            };
+
+            mail.To.Add(toEmail);
+            await smtpClient.SendMailAsync(mail);
+        }
 
 
         [HttpGet]
@@ -519,7 +576,14 @@ namespace Ywmina.App.Controllers
             return RedirectToAction(nameof(Requests), new { id });
         }
 
-        
+        //Shifts
+
+        public async Task<IActionResult> Shifts(string id)
+        {
+            return View();
+        }
+
+
 
 
     }

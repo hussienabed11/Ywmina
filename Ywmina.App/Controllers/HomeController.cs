@@ -1,4 +1,8 @@
-using System.Diagnostics;
+ï»¿using System.Diagnostics;
+using System.Net.Http.Headers;
+using System.Net.Http;
+using System.Text.Json;
+using System.Text;
 using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
@@ -40,7 +44,7 @@ namespace Ywmina.App.Controllers
             }
             else
             {
-                ViewBag.CompanyStatus = null; // ÚÔÇä áæ ãÔ ÚÇãá Login
+                ViewBag.CompanyStatus = null; // Ø¹Ø´Ø§Ù† Ù„Ùˆ Ù…Ø´ Ø¹Ø§Ù…Ù„ Login
             }
             return View();
         }
@@ -58,7 +62,7 @@ namespace Ywmina.App.Controllers
             }
             else
             {
-                ViewBag.CompanyStatus = null; // ÚÔÇä áæ ãÔ ÚÇãá Login
+                ViewBag.CompanyStatus = null; // Ø¹Ø´Ø§Ù† Ù„Ùˆ Ù…Ø´ Ø¹Ø§Ù…Ù„ Login
             }
             return View();
         }

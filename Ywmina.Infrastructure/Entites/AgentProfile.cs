@@ -58,6 +58,7 @@ namespace Ywmina.Infrastructure.Entites
         public string? CompanyId { get; set; }
         public virtual Company? Company { get; set; }
 
+
         // الحالة
         public AgentStatus Status { get; set; } = AgentStatus.NewComing;
 
