@@ -16,6 +16,8 @@ using MailKit.Net.Smtp;
 using MimeKit;
 using MimeKit.Text;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.WebUtilities;
+using System.Text;
 
 namespace Ywmina.App.Controllers
 {
@@ -27,14 +29,17 @@ namespace Ywmina.App.Controllers
         private readonly UserManager<AppUser> _userManager;
         private readonly AppDbContext _db;
         private readonly IConfiguration _config;
+        private readonly IEmailService _emailService;
 
-        public AuthController(IAuthService authService, SignInManager<AppUser> signInManager, UserManager<AppUser> userManager, AppDbContext db, IConfiguration config)
+
+        public AuthController(IAuthService authService, SignInManager<AppUser> signInManager, UserManager<AppUser> userManager, AppDbContext db, IConfiguration config, IEmailService emailService)
         {
             _authService = authService;
             _signInManager = signInManager;
             _userManager = userManager;
             _db = db;
             _config = config;
+            _emailService = emailService;
         }
 
         [HttpGet]
@@ -156,6 +161,19 @@ namespace Ywmina.App.Controllers
 
             // جلب اليوزر
             var user = await _userManager.FindByEmailAsync(dto.Email);
+            if (user == null)
+            {
+                ModelState.AddModelError(string.Empty, "Invalid email or password.");
+                return View(dto);
+            }
+
+            // ✋ تحقق من تأكيد الإيميل
+            if (!user.EmailConfirmed)
+            {
+                ModelState.AddModelError(string.Empty, "Please confirm your email before logging in.");
+                return View(dto);
+            }
+
             var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == user.Id);
             
                 if (user.EmailConfirmed == false)
@@ -222,8 +240,47 @@ namespace Ywmina.App.Controllers
             if (!result.Succeeded)
                 return BadRequest(result.Errors);
 
-            return Ok(new { message = "Registered Successfully" });
+            var user = await _userManager.FindByEmailAsync(dto.Email);
+            var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+            var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+
+            var confirmationLink = Url.Action(
+                "ConfirmEmail",
+                "Auth",
+                new { userId = user.Id, token = encodedToken },
+                Request.Scheme
+            );
+
+
+            // إعداد الإيميل
+            var emailMessage = new MimeMessage();
+            emailMessage.From.Add(new MailboxAddress("YWMINA Support", "yourEmail@gmail.com"));
+            emailMessage.To.Add(MailboxAddress.Parse(user.Email));
+            emailMessage.Subject = "Confirm your YWMINA account";
+            emailMessage.Body = new TextPart(TextFormat.Html)
+            {
+                Text = $@"
+            <p>Hello {user.UserName},</p>
+            <p>Welcome to YWMINA! Please confirm your email by clicking the link below:</p>
+            <p><a href='{confirmationLink}'>Confirm My Account</a></p>
+            <p>If you didn’t register, please ignore this email.</p>"
+            };
+
+            await _emailService.SendEmailAsync(
+     user.Email,
+     "Confirm your YWMINA account",
+     $@"<p>Hello {user.UserName},</p>
+       <p>Welcome to YWMINA! Please confirm your email by clicking below:</p>
+       <p><a href='{confirmationLink}'>Confirm My Account</a></p>
+       <p>If you didn’t register, please ignore this email.</p>"
+ );
+
+            return Ok(new
+            {
+                message = "Registration successful! A confirmation link has been sent to your email. Please verify your email before logging in."
+            });
         }
+
 
 
 
@@ -237,15 +294,64 @@ namespace Ywmina.App.Controllers
         public async Task<IActionResult> RegisterCompany([FromBody] RegisterDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new { message = "Invalid data" });
 
             var result = await _authService.RegisterCompanyAsync(dto);
             if (!result.Succeeded)
-                return BadRequest(result.Errors);
+            {
+                var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                return BadRequest(new { message = "Registration failed: " + errors });
+            }
 
-            return Ok(new { message = "Registered Successfully" });
+            var user = await _userManager.FindByEmailAsync(dto.Email);
+            var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+            var encodedToken = System.Web.HttpUtility.UrlEncode(token);
 
+            var confirmationLink = Url.Action(
+                "ConfirmEmail",
+                "Auth",
+                new { userId = user.Id, token = encodedToken },
+                Request.Scheme
+            );
+
+            var emailBody = $@"
+        <p>Hello {user.UserName},</p>
+        <p>Welcome to YWMINA! Please confirm your email by clicking below:</p>
+        <p><a href='{confirmationLink}'>Confirm My Account</a></p>
+        <p>If you didn’t register, please ignore this email.</p>";
+
+            await _emailService.SendEmailAsync(user.Email, "Confirm your YWMINA account", emailBody);
+
+            return Ok(new
+            {
+                message = "Registration successful! A confirmation link has been sent to your email. Please verify your email before logging in."
+            });
         }
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> ConfirmEmail(string userId, string token)
+        {
+            if (string.IsNullOrEmpty(userId) || string.IsNullOrEmpty(token))
+                return BadRequest("Invalid email confirmation link.");
+
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+                return NotFound("User not found.");
+
+            token = System.Web.HttpUtility.UrlDecode(token);
+            var result = await _userManager.ConfirmEmailAsync(user, token);
+
+            if (result.Succeeded)
+            {
+                TempData["Message"] = "Email confirmed successfully! You can now log in.";
+                return RedirectToAction("Login");
+            }
+
+            return BadRequest("Error confirming email.");
+        }
+
+
+
 
 
 

@@ -13,12 +13,15 @@ namespace Ywmina.Core.Services
         private readonly UserManager<AppUser> _userManager;
         private readonly RoleManager<AppRole> _roleManager;
         private readonly AppDbContext _db;
+        private readonly IEmailService _emailService;
 
-        public AuthService(UserManager<AppUser> userManager, RoleManager<AppRole> roleManager, AppDbContext db)
+
+        public AuthService(UserManager<AppUser> userManager, RoleManager<AppRole> roleManager, AppDbContext db ,IEmailService emailService)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _db = db;
+            _emailService = emailService;
         }
 
         public async Task<IdentityResult> RegisterAgentAsync(RegisterDto dto)
@@ -51,12 +54,23 @@ namespace Ywmina.Core.Services
                 UserName = userName,
                 Email = dto.Email,
                 FullName = dto.FullName,
-                IsProfileCompleted = false
+                IsProfileCompleted = false,
+                EmailConfirmed = false
             };
 
             var result = await _userManager.CreateAsync(user, dto.Password);
             if (!result.Succeeded)
                 return result;
+            // توليد توكن التأكيد
+            var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+
+            // بناء لينك التأكيد
+            var confirmationLink = $"https://yourdomain.com/Auth/ConfirmEmail?userId={user.Id}&token={Uri.EscapeDataString(token)}";
+
+            // ابعتي الإيميل (باستخدام EmailService عندك)
+            await _emailService.SendEmailAsync(user.Email, "Confirm your email",
+                $"Please confirm your email by clicking <a href='{confirmationLink}'>here</a>");
+
 
             // 4. Ensure Agent role exists
             if (!await _roleManager.RoleExistsAsync("Agent"))
