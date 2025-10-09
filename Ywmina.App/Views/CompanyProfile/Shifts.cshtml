@@ -1,4 +1,6 @@
-﻿@{
+﻿@using Ywmina.Infrastructure.Entites
+@model List<Shift>
+@{
     ViewData["Title"] = "Shifts";
     Layout = "~/Views/Shared/_CompanyDashboard.cshtml";
 }
@@ -20,110 +22,34 @@
                 </svg>
             </span>
         </div>
+        <table id="agentsTable" class="table_align_middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Interval</th>
+                    <th>Agents Needed</th>
+                    <th>Agents Booked</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ShiftDate.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            @DateTime.Today.Add(item.StartTime).ToString("hh:mm tt", System.Globalization.CultureInfo.InvariantCulture)
+                            -
+                            @DateTime.Today.Add(item.EndTime).ToString("hh:mm tt", System.Globalization.CultureInfo.InvariantCulture)
+                        </td>
+                        <td>@item.RequiredCount</td>
+                        <td>@item.AvailableCount</td>
+                    </tr>
+                }
+               
+            </tbody>
+        </table>
     </div>
 </div>
-    <script>
-
-            const allButtons = document.querySelectorAll('.profile-btn');
-
-            function showSection(id, clickedBtn) {
-              document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
-              document.getElementById(id).style.display = 'block';
-
-
-              allButtons.forEach(btn => {
-                btn.classList.remove('active');
-                const svgPath = btn.querySelector('svg path');
-                if (svgPath) svgPath.setAttribute('fill', '#12A994');
-              });
-
-              clickedBtn.classList.add('active');
-
-              const activeSvgPath = clickedBtn.querySelector('svg path');
-              if (activeSvgPath) activeSvgPath.setAttribute('fill', 'white');
-
-
-              localStorage.setItem("lastSection", id);
-            }
-
-            allButtons.forEach(btn => {
-              btn.addEventListener('click', () => {
-                const targetId = btn.getAttribute('data-target');
-                showSection(targetId, btn);
-              });
-            });
-
-            window.addEventListener('DOMContentLoaded', () => {
-              const lastSection = localStorage.getItem("lastSection") || "agents-section";
-              const btn = Array.from(allButtons).find(b => b.getAttribute('data-target') === lastSection);
-              if (btn) showSection(lastSection, btn);
-            });
-
-            document.addEventListener("DOMContentLoaded", function () {
-
-              const assignBtn = document.querySelector(".btn-approve");
-              const mainContainer = document.querySelector(".container:not(#assign_company)");
-
-              assignBtn.addEventListener("click", function () {
-
-                mainContainer.style.display = "none";
-                assignBox.style.display = "block";
-              });
-            });
-
-            document.addEventListener("click", function (e) {
-              const btn = e.target.closest(".assign-btn[data-target='assign_company']");
-              if (!btn) return;
-
-              const tr = btn.closest("tr");
-              if (!tr) return;
-
-              const nameEl = tr.querySelector(".user-name");
-              const industryEl = tr.querySelector("td.text-gray");
-
-              const name = nameEl ? nameEl.textContent.trim() : "";
-              const type = industryEl ? industryEl.textContent.trim() : "";
-              const url =
-                "assign.html?company=" +
-                encodeURIComponent(name) +
-                "&type=" +
-                encodeURIComponent(type);
-              window.location.href = url;
-            });
-
-        // Open modal with row data
-        function openModal(button) {
-          const row = button.closest("tr");
-
-          const name = row.querySelector(".user-name").innerText;
-          const email = row.querySelector(".user-email").innerText;
-          const phone = row.children[1].innerText;
-          const role = row.children[2].innerText;
-          const message = row.children[3].innerText;
-
-          document.getElementById("modalName").innerText = name;
-          document.getElementById("modalEmail").innerText = email;
-          document.getElementById("modalPhone").innerText = phone;
-          document.getElementById("modalRole").innerText = role;
-          document.getElementById("modalMessage").innerText = message;
-
-          document.getElementById("contactModal").style.display = "flex";
-        }
-
-        // Close modal
-        function closeModal() {
-          document.getElementById("contactModal").style.display = "none";
-        }
-
-        // Attach events to all "View" buttons
-        document.querySelectorAll(".btn-approve").forEach(btn => {
-          btn.addEventListener("click", function() {
-            openModal(this);
-          });
-        });
-
-
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>

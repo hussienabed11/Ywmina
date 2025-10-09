@@ -1,0 +1,233 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Ywmina.Infrastructure.DTOS
+@using Ywmina.Infrastructure.Entites
+@inject UserManager<AppUser> UserManager
+@model CompanyDetailsDto
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var fullName = user?.FullName ?? "Guest";
+    var profilePicture = user?.ProfilePictureUrl;
+}
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_AdminDashboard.cshtml";
+}
+
+
+<section class="dashboard">
+    <main class="content">
+        <div class="content-card">
+
+            <!-- Back button -->
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-bottom:8px;">
+                <button class="btn btn-sm js-back-to-list" onclick="window.location.href='Companies.html'">
+                    ← Back
+                </button>
+            </div>
+
+            <!-- Company Details -->
+            <div class="form-container">
+
+                <!-- Profile Picture -->
+                <div class="form-group text-lg-center">
+                    <label>Profile Picture</label><br />
+                    @if (!string.IsNullOrEmpty(Model.ProfilePicture))
+                    {
+                        <img src="~/uploads/@Model.ProfilePicture" alt="Profile"
+                             style="width:100px; height:100px; border-radius:50%; object-fit:cover;">
+                    }
+                    else
+                    {
+                        <img src="/dashboards/agent/Ellipse 4.svg"
+                             alt="Profile"
+                             class="user-img2"
+                             style="width:100px; height:100px; border-radius:50%; object-fit:cover;">
+
+                    }
+                </div>
+
+                <!-- 🧑 User Info -->
+                <h5 class="section-title">User Information</h5>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" value="@Model.FullName" disabled />
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" value="@Model.Email" disabled />
+                </div>
+
+                <!-- 🏢 Company Info -->
+                <h5 class="section-title">Company Information</h5>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Industry</label>
+                        <input type="text" value="@Model.Industry" disabled />
+                    </div>
+                    <div class="form-group">
+                        <label>Company Legal Name</label>
+                        <input type="text" value="@Model.CompanyLegalName" disabled />
+                    </div>
+                </div>
+
+                <!-- 📍 Address -->
+                <h5 class="section-title">Address</h5>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Street Address</label>
+                        <input type="text" value="@Model.StreetAddress" disabled />
+                    </div>
+                    <div class="form-group">
+                        <label>Postal Code</label>
+                        <input type="text" value="@Model.PostalCode" disabled />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" value="@Model.City" disabled />
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input type="text" value="@Model.Country" disabled />
+                    </div>
+                </div>
+
+                <!-- ⚖️ Legal Info -->
+                <h5 class="section-title">Legal Information</h5>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Legal City</label>
+                        <input type="text" value="@Model.LegalCity" disabled />
+                    </div>
+                    <div class="form-group">
+                        <label>Legal Country</label>
+                        <input type="text" value="@Model.LegalCountry" disabled />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>VAT Number</label>
+                    <input type="text" value="@Model.VATNumber" disabled />
+                </div>
+
+                <!-- 👤 Owner Info -->
+                <h5 class="section-title">Owner Information</h5>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Owner Full Name</label>
+                        <input type="text" value="@Model.OwnerFullName" disabled />
+                    </div>
+                    <div class="form-group">
+                        <label>Owner Phone</label>
+                        <input type="text" value="@Model.OwnerPhone" disabled />
+                    </div>
+                </div>
+
+                <!-- 🌐 Links -->
+                <h5 class="section-title">Company Links</h5>
+                <div class="row">
+                    <div class="form-group">
+                        <label>LinkedIn URL</label>
+                        <input type="url" value="@Model.LinkedInUrl" disabled />
+                    </div>
+                    <div class="form-group">
+                        <label>Website URL</label>
+                        <input type="url" value="@Model.WebsiteUrl" disabled />
+                    </div>
+                </div>
+
+                <!-- 📝 About -->
+                <h5 class="section-title">About Company</h5>
+                <div class="form-group">
+                    <textarea disabled>@Model.About</textarea>
+                </div>
+
+                <!-- ⚙️ Status -->
+                <h5 class="section-title">Status</h5>
+                <div class="form-group">
+                    <input type="url" value="@Model.Status" disabled />
+                </div>
+
+            </div>
+        </div>
+    </main>
+</section>
+
+<style>
+    .section-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #569084;
+        margin: 25px 0 10px;
+        border-left: 4px solid #569084;
+        padding-left: 8px;
+    }
+
+    .form-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .form-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    input[disabled],
+    textarea[disabled],
+    select[disabled] {
+        background-color: #D4EBE7;
+        color: #555;
+        cursor: not-allowed;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 8px 10px;
+    }
+
+    textarea {
+        min-height: 100px;
+        resize: none;
+    }
+</style>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    const lang = params.get("lang");
+    const phone = params.get("phone");
+    const status = params.get("status");
+
+    if (lang) document.getElementById("lang").value = lang;
+    if (phone) document.getElementById("phone").value = phone;
+    if (status) document.getElementById("status").value = status;
+
+
+    const backBtn = document.querySelector(".js-back-to-list");
+
+    backBtn.addEventListener("click", () => {
+        if (history.length > 1) {
+            history.back();
+        } else {
+            window.location.href = "./Agents.html";
+        }
+    });
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="main.js"></script>
+

@@ -168,11 +168,11 @@ namespace Ywmina.App.Controllers
             }
 
             // ✋ تحقق من تأكيد الإيميل
-            if (!user.EmailConfirmed)
-            {
-                ModelState.AddModelError(string.Empty, "Please confirm your email before logging in.");
-                return View(dto);
-            }
+            //if (!user.EmailConfirmed)
+            //{
+            //    ModelState.AddModelError(string.Empty, "Please confirm your email before logging in.");
+            //    return View(dto);
+            //}
 
             var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == user.Id);
             

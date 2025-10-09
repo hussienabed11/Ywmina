@@ -25,6 +25,8 @@ using Ywmina.Infrastructure.DTOS;
 using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
 using System.Net.Mail;
 using System.Net;
+using System.Security.Claims;
+using Org.BouncyCastle.Utilities;
 
 namespace Ywmina.App.Controllers
 {
@@ -273,13 +275,12 @@ namespace Ywmina.App.Controllers
             _db.AgentProfiles.Update(agent);
             await _db.SaveChangesAsync();
 
-            return RedirectToAction("ManageAgent"); // أو رجعه لنفس الصفحة
+            return Redirect(Request.Headers["Referer"].ToString());
         }
 
 
 
         // Company
-
 
         [HttpGet]
         public async Task<IActionResult> ManageCompany(string status = "all", int page = 1, int pageSize = 10)
@@ -309,6 +310,48 @@ namespace Ywmina.App.Controllers
             return View(pagedAgents);
 
         }
+
+
+        [Authorize(Roles = "Admin,Company")]
+        public async Task<IActionResult> GetDetails(string? id)
+        {
+            // لو المستخدم الحالي شركة، نجيب بياناته مباشرة
+            var currentUserId = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var targetUserId = id ?? currentUserId; // لو الادمن مرر id نستخدمه، غير كده نستخدم الحالي
+
+            var company = await _db.Companies
+                .Include(c => c.AppUser)
+                .FirstOrDefaultAsync(c => c.UserId == targetUserId);
+
+            if (company == null)
+                return NotFound("الشركة غير موجودة.");
+
+            var dto = new CompanyDetailsDto
+            {
+                UserId = company.UserId,
+                FullName = company.AppUser.FullName,
+                Email = company.AppUser.Email,
+                ProfilePicture = company.AppUser.ProfilePictureUrl,
+                Industry = company.Industry,
+                City = company.City,
+                Country = company.Country,
+                About = company.About,
+                OwnerFullName = company.OwnerFullName,
+                OwnerPhone = company.OwnerPhone,
+                CompanyLegalName = company.CompanyLegalName,
+                StreetAddress = company.StreetAddress,
+                PostalCode = company.PostalCode,
+                LegalCity = company.LegalCity,
+                LegalCountry = company.LegalCountry,
+                LinkedInUrl = company.LinkedInUrl,
+                WebsiteUrl = company.WebsiteUrl,
+                VATNumber = company.VATNumber,
+                Status = company.Status.ToString()
+            };
+
+            return View(dto);
+        }
+
 
 
         [HttpPost]
@@ -578,10 +621,89 @@ namespace Ywmina.App.Controllers
 
         //Shifts
 
-        public async Task<IActionResult> Shifts(string id)
+        public IActionResult Shifts(string id)
         {
+            if (string.IsNullOrEmpty(id))
+                return NotFound();
+
+            ViewBag.CompanyId = id;
             return View();
         }
+
+        // API: جلب الشيفتات
+        [HttpGet]
+        public async Task<IActionResult> GetShifts(string companyId)
+        {
+            if (string.IsNullOrEmpty(companyId))
+                return BadRequest();
+
+            var shifts = await _db.Shifts
+                .Where(s => s.CompanyId == companyId)
+                .Select(s => new
+                {
+                    s.Id,
+                    ShiftDate = s.ShiftDate.ToString("yyyy-MM-dd"),
+                    StartTime = s.StartTime.ToString(@"hh\:mm"),
+                    EndTime = s.EndTime.ToString(@"hh\:mm"),
+                    RequiredCount = s.RequiredCount,
+                    AvailableCount = s.AvailableCount
+                })
+                .ToListAsync();
+
+            return Json(shifts);
+        }
+
+        // API: إضافة شيفت
+        [HttpPost]
+        public async Task<IActionResult> AddShift([FromBody] ShiftDto dto)
+        {
+            if (!ModelState.IsValid || string.IsNullOrEmpty(dto.CompanyId))
+                return BadRequest("Invalid data.");
+
+            var shift = new Shift
+            {
+                CompanyId = dto.CompanyId,
+                ShiftDate = DateTime.Parse(dto.ShiftDate),
+                StartTime = TimeSpan.Parse(dto.StartTime),
+                EndTime = TimeSpan.Parse(dto.EndTime),
+                RequiredCount = dto.RequiredCount,
+                AvailableCount = dto.AvailableCount
+            };
+
+            _db.Shifts.Add(shift);
+            await _db.SaveChangesAsync();
+            return Ok(new { shift.Id });
+        }
+
+        // API: تحديث شيفت
+        [HttpPut]
+        public async Task<IActionResult> UpdateShift(int id, [FromBody] ShiftDto dto)
+        {
+            var shift = await _db.Shifts.FindAsync(id);
+            if (shift == null) return NotFound();
+
+            shift.ShiftDate = DateTime.Parse(dto.ShiftDate);
+            shift.StartTime = TimeSpan.Parse(dto.StartTime);
+            shift.EndTime = TimeSpan.Parse(dto.EndTime);
+            shift.RequiredCount = dto.RequiredCount;
+            shift.AvailableCount = dto.AvailableCount;
+
+            await _db.SaveChangesAsync();
+            return Ok();
+        }
+
+        // API: حذف شيفت
+        [HttpDelete]
+        public async Task<IActionResult> DeleteShift(int id)
+        {
+            var shift = await _db.Shifts.FindAsync(id);
+            if (shift == null) return NotFound();
+
+            _db.Shifts.Remove(shift);
+            await _db.SaveChangesAsync();
+            return Ok();
+        }
+
 
 
 

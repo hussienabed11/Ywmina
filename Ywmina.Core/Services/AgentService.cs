@@ -37,6 +37,8 @@ namespace Ywmina.Core.Services
                     Email = p.AppUser.Email,
                     PhoneNumber = p.PhoneNumber,
                     Language = p.Languages,
+                    EnterView = p.MeetLink,
+                    DateMeet = p.InterviewDate,
                     Status = p.Status.ToString(),
                 })
                 .ToListAsync();

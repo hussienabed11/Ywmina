@@ -486,6 +486,40 @@ namespace Ywmina.Infrastructure.Migrations
                     b.ToTable("CompanyRequests");
                 });
 
+            modelBuilder.Entity("Ywmina.Infrastructure.Entites.Shift", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AvailableCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CompanyId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<TimeSpan>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<int>("RequiredCount")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ShiftDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<TimeSpan>("StartTime")
+                        .HasColumnType("time");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.ToTable("Shifts");
+                });
+
             modelBuilder.Entity("Ywmina.Infrastructure.Entites.Subscription", b =>
                 {
                     b.Property<int>("Id")
@@ -607,6 +641,17 @@ namespace Ywmina.Infrastructure.Migrations
                     b.HasOne("Ywmina.Infrastructure.Entites.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId");
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Ywmina.Infrastructure.Entites.Shift", b =>
+                {
+                    b.HasOne("Ywmina.Infrastructure.Entites.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Company");
                 });

@@ -13,7 +13,7 @@
         <span class="search-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M9.64659 10.354C8.66059 11.1793 7.39059 11.6773 6.00592 11.6773C2.87459 11.6773 0.333252 9.136 0.333252 6.00534C0.333252 2.87467 2.87459 0.333336 6.00592 0.333336C9.13592 0.333336 11.6779 2.87467 11.6779 6.00534C11.6779 7.39067 11.1799 8.66134 10.3546 9.646L13.5206 12.8127C13.6179 12.91 13.6666 13.038 13.6666 13.1667C13.6666 13.558 13.3086 13.6667 13.1666 13.6667C13.0386 13.6667 12.9106 13.618 12.8126 13.52L9.64659 10.354ZM6.00592 1.334C3.42725 1.334 1.33459 3.42734 1.33459 6.00534C1.33459 8.58334 3.42725 10.6767 6.00592 10.6767C8.58325 10.6767 10.6773 8.58334 10.6773 6.00534C10.6773 3.42734 8.58325 1.334 6.00592 1.334Z"
-                fill="#6F757E" />
+                      fill="#6F757E" />
             </svg>
         </span>
     </div>
@@ -151,6 +151,7 @@
                     <th>User name</th>
                     <th>Language(s)</th>
                     <th>Phone</th>
+                    <th>Meet</th>
                     <th>Status</th>
                     <th>Interview</th>
                     <th>Approve</th>
@@ -170,50 +171,90 @@
                         </td>
                         <td class="text-gray">@item.Language</td>
                         <td class="text-gray">@item.PhoneNumber</td>
-                        <td class="user-name user-status status-completed">@item.Status</td>
-                       
                         <td>
-                         
-                             <button type="button" class="status-btn btn-interview" onclick="openInterviewModal('@item.Id')">
+                            <div class="d-flex flex-column">
+                                <span class="user-name">@item.EnterView</span>
+                                <span class="user-email">@item.DateMeet</span>
+                            </div>
+                        </td>
+                        <td class="user-name user-status status-completed">@item.Status</td>
+
+                        <td>
+
+                            <button type="button" class="status-btn btn-interview" onclick="openInterviewModal('@item.Id')">
                                 Interview
                                 <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
                                     <path d="M10.1427 4.20166C10.3233 4.20166 10.4727 4.14277 10.5911 4.02499C10.7094 3.90721 10.7683 3.75777 10.7677 3.57666C10.7672 3.39555 10.708 3.24638 10.5902 3.12916C10.4725 3.01193 10.3233 2.95277 10.1427 2.95166C9.96219 2.95055 9.81302 3.00971 9.69524 3.12916C9.57746 3.2486 9.5183 3.39777 9.51774 3.57666C9.51719 3.75555 9.57635 3.90499 9.69524 4.02499C9.81413 4.14499 9.9633 4.20388 10.1427 4.20166ZM15.1427 18.93C14.2144 18.93 13.4269 18.6064 12.7802 17.9592C12.133 17.3125 11.8094 16.525 11.8094 15.5967C11.8094 14.6683 12.133 13.8805 12.7802 13.2333C13.4275 12.5861 14.215 12.2628 15.1427 12.2633C16.0705 12.2639 16.8583 12.5872 17.5061 13.2333C18.1539 13.8794 18.4772 14.6672 18.4761 15.5967C18.4761 16.5244 18.1527 17.3119 17.5061 17.9592C16.8583 18.6064 16.0705 18.93 15.1427 18.93ZM14.8227 18H15.4636V15.9167H17.5469V15.275H15.4636V13.1917H14.8219V15.275H12.7386V15.9167H14.8219L14.8227 18ZM6.39274 7.77499H13.8927V6.94166H6.39274V7.77499ZM9.74357 17.1667H4.82274C4.45219 17.1667 4.13524 17.0347 3.87191 16.7708C3.60857 16.5069 3.47663 16.1905 3.47607 15.8217V5.17916C3.47607 4.80916 3.60802 4.49249 3.87191 4.22916C4.1358 3.96582 4.45246 3.83388 4.82191 3.83332H8.73857C8.66302 3.40777 8.76496 3.0236 9.04441 2.68082C9.3233 2.33805 9.69219 2.16666 10.1511 2.16666C10.61 2.16666 10.9789 2.33805 11.2577 2.68082C11.5366 3.0236 11.633 3.40777 11.5469 3.83332H15.4636C15.8336 3.83332 16.1502 3.96527 16.4136 4.22916C16.6769 4.49305 16.8089 4.80971 16.8094 5.17916V10.1375C16.535 10.0503 16.2597 9.98193 15.9836 9.93249C15.7069 9.8836 15.4266 9.85916 15.1427 9.85916C14.8616 9.85916 14.5883 9.88138 14.3227 9.92582C14.0577 9.97027 13.7969 10.033 13.5402 10.1142V10.0833H6.39274V10.9167H11.8819C11.4608 11.2061 11.0908 11.5458 10.7719 11.9358C10.453 12.3258 10.1905 12.7553 9.98441 13.2242H6.39274V14.0575H9.69274C9.63274 14.2925 9.5858 14.5294 9.55191 14.7683C9.51857 15.0072 9.50191 15.2511 9.50191 15.5C9.50191 15.7555 9.51691 16.0358 9.54691 16.3408C9.57691 16.6458 9.64246 16.9211 9.74357 17.1667Z"
                                           fill="#F1F9F7" />
                                 </svg>
-                            </button> 
-                          
-                          
+                            </button>
+
+
                         </td>
                         <form asp-action="UpdateStatus" method="post">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="id" value="@item.Id" />
+                            <input type="hidden" name="actionType" value="accept" />
+
+                            <!-- زر الموافقة -->
                         <td>
-                            <button type="submit" name="actionType" value="accept" class="status-btn btn-approvee">
+                            <button type="button" class="status-btn btn-approvee approveBtn" data-id="@item.Id">
                                 Approve
                                 <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
                                     <path d="M19.5953 10.5L17.562 8.18333L17.8453 5.11666L14.837 4.43333L13.262 1.78333L10.4286 2.99999L7.5953 1.78333L6.0203 4.43333L3.01196 5.10833L3.2953 8.17499L1.26196 10.5L3.2953 12.8167L3.01196 15.8917L6.0203 16.575L7.5953 19.225L10.4286 18L13.262 19.2167L14.837 16.5667L17.8453 15.8833L17.562 12.8167L19.5953 10.5ZM8.76196 14.6667L5.42863 11.3333L6.60363 10.1583L8.76196 12.3083L14.2536 6.81666L15.4286 7.99999L8.76196 14.6667Z"
-                                    fill="#F1F9F7" />
+                                          fill="#F1F9F7" />
                                 </svg>
                             </button>
                         </td>
+                        <!-- البوب أب -->
+                        <div id="approvalPopup-@item.Id" class="popup-overlay">
+                            <div class="modal-content">
+                                <button type="button" class="close-btn closePopup" data-id="@item.Id">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none">
+                                        <path d="M18 6L6 18M6 6L18 18" stroke="#717680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+
+                                <div class="modal-header">
+                                    <div class="icon-wrapper">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none">
+                                            <path d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#039855" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                    <h3>Agent Approved & Activated 🎉</h3>
+                                </div>
+
+                                <p class="modal-body">
+                                    This agent has been successfully approved and is now active on the platform.
+                                    They can start receiving assignments and will appear in the active agents list.
+                                </p>
+
+                                <div class="modal-footer" style="display:flex; justify-content:end; gap:8px;">
+                                    <button type="button" class="cancel-btn cancelPopup" data-id="@item.Id">Cancel</button>
+                                    <button type="submit" class="done-btn okBtn" data-id="@item.Id">OK</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- زر الرفض -->
                         <td>
                             <button type="submit" name="actionType" value="reject" class="status-btn btn-reject">
                                 Reject
                                 <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
                                     <path d="M5.71444 16.3333C5.71444 17.25 6.46444 18 7.3811 18H14.0478C14.9644 18 15.7144 17.25 15.7144 16.3333V6.33333H5.71444V16.3333ZM16.5478 3.83333H13.6311L12.7978 3H8.6311L7.79777 3.83333H4.8811V5.5H16.5478V3.83333Z"
-                                    fill="#F1F9F7" />
+                                          fill="#F1F9F7" />
                                 </svg>
                             </button>
                         </td>
                         </form>
                         <td>
                             <a asp-action="AgentDetails" asp-controller="Admin" asp-route-id="@item.Id"
-                            class="status-btn btn-view">
+                               class="status-btn btn-view">
                                 View
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none">
                                     <path fill-rule="evenodd" clip-rule="evenodd"
-                                    d="M10.0001 3.83334C7.67758 3.83334 5.61425 4.88084 4.14508 6.17751C3.40841 6.82834 2.80008 7.55834 2.37175 8.28668C1.95008 9.00084 1.66675 9.77501 1.66675 10.5C1.66675 11.225 1.95008 11.9992 2.37175 12.7133C2.80008 13.4408 3.40758 14.1717 4.14508 14.8225C5.61425 16.1192 7.67841 17.1667 10.0001 17.1667C12.3226 17.1667 14.3859 16.1192 15.8551 14.8225C16.5926 14.1717 17.2001 13.4408 17.6284 12.7133C18.0501 11.9992 18.3334 11.225 18.3334 10.5C18.3334 9.77501 18.0501 9.00084 17.6284 8.28668C17.2001 7.55918 16.5926 6.82834 15.8551 6.17751C14.3859 4.88084 12.3217 3.83334 10.0001 3.83334ZM11.6667 10.5C11.9667 10.5 12.2476 10.4208 12.4909 10.2825C12.5353 10.7935 12.4215 11.3058 12.1648 11.7499C11.9082 12.194 11.5211 12.5484 11.0562 12.765C10.5913 12.9817 10.0709 13.0501 9.56582 12.9609C9.0607 12.8718 8.59523 12.6294 8.23253 12.2667C7.86984 11.904 7.62749 11.4386 7.53835 10.9334C7.4492 10.4283 7.51759 9.908 7.73423 9.44307C7.95086 8.97814 8.30527 8.59109 8.74936 8.33444C9.19346 8.07778 9.70575 7.96394 10.2167 8.00834C10.0723 8.26198 9.99691 8.54911 9.99825 8.84101C9.9996 9.13291 10.0776 9.41934 10.2244 9.67163C10.3712 9.92392 10.5817 10.1332 10.8348 10.2786C11.088 10.424 11.3748 10.5003 11.6667 10.5Z"
-                                    fill="#F1F9F7" />
+                                          d="M10.0001 3.83334C7.67758 3.83334 5.61425 4.88084 4.14508 6.17751C3.40841 6.82834 2.80008 7.55834 2.37175 8.28668C1.95008 9.00084 1.66675 9.77501 1.66675 10.5C1.66675 11.225 1.95008 11.9992 2.37175 12.7133C2.80008 13.4408 3.40758 14.1717 4.14508 14.8225C5.61425 16.1192 7.67841 17.1667 10.0001 17.1667C12.3226 17.1667 14.3859 16.1192 15.8551 14.8225C16.5926 14.1717 17.2001 13.4408 17.6284 12.7133C18.0501 11.9992 18.3334 11.225 18.3334 10.5C18.3334 9.77501 18.0501 9.00084 17.6284 8.28668C17.2001 7.55918 16.5926 6.82834 15.8551 6.17751C14.3859 4.88084 12.3217 3.83334 10.0001 3.83334ZM11.6667 10.5C11.9667 10.5 12.2476 10.4208 12.4909 10.2825C12.5353 10.7935 12.4215 11.3058 12.1648 11.7499C11.9082 12.194 11.5211 12.5484 11.0562 12.765C10.5913 12.9817 10.0709 13.0501 9.56582 12.9609C9.0607 12.8718 8.59523 12.6294 8.23253 12.2667C7.86984 11.904 7.62749 11.4386 7.53835 10.9334C7.4492 10.4283 7.51759 9.908 7.73423 9.44307C7.95086 8.97814 8.30527 8.59109 8.74936 8.33444C9.19346 8.07778 9.70575 7.96394 10.2167 8.00834C10.0723 8.26198 9.99691 8.54911 9.99825 8.84101C9.9996 9.13291 10.0776 9.41934 10.2244 9.67163C10.3712 9.92392 10.5817 10.1332 10.8348 10.2786C11.088 10.424 11.3748 10.5003 11.6667 10.5Z"
+                                          fill="#F1F9F7" />
                                 </svg>
                             </a>
                         </td>
@@ -304,6 +345,129 @@
         </div>
 
     </div>
+
+
+
+    <!-- ✅ التنسيق -->
+    <style>
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .icon-wrapper {
+            border-radius: 28px;
+            border: 8px solid #ECFDF3;
+            background: #D1FADF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+
+        .cancel-btn,
+        .done-btn {
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            border: 1px solid #D5D7DA;
+            background: #fff;
+            color: #414651;
+        }
+
+            .cancel-btn:hover {
+                background: #f9f9f9;
+            }
+
+        .done-btn {
+            background: #569084;
+            border: 1px solid #569084;
+            color: #fff;
+        }
+
+            .done-btn:hover {
+                background: #417362;
+            }
+
+    </style>
+
+    <!-- ✅ الجافاسكريبت -->
+    <script>
+        document.querySelectorAll('.approveBtn').forEach(button => {
+            button.addEventListener('click', function () {
+                const id = this.dataset.id;
+                document.getElementById('approvalPopup-' + id).style.display = 'flex';
+            });
+        });
+
+        document.querySelectorAll('.closePopup, .cancelPopup').forEach(button => {
+            button.addEventListener('click', function () {
+                const id = this.dataset.id;
+                document.getElementById('approvalPopup-' + id).style.display = 'none';
+            });
+        });
+
+        // غلق المودال لما تضغط برا المحتوى
+        window.addEventListener('click', function (e) {
+            if (e.target.classList.contains('popup-overlay')) {
+                e.target.style.display = 'none';
+            }
+        });
+    </script>
+
+
+
+
+
 
 
 

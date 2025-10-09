@@ -16,6 +16,7 @@ namespace Ywmina.Infrastructure.Data
         public virtual DbSet<Company> Companies { get; set; }
         public virtual DbSet<CompanyRequest> CompanyRequests { get; set; }
         public virtual DbSet<CompanyAgent> CompanyAgents { get; set; }
+        public virtual DbSet<Shift> Shifts { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder builder)
