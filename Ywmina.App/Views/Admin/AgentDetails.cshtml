@@ -42,24 +42,24 @@
         width: 100%;
     }
 
-      /*   .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ced4da;
-            border-radius: 6px;
-            font-size: 14px;
-            background-color: #ced4da;
-        }
+    /*   .form-group input,
+            .form-group textarea,
+            .form-group select {
+                width: 100%;
+                padding: 10px 12px;
+                border: 1px solid #ced4da;
+                border-radius: 6px;
+                font-size: 14px;
+                background-color: #ced4da;
+            }
 
-            .form-group input:focus,
-            .form-group textarea:focus,
-            .form-group select:focus {
-                outline: none;
-                border-color: #20c997;
-                box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.15);
-            } */
+                .form-group input:focus,
+                .form-group textarea:focus,
+                .form-group select:focus {
+                    outline: none;
+                    border-color: #20c997;
+                    box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.15);
+                } */
 
     .row {
         display: flex;
@@ -130,208 +130,232 @@
 <!-- Main Content -->
 <main class="content">
     <div class="content-card">
+
         <!-- Back button -->
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-bottom:8px;">
-            <button class="btn btn-sm js-back-to-list">← Back</button>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-bottom:12px;">
+            <button class="btn btn-sm js-back-to-list" onclick="window.location.href='/Admin/ManageAgent'">← Back</button>
         </div>
 
-        <!-- Form -->
         <div class="form-container">
-            <!-- Profile Image -->
-            
-            @if (!string.IsNullOrEmpty(Model.Photo))
-            {
-                <img src="~/uploads/@Model.Photo"
-                     alt="Profile"
-                     class="user-img2">
-            }
-            else
-            {
-                <img src="/dashboards/agent/Ellipse 4.svg"
-                     alt="Profile"
-                     class="user-img2">
-            }
-            <!-- Full Name -->
+
+            <!-- ================= PROFILE SECTION ================= -->
+            <h4 class="section-title">Agent Profile</h4>
+
+            <div class="text-center mb-3">
+                @if (!string.IsNullOrEmpty(Model.Photo))
+                {
+                    <img src="~/uploads/@Model.Photo" alt="Profile" class="user-img2" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
+                }
+                else
+                {
+                    <img src="/dashboards/agent/Ellipse 4.svg" alt="Profile" class="user-img2" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
+                }
+            </div>
+
             <div class="form-group">
+                <label>Full Name</label>
                 <input type="text" value="@Model.FullName" readonly />
             </div>
 
-            <!-- Phone -->
             <div class="form-group">
+                <label>Phone Number</label>
                 <input type="tel" value="@Model.PhoneNumber" readonly />
             </div>
 
-            <!-- Date of Birth -->
             <div class="form-group">
+                <label>Date of Birth</label>
                 <input type="date" value="@(Model.DateOfBirth?.ToString("yyyy-MM-dd"))" readonly />
             </div>
 
-            <!-- Nationality -->
             <div class="form-group">
+                <label>Nationality</label>
                 <input type="text" value="@Model.Nationality" readonly />
             </div>
 
-            <!-- Address -->
             <div class="form-group">
+                <label>Address</label>
                 <input type="text" value="@Model.Address" readonly />
             </div>
 
-            <!-- Field of Study & Education Level -->
+            <!-- ================= EDUCATION ================= -->
+            <h4 class="section-title">Education</h4>
+
             <div class="row">
                 <div class="form-group">
+                    <label>Field of Study</label>
                     <input type="text" value="@Model.FieldOfStudy" readonly />
                 </div>
                 <div class="form-group">
+                    <label>Education Level</label>
                     <input type="text" value="@Model.LevelOfEducation" readonly />
                 </div>
             </div>
 
-            <!-- Institution URL & Institution -->
             <div class="row">
                 <div class="form-group">
+                    <label>Institution URL</label>
                     <input type="url" value="@Model.InstitutionURL" readonly />
                 </div>
                 <div class="form-group">
+                    <label>Institution Name</label>
                     <input type="text" value="@Model.Institution" readonly />
                 </div>
             </div>
 
-            <!-- End Date (assuming Start Date isn't in model) -->
-            <div class="row">
-                <div class="form-group">
-                    <input type="date" value="@(Model.EndDate?.ToString("yyyy-MM-dd"))" readonly />
-                </div>
+            <div class="form-group">
+                <label>Graduation Date</label>
+                <input type="date" value="@(Model.EndDate?.ToString("yyyy-MM-dd"))" readonly />
             </div>
 
-            <!-- Job Info -->
+            <!-- ================= JOB INFO ================= -->
+            <h4 class="section-title">Job Information</h4>
+
             <div class="form-group">
+                <label>Current Job Title</label>
                 <input type="text" value="@Model.CurrentJobTitle" readonly />
             </div>
 
             <div class="form-group">
+                <label>Years of Experience</label>
                 <input type="text" value="@Model.YearsOfExperience" readonly />
             </div>
 
             <div class="form-group">
+                <label>Skills</label>
                 <input type="text" value="@Model.Skills" readonly />
             </div>
 
-            <!-- Languages -->
-            <div class="form-group">
-                <p class="voice-desc">
-                    Please list all the languages you can speak fluently or prefer to communicate in.
-                </p>
-                <div class="row">
-                    <div class="form-group">
-                        <input type="text" value="@Model.Languages" readonly />
-                    </div>
-                </div>
-            </div>
+            <!-- ================= LANGUAGES ================= -->
+            <h4 class="section-title">Languages</h4>
+            <p class="voice-desc">Languages the agent can speak fluently or prefers to communicate in:</p>
+            <input type="text" value="@Model.Languages" readonly />
 
-            <!-- Voice Introduction -->
-            <div class="form-group voice-intro">
-                <div class="voice-header">
-                    <span class="voice-title">Voice Introduction</span>
-                </div>
-                <p class="voice-desc">
-                    Please record a short introduction about yourself in the languages you speak or prefer to communicate in.
-                </p>
+            <!-- ================= VOICE INTRODUCTION ================= -->
+            <h4 class="section-title">Voice Introduction</h4>
+            <p class="voice-desc">
+                Short introduction about the agent in the languages they speak.
+            </p>
 
-                @if (!string.IsNullOrEmpty(Model.VoiceRecord))
+            @if (!string.IsNullOrEmpty(Model.VoiceRecord))
+            {
+                var voices = Model.VoiceRecord.Split(',', StringSplitOptions.RemoveEmptyEntries);
+                foreach (var voice in voices)
                 {
-                    var voices = Model.VoiceRecord.Split(',', StringSplitOptions.RemoveEmptyEntries);
-                    foreach (var voice in voices)
+                    var parts = voice.Split(':', 2);
+                    if (parts.Length == 2)
                     {
-                        var parts = voice.Split(':', 2);
-                        if (parts.Length == 2)
-                        {
-                            var lang = parts[0];
-                            var fileName = parts[1].Trim();
-                            <div class="form-group">
-                                <label>@lang Voice:</label>
-                                <audio controls style="width:100%; border-radius:6px;">
-                                    <source src="@Url.Content(fileName)" type="audio/wav" />
-                                    Your browser does not support audio.
-                                </audio>
-                            </div>
-                        }
+                        var lang = parts[0];
+                        var fileName = parts[1].Trim();
+                        <div class="form-group">
+                            <label>@lang Voice:</label>
+                            <audio controls style="width:100%; border-radius:6px;">
+                                <source src="@Url.Content(fileName)" type="audio/wav" />
+                                Your browser does not support audio.
+                            </audio>
+                        </div>
                     }
                 }
+            }
+
+            <!-- ================= EMPLOYMENT INFO ================= -->
+            <h4 class="section-title">Employment Info</h4>
+
+            <div class="form-group">
+                <label>Employment Type</label>
+                <input type="text" value="@Model.EmploymentType" readonly />
             </div>
 
-            <!-- Employment Type -->
             <div class="form-group">
-                <div class="row">
-                    <div class="form-group">
-                        <input type="text" value="@Model.EmploymentType" readonly />
-                    </div>
-                </div>
-            </div>
-
-            <!-- Expected Salary -->
-            <div class="form-group">
+                <label>Expected Salary</label>
                 <input type="text" value="@Model.ExpectedSalary?.ToString("C")" readonly />
             </div>
 
             <div class="form-group">
+                <label>LinkedIn Profile</label>
                 <input type="text" value="@Model.LinkedInProfile" readonly />
             </div>
-            <!-- Notes / Cover Letter -->
-            <div class="form-group">
-                <textarea class="notes-textarea" readonly>@Model.NotesCoverLetter</textarea>
-            </div>
 
-            <!-- CV Upload -->
-            <div class="form-group">
-                <span class="upload-cv-title">Upload CV</span>
-                @if (!string.IsNullOrEmpty(Model.CvFilePath))
-                {
-                    <a href="@Model.CvFilePath" target="_blank" class="btn btn-sm btn-outline-primary mt-2">
-                        View CV
-                    </a>
-                }
-            </div>
+            <!-- ================= COVER LETTER ================= -->
+            <h4 class="section-title">Cover Letter / Notes</h4>
+            <textarea class="notes-textarea" readonly>@Model.NotesCoverLetter</textarea>
 
-            <!-- Action Buttons -->
-            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 24px; flex-wrap: wrap;">
-                <button class="status-btn btn-interview">
+            <!-- ================= CV FILE ================= -->
+            <h4 class="section-title">CV</h4>
+            @if (!string.IsNullOrEmpty(Model.CvFilePath))
+            {
+                <a href="@Model.CvFilePath" target="_blank" class="btn btn-sm btn-outline-primary mt-2">
+                    View CV
+                </a>
+            }
+           
+            <!-- ================= ACTION BUTTONS ================= -->
+            <div style="display:flex; justify-content:center; gap:20px; margin-top:30px; flex-wrap:wrap;">
+               @*  <!-- زر المقابلة -->
+                <button type="button" class="status-btn btn-interview" onclick="openInterviewModal('@Model.UserId')">
                     Interview
                     <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
-                        <path d="M10.1427 4.20166C10.3233 4.20166 10.4727 4.14277 10.5911 4.02499C10.7094 3.90721 10.7683 3.75777 10.7677 3.57666C10.7672 3.39555 10.708 3.24638 10.5902 3.12916C10.4725 3.01193 10.3233 2.95277 10.1427 2.95166C9.96219 2.95055 9.81302 3.00971 9.69524 3.12916C9.57746 3.2486 9.5183 3.39777 9.51774 3.57666C9.51719 3.75555 9.57635 3.90499 9.69524 4.02499C9.81413 4.14499 9.9633 4.20388 10.1427 4.20166ZM15.1427 18.93C14.2144 18.93 13.4269 18.6064 12.7802 17.9592C12.133 17.3125 11.8094 16.525 11.8094 15.5967C11.8094 14.6683 12.133 13.8805 12.7802 13.2333C13.4275 12.5861 14.215 12.2628 15.1427 12.2633C16.0705 12.2639 16.8583 12.5872 17.5061 13.2333C18.1539 13.8794 18.4772 14.6672 18.4761 15.5967C18.4761 16.5244 18.1527 17.3119 17.5061 17.9592C16.8583 18.6064 16.0705 18.93 15.1427 18.93ZM14.8227 18H15.4636V15.9167H17.5469V15.275H15.4636V13.1917H14.8219V15.275H12.7386V15.9167H14.8219L14.8227 18ZM6.39274 7.77499H13.8927V6.94166H6.39274V7.77499ZM9.74357 17.1667H4.82274C4.45219 17.1667 4.13524 17.0347 3.87191 16.7708C3.60857 16.5069 3.47663 16.1905 3.47607 15.8217V5.17916C3.47607 4.80916 3.60802 4.49249 3.87191 4.22916C4.1358 3.96582 4.45246 3.83388 4.82191 3.83332H8.73857C8.66302 3.40777 8.76496 3.0236 9.04441 2.68082C9.3233 2.33805 9.69219 2.16666 10.1511 2.16666C10.61 2.16666 10.9789 2.33805 11.2577 2.68082C11.5366 3.0236 11.633 3.40777 11.5469 3.83332H15.4636C15.8336 3.83332 16.1502 3.96527 16.4136 4.22916C16.6769 4.49305 16.8089 4.80971 16.8094 5.17916V10.1375C16.535 10.0503 16.2597 9.98193 15.9836 9.93249C15.7069 9.8836 15.4266 9.85916 15.1427 9.85916C14.8616 9.85916 14.5883 9.88138 14.3227 9.92582C14.0577 9.97027 13.7969 10.033 13.5402 10.1142V10.0833H6.39274V10.9167H11.8819C11.4608 11.2061 11.0908 11.5458 10.7719 11.9358C10.453 12.3258 10.1905 12.7553 9.98441 13.2242H6.39274V14.0575H9.69274C9.63274 14.2925 9.5858 14.5294 9.55191 14.7683C9.51857 15.0072 9.50191 15.2511 9.50191 15.5C9.50191 15.7555 9.51691 16.0358 9.54691 16.3408C9.57691 16.6458 9.64246 16.9211 9.74357 17.1667Z" fill="#212529" />
+                        <path d="M10.1427 4.20166C10.3233 4.20166 10.4727 4.14277 10.5911 4.02499C10.7094 3.90721 10.7683 3.75777 10.7677 3.57666C10.7672 3.39555 10.708 3.24638 10.5902 3.12916C10.4725 3.01193 10.3233 2.95277 10.1427 2.95166C9.96219 2.95055 9.81302 3.00971 9.69524 3.12916C9.57746 3.2486 9.5183 3.39777 9.51774 3.57666C9.51719 3.75555 9.57635 3.90499 9.69524 4.02499C9.81413 4.14499 9.9633 4.20388 10.1427 4.20166Z" fill="#F1F9F7" />
                     </svg>
-                </button>
+                </button> *@
 
-                <button class="status-btn btn-approve">
-                    Approve
-                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
-                        <path d="M19.5953 10.5L17.562 8.18333L17.8453 5.11666L14.837 4.43333L13.262 1.78333L10.4286 2.99999L7.5953 1.78333L6.0203 4.43333L3.01196 5.10833L3.2953 8.17499L1.26196 10.5L3.2953 12.8167L3.01196 15.8917L6.0203 16.575L7.5953 19.225L10.4286 18L13.262 19.2167L14.837 16.5667L17.8453 15.8833L17.562 12.8167L19.5953 10.5ZM8.76196 14.6667L5.42863 11.3333L6.60363 10.1583L8.76196 12.3083L14.2536 6.81666L15.4286 7.99999L8.76196 14.6667Z" fill="#F1F9F7" />
-                    </svg>
-                </button>
+                <!-- فورم الحالات -->
+                <form asp-action="UpdateStatus" method="post" style="display:flex; gap:20px;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.UserId" />
 
-                <button class="status-btn btn-reject">
-                    Reject
-                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
-                        <path d="M5.71444 16.3333C5.71444 17.25 6.46444 18 7.3811 18H14.0478C14.9644 18 15.7144 17.25 15.7144 16.3333V6.33333H5.71444V16.3333ZM16.5478 3.83333H13.6311L12.7978 3H8.6311L7.79777 3.83333H4.8811V5.5H16.5478V3.83333Z" fill="#F1F9F7" />
-                    </svg>
-                </button>
+                    <button type="submit" name="actionType" value="accept" class="status-btn btn-approvee">
+                        Approve
+                        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
+                            <path d="M19.5953 10.5L17.562 8.18333L17.8453 5.11666L14.837 4.43333L13.262 1.78333L10.4286 2.99999L7.5953 1.78333L6.0203 4.43333L3.01196 5.10833L3.2953 8.17499L1.26196 10.5L3.2953 12.8167L3.01196 15.8917L6.0203 16.575L7.5953 19.225L10.4286 18L13.262 19.2167L14.837 16.5667L17.8453 15.8833L17.562 12.8167L19.5953 10.5ZM8.76196 14.6667L5.42863 11.3333L6.60363 10.1583L8.76196 12.3083L14.2536 6.81666L15.4286 7.99999L8.76196 14.6667Z" fill="#F1F9F7" />
+                        </svg>
+                    </button>
+
+                    <button type="submit" name="actionType" value="reject" class="status-btn btn-reject">
+                        Reject
+                        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
+                            <path d="M5.71444 16.3333C5.71444 17.25 6.46444 18 7.3811 18H14.0478C14.9644 18 15.7144 17.25 15.7144 16.3333V6.33333H5.71444V16.3333ZM16.5478 3.83333H13.6311L12.7978 3H8.6311L7.79777 3.83333H4.8811V5.5H16.5478V3.83333Z" fill="#F1F9F7" />
+                        </svg>
+                    </button>
+                </form>
             </div>
+
         </div>
     </div>
 </main>
 
 @section Scripts {
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const backBtn = document.querySelector(".js-back-to-list");
-            if (backBtn) {
-                backBtn.addEventListener("click", () => {
-                    if (window.history.length > 1) {
-                        window.history.back();
+        function openInterviewModal(agentId) {
+            $('#agentId').val(agentId);
+            $('#interviewModal').modal('show');
+        }
+
+        $('#interviewForm').on('submit', function (e) {
+            e.preventDefault();
+
+            let data = {
+                AgentId: $('#agentId').val(),
+                InterviewDate: $('#interviewDate').val(),
+                InterviewTime: $('#interviewTime').val()
+            };
+
+            $.ajax({
+                url: '/Admin/ScheduleInterview',
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(data),
+                success: function (res) {
+                    if (res.success) {
+                        $('#interviewModal').modal('hide');
+                        $('#successOverlay').fadeIn();
                     } else {
-                        window.location.href = "/Admin/Agents";
+                        Swal.fire('Error', res.message, 'error');
                     }
-                });
-            }
+                },
+                error: function () {
+                    Swal.fire('Error', 'Something went wrong while scheduling the interview', 'error');
+                }
+            });
         });
     </script>
 }

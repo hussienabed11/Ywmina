@@ -9,6 +9,8 @@ using Ywmina.Core.Services;
 using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
 using Ywmina.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
+using Ywmina.Infrastructure.DTOS;
 
 namespace Ywmina.App.Controllers
 {
@@ -257,10 +259,8 @@ namespace Ywmina.App.Controllers
             var allData = await _companyService.GetAllMyAgents(userId);
             if (allData == null)
                 return NotFound();
-            // حساب العدد الكلي
             var totalCount = allData.Count;
 
-            // الباجينيشن
             var pagedAgents = allData
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
@@ -283,17 +283,21 @@ namespace Ywmina.App.Controllers
         }
 
 
-
+        // Shifts
         public async Task<IActionResult> Shifts()
         {
-            return View();
+            var userId = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var data = await _db.Shifts
+                .Where(x => x.CompanyId == userId)
+                .OrderByDescending(x => x.ShiftDate)
+                .ToListAsync();
+
+            return View(data);
         }
 
 
-
-
-
-
+        // Hiring Requests
         public async Task<IActionResult> HiringRequests()
         {
             var model = new CompanyRequestDto

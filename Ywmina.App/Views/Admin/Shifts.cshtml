@@ -1,7 +1,16 @@
-﻿
+﻿@using Microsoft.AspNetCore.Identity
+@using Ywmina.Infrastructure.Entites
+@inject UserManager<AppUser> UserManager
+
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var fullName = user?.FullName ?? "Guest";
+    var profilePicture = user?.ProfilePictureUrl;
+}
 @{
     ViewData["Title"] = "Shifts";
     Layout = null;
+    var companyId = ViewBag.CompanyId as string ?? "";
 }
 
 <!DOCTYPE html>
@@ -12,19 +21,252 @@
     <title>Shifts & Schedules</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
-    <link rel="stylesheet" href="~/dashboards/agent/agent.css" asp-append-version="true">
-    <!-- FullCalendar & Scheduler -->
-    <link href="https://cdn.jsdelivr.net/npm/fullcalendar-scheduler@6.1.10/index.global.min.css"
-          rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar-scheduler@6.1.10/index.global.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@@fullcalendar/resource-timeline@6.1.10/index.global.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@@fullcalendar/interaction@6.1.10/index.global.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .top-header {
+            background-color: #D4EBE7;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #569084;
+        }
+
+        .user-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .table-responsive {
+            overflow-x: hidden !important;
+        }
+
+        .table_align_middle {
+            table-layout: fixed;
+            width: 100%;
+            word-wrap: break-word;
+        }
+
+
+        .table-container {
+            position: relative;
+            top: 70px;
+            padding: 0 120px;
+            overflow-x: auto;
+        }
+
+        /* ✅ رأس الجدول بلون فاتح */
+        .table_align_middle th {
+            background-color: #e8f4f3;
+            color: #28433E;
+            font-weight: 600;
+            text-align: center;
+            padding: 12px 15px;
+            border: none;
+        }
+
+        .table_align_middle td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: white;
+        }
+
+        .table_align_middle {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* ✅ زر Add Interval باللون الأخضر */
+        #addRowBtn {
+            background: #00a67d;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0 120px;
+            position: relative;
+            top: 50px;
+            font-size: 14px;
+        }
+
+        /* ✅ أزرار Edit/Save بلون أزرق فاتح */
+        .edit-btn, .save-btn {
+            background: #cce5ff;
+            color: #0056b3;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* ✅ أزرار Delete باللون الأحمر */
+        .delete-btn {
+            background: #ff3b3b;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* ✅ تنسيق الـ inputs مثل الصورة */
+        input[type="date"],
+        input[type="time"] {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+            background-color: #f8fafc;
+            font-size: 14px;
+            color: #333;
+            box-sizing: border-box;
+        }
+
+            /* ✅ أيقونة التقويم والساعة */
+            input[type="date"]::-webkit-calendar-picker-indicator,
+            input[type="time"]::-webkit-calendar-picker-indicator {
+                filter: invert(50%);
+                cursor: pointer;
+            }
+
+            /* ✅ عرض النص كـ placeholder عند التعديل */
+            input[type="date"]:focus,
+            input[type="time"]:focus {
+                outline: none;
+                border-color: #00a67d;
+                box-shadow: 0 0 0 2px rgba(0, 166, 125, 0.2);
+            }
+
+        /* ✅ خلفية الخلايا عند التعديل */
+        .editing-cell {
+            background-color: #f0f9ff;
+        }
+
+        /* ✅ زر Back */
+        .back-link {
+            position: absolute;
+            top: 50px;
+            right: 120px;
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+            .back-link:hover {
+                color: #00a67d;
+            }
+
+        /* ✅ Modal للتأكيد */
+        #clearModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1050;
+        }
+
+        .modal-content {
+            position: relative;
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #181D27;
+        }
+
+        .modal-body {
+            font-size: 14px;
+            color: #535862;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .cancel-btn {
+            color: #414651;
+            font-family: Inter, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: 1px solid #D5D7DA;
+            background: #FFF;
+            padding: 8px 16px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px 0 rgba(10, 13, 18, 0.05);
+        }
+
+            .cancel-btn:hover {
+                background: #f9f9f9;
+            }
+
+        .done-btn {
+            color: #FFF;
+            font-family: Inter, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: 1px solid #D92D20;
+            background: #D92D20;
+            padding: 8px 16px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px 0 rgba(10, 13, 18, 0.05);
+        }
+
+        @@media (max-width: 768px) {
+            .table-container
+
+        {
+            padding: 0 20px;
+        }
+
+        #addRowBtn {
+            margin: 0 20px;
+        }
+
+        }
+    </style>
 </head>
 <body>
 
-    <header style="background-color: #D4EBE7;" class="top-header">
+    <header class="top-header">
         <div class="logo">
             <span class="logo-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 35 35" fill="none">
@@ -34,22 +276,28 @@
             </span>
             <span class="logo-text">YWMINA</span>
         </div>
-        <div class="user-info">
-            <img src="../agent/Ellipse 4.svg" alt="Profile" class="user-img">
-            <span class="user-name">Aiden Max</span>
-        </div>
+            @if (!string.IsNullOrEmpty(profilePicture))
+            {
+                <div class="user-info">
+                    <img src="~/uploads/@profilePicture" alt="Profile" class="user-img" />
+                    <span class="user-name">@fullName</span>
+                </div>
+            }
+            else
+            {
+                <div class="user-info">
+                    <img src="/dashboards/agent/Ellipse 4.svg" alt="Default Profile" />
+                    <span class="user-name">@fullName</span>
+                </div>
+            }
     </header>
 
-    <!-- Shifts -->
     <div id="Shifts-section" class="table-responsive section">
-        <button style="margin:0 120px ; position: relative; top: 50px;" id="addRowBtn">Add Interval</button>
+        <button id="addRowBtn">Add Interval</button>
 
         <div class="table-container">
-
-            <!-- Back button -->
             <div style="display:flex; justify-content:flex-end; gap:8px; margin-bottom:8px;">
-                <button class="btn btn-sm js-back-to-list" onclick="window.location.href='Agents.html'">← Back</button>
-
+                <button class="btn btn-sm js-back-to-list" onclick="window.location.href='/Admin/ManageCompany'">← Back</button>
             </div>
 
             <table id="agentsTable" class="table_align_middle">
@@ -63,175 +311,260 @@
                         <th>Delete</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>2025-10-07</td>
-                        <td>09:00 - 17:00</td>
-                        <td>3</td>
-                        <td>2</td>
-                        <td><button class="edit-btn">Edit</button></td>
-                        <td><button class="delete-btn">Delete</button></td>
-                    </tr>
+                <tbody id="shiftsBody">
+                    <!-- سيتم ملؤه ديناميكيًا -->
                 </tbody>
             </table>
         </div>
 
-
         <!-- Confirmation Modal -->
-        <div id="clearModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center;">
-            <div class="modal-content" style="background:white; padding:20px; border-radius:8px; max-width:400px; width:90%;">
-                <div class="modal-header" style="display:flex; align-items:center; gap:10px;">
-                    <div class="icon-wrapper">⚠️</div>
-                    <h3>Confirm Clear Data</h3>
+        <div id="clearModal">
+            <div class="modal-content">
+                <button class="close-btn" onclick="document.getElementById('clearModal').style.display='none'">&times;</button>
+                <div class="modal-header">
+                    <div class="icon-wrapper">!</div>
+                    <h3>Confirm Delete</h3>
                 </div>
                 <p class="modal-body">
-                    Are you sure you want to clear the data in this row? This cannot be undone. Only the action buttons will remain.
+                    Are you sure you want to delete this shift? This cannot be undone.
                 </p>
-                <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:8px;">
+                <div class="modal-footer">
                     <button class="cancel-btn">Cancel</button>
-                    <button class="done-btn">Clear</button>
+                    <button class="done-btn">Delete</button>
                 </div>
             </div>
         </div>
-
     </div>
-    <script>
-                const table = document.querySelector("#agentsTable tbody");
-        const modal = document.getElementById("clearModal");
-        const cancelBtn = modal.querySelector(".cancel-btn");
-        const doneBtn = modal.querySelector(".done-btn");
-        const addRowBtn = document.getElementById("addRowBtn");
-
-        let rowToClear = null;
-
-        // Load data from Local Storage
-        function loadTableData() {
-          const data = JSON.parse(localStorage.getItem("tableData"));
-          if (!data) return;
-          table.innerHTML = ""; // مسح أي محتوى موجود
-          data.forEach(rowData => {
-            const row = createRow(rowData);
-            table.appendChild(row);
-          });
-        }
-
-        // Save data to Local Storage
-        function saveTableData() {
-          const data = Array.from(table.rows).map(row => ({
-            date: row.cells[0].innerText,
-            interval: row.cells[1].innerText,
-            agentsNeeded: row.cells[2].innerText,
-            agentsBooked: row.cells[3].innerText
-          }));
-          localStorage.setItem("tableData", JSON.stringify(data));
-        }
-
-        // Create a row with proper buttons
-        function createRow({date="", interval="", agentsNeeded="", agentsBooked=""} = {}) {
-          const row = document.createElement("tr");
-
-          row.innerHTML = `
-            <td>${date}</td>
-            <td>${interval}</td>
-            <td>${agentsNeeded}</td>
-            <td>${agentsBooked}</td>
-            <td><button class="edit-btn">Edit</button></td>
-            <td><button class="delete-btn">Delete</button></td>
-          `;
-
-          attachRowEvents(row);
-          return row;
-        }
-
-        // Attach events to a row
-        function attachRowEvents(row) {
-          const editBtn = row.querySelector(".edit-btn");
-          const deleteBtn = row.querySelector(".delete-btn");
-
-          editBtn.addEventListener("click", () => {
-            if (editBtn.innerText === "Edit") {
-              startEditing(row, editBtn);
-            } else {
-              saveEditing(row, editBtn);
-              saveTableData();
-            }
-          });
-
-          deleteBtn.addEventListener("click", () => {
-            rowToClear = row;
-            modal.style.display = "flex";
-          });
-        }
-
-        // Cancel modal
-        cancelBtn.addEventListener("click", () => {
-          modal.style.display = "none";
-          rowToClear = null;
-        });
-
-        // Confirm Clear
-        // Confirm Clear (Delete Row)
-        doneBtn.addEventListener("click", () => {
-          if (rowToClear) {
-            // حذف الصف كله
-            rowToClear.remove();
-            saveTableData(); // تحديث Local Storage بعد الحذف
-          }
-          modal.style.display = "none";
-          rowToClear = null;
-        });
-
-
-        // Edit functions
-        function startEditing(row, editBtn) {
-          editBtn.innerText = "Save";
-          Array.from(row.cells).forEach((cell, index) => {
-            if (index === 0) {
-              const dateValue = cell.innerText;
-              cell.innerHTML = `<input type="date" value="${dateValue}">`;
-            } else if (index === 1) {
-              const [from, to] = cell.innerText.split(" - ");
-              cell.innerHTML = `<input type="time" class="from-time" value="${from || ''}"> - <input type="time" class="to-time" value="${to || ''}">`;
-            } else if (index > 1 && index < row.cells.length - 2) {
-              const value = cell.innerText;
-              cell.innerHTML = `<input type="text" value="${value}" style="width:100%">`;
-            }
-          });
-        }
-
-        function saveEditing(row, editBtn) {
-          editBtn.innerText = "Edit";
-          Array.from(row.cells).forEach((cell, index) => {
-            if (index === 0) {
-              const input = cell.querySelector("input[type='date']");
-              cell.innerText = input.value;
-            } else if (index === 1) {
-              const from = cell.querySelector(".from-time").value;
-              const to = cell.querySelector(".to-time").value;
-              cell.innerText = from && to ? `${from} - ${to}` : "";
-            } else if (index > 1 && index < row.cells.length - 2) {
-              const input = cell.querySelector("input");
-              if (input) cell.innerText = input.value;
-            }
-          });
-        }
-
-        // Add new row
-        addRowBtn.addEventListener("click", () => {
-          const newRow = createRow();
-          table.appendChild(newRow);
-          saveTableData();
-        });
-
-        // Load data on page load
-        loadTableData();
-    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-</body>
 
+    <script>
+        const companyId = "@companyId";
+        const tableBody = document.getElementById("shiftsBody");
+        const addRowBtn = document.getElementById("addRowBtn");
+
+        // تحميل الشيفتات من السيرفر وترتيبها (الأحدث أولًا)
+        async function loadShifts() {
+            tableBody.innerHTML = '<tr><td colspan="6" class="text-center">Loading...</td></tr>';
+            try {
+                const res = await fetch(`/Admin/GetShifts?companyId=${encodeURIComponent(companyId)}`);
+                if (!res.ok) throw new Error("Failed to load shifts.");
+                let shifts = await res.json();
+
+                // الترتيب حسب التاريخ والوقت
+                shifts.sort((a, b) => {
+                    const dateA = new Date(`${a.shiftDate}T${a.startTime}`);
+                    const dateB = new Date(`${b.shiftDate}T${b.startTime}`);
+                    return dateB - dateA;
+                });
+
+                tableBody.innerHTML = "";
+                shifts.forEach(s => {
+                    const row = createRow(s);
+                    tableBody.appendChild(row);
+                });
+            } catch (e) {
+                tableBody.innerHTML = `<tr><td colspan="6" class="text-center text-danger">Error: ${e.message}</td></tr>`;
+            }
+        }
+
+        function createRow(shift) {
+            const row = document.createElement("tr");
+            row.dataset.id = shift.id;
+            row.innerHTML = `
+                <td>${shift.shiftDate}</td>
+                <td>${shift.startTime} - ${shift.endTime}</td>
+                <td>${shift.requiredCount}</td>
+                <td>${shift.availableCount}</td>
+                <td><button class="edit-btn btn btn-sm btn-outline-primary">Edit</button></td>
+                <td><button class="delete-btn btn btn-sm btn-outline-danger">Delete</button></td>
+            `;
+            attachEvents(row);
+            return row;
+        }
+
+        function attachEvents(row) {
+            row.querySelector(".edit-btn").addEventListener("click", () => toggleEdit(row));
+            row.querySelector(".delete-btn").addEventListener("click", () => confirmDelete(row));
+        }
+
+        // ✅ تأكيد الحذف باستخدام SweetAlert
+        function confirmDelete(row) {
+            Swal.fire({
+                title: "Are you sure?",
+                text: "This shift will be deleted permanently.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#e74818",
+                cancelButtonColor: "#6c757d",
+                confirmButtonText: "Yes, delete it!"
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    const id = row.dataset.id;
+                    try {
+                        const res = await fetch(`/Admin/DeleteShift/${id}`, { method: "DELETE" });
+                        if (res.ok) {
+                            row.remove();
+                            Swal.fire("Deleted!", "Shift has been deleted.", "success");
+                        } else {
+                            Swal.fire("Error", "Failed to delete shift.", "error");
+                        }
+                    } catch (e) {
+                        Swal.fire("Error", e.message, "error");
+                    }
+                }
+            });
+        }
+
+        function toggleEdit(row) {
+            const btn = row.querySelector(".edit-btn");
+            if (btn.innerText === "Edit") {
+                startEdit(row, btn);
+            } else {
+                saveEdit(row, btn);
+            }
+        }
+
+        function startEdit(row, btn) {
+            btn.innerText = "Save";
+            const cells = row.cells;
+            const [from, to] = cells[1].innerText.split(" - ");
+            cells[0].innerHTML = `<input type="date" value="${cells[0].innerText}" class="form-control form-control-sm">`;
+            cells[1].innerHTML = `
+                <input type="time" class="from-time form-control form-control-sm" value="${from}">
+                <span class="mx-1">-</span>
+                <input type="time" class="to-time form-control form-control-sm" value="${to}">
+            `;
+            cells[2].innerHTML = `<input type="number" value="${cells[2].innerText}" class="form-control form-control-sm">`;
+            cells[3].innerHTML = `<input type="number" value="${cells[3].innerText}" class="form-control form-control-sm">`;
+        }
+
+        async function saveEdit(row, btn) {
+            const id = row.dataset.id;
+            const date = row.cells[0].querySelector("input").value;
+            const from = row.cells[1].querySelector(".from-time").value;
+            const to = row.cells[1].querySelector(".to-time").value;
+            const needed = parseInt(row.cells[2].querySelector("input").value) || 0;
+            const booked = parseInt(row.cells[3].querySelector("input").value) || 0;
+
+            if (!date || !from || !to) {
+                Swal.fire("Missing Data", "Please fill all required fields.", "warning");
+                return;
+            }
+
+            try {
+                const res = await fetch(`/Admin/UpdateShift/${id}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        companyId: companyId,
+                        shiftDate: date,
+                        startTime: from,
+                        endTime: to,
+                        requiredCount: needed,
+                        availableCount: booked
+                    })
+                });
+
+                if (res.ok) {
+                    row.cells[0].innerText = date;
+                    row.cells[1].innerText = `${from} - ${to}`;
+                    row.cells[2].innerText = needed;
+                    row.cells[3].innerText = booked;
+                    btn.innerText = "Edit";
+                    Swal.fire("Saved!", "Shift updated successfully.", "success");
+                } else {
+                    Swal.fire("Error", "Failed to save changes.", "error");
+                }
+            } catch (e) {
+                Swal.fire("Error", e.message, "error");
+            }
+        }
+
+        // ✅ إضافة صف جديد
+        addRowBtn.addEventListener("click", () => {
+            const newRow = document.createElement("tr");
+            newRow.innerHTML = `
+                <td><input type="date" class="form-control form-control-sm"></td>
+                <td>
+                    <input type="time" class="from-time form-control form-control-sm">
+                    <span class="mx-1">-</span>
+                    <input type="time" class="to-time form-control form-control-sm">
+                </td>
+                <td><input type="number" min="0" class="form-control form-control-sm"></td>
+                <td><input type="number" min="0" class="form-control form-control-sm"></td>
+                <td><button class="save-btn btn btn-sm btn-success">Save</button></td>
+                <td><button class="delete-btn btn btn-sm btn-outline-danger">Delete</button></td>
+            `;
+            tableBody.prepend(newRow);
+
+            newRow.querySelector(".save-btn").addEventListener("click", async () => {
+                const date = newRow.querySelector("input[type='date']").value;
+                const from = newRow.querySelector(".from-time").value;
+                const to = newRow.querySelector(".to-time").value;
+                const needed = parseInt(newRow.querySelectorAll("input[type='number']")[0].value) || 0;
+                const booked = parseInt(newRow.querySelectorAll("input[type='number']")[1].value) || 0;
+
+                if (!date || !from || !to) {
+                    Swal.fire("Missing Data", "Please fill all fields before saving.", "warning");
+                    return;
+                }
+
+                try {
+                    const res = await fetch("/Admin/AddShift", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            companyId,
+                            shiftDate: date,
+                            startTime: from,
+                            endTime: to,
+                            requiredCount: needed,
+                            availableCount: booked
+                        })
+                    });
+
+                    if (res.ok) {
+                        const data = await res.json();
+                        newRow.dataset.id = data.id;
+                        newRow.innerHTML = `
+                            <td>${date}</td>
+                            <td>${from} - ${to}</td>
+                            <td>${needed}</td>
+                            <td>${booked}</td>
+                            <td><button class="edit-btn btn btn-sm btn-outline-primary">Edit</button></td>
+                            <td><button class="delete-btn btn btn-sm btn-outline-danger">Delete</button></td>
+                        `;
+                        attachEvents(newRow);
+                        Swal.fire("Added!", "New shift added successfully.", "success");
+                    } else {
+                        Swal.fire("Error", "Failed to add shift.", "error");
+                        newRow.remove();
+                    }
+                } catch (e) {
+                    Swal.fire("Error", e.message, "error");
+                    newRow.remove();
+                }
+            });
+
+            newRow.querySelector(".delete-btn").addEventListener("click", () => {
+                Swal.fire({
+                    title: "Discard new shift?",
+                    text: "This unsaved shift will be removed.",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "Yes, discard",
+                    cancelButtonText: "Cancel"
+                }).then(result => {
+                    if (result.isConfirmed) newRow.remove();
+                });
+            });
+        });
+
+        // ✅ تحميل البيانات عند فتح الصفحة
+        document.addEventListener("DOMContentLoaded", loadShifts);
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>

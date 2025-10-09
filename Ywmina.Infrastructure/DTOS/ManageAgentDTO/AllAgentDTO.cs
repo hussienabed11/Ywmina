@@ -14,6 +14,8 @@ namespace Ywmina.Infrastructure.DTOS.ManageAgentDTO
         public string PhoneNumber { get; set; }
         public string Status { get; set; }
         public string Language { get; set; }
+        public string EnterView { get; set; }
+        public DateTime? DateMeet { get; set; }
 
     }
 }
