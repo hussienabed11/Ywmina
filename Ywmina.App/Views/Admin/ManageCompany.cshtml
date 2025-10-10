@@ -163,21 +163,40 @@
                 color: #F1F9F7;
             }
         </style>
-<script>
-    document.getElementById('searchInput').addEventListener('input', function () {
-        const term = this.value.toLowerCase().trim();
-        const rows = document.querySelectorAll('#companies-section table tbody tr');
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const searchInput = document.getElementById('searchInput');
+                const rows = document.querySelectorAll('#agents-section table tbody tr');
 
-        rows.forEach(row => {
-            const name = row.querySelector('.user-name')?.textContent.toLowerCase() || '';
-            const email = row.querySelector('.user-email')?.textContent.toLowerCase() || '';
-            const industry = row.querySelector('td.text-gray')?.textContent.toLowerCase() || '';
+                if (!searchInput || !rows.length) return;
 
-            const show = name.includes(term) || email.includes(term) || industry.includes(term);
-            row.style.display = show ? '' : 'none';
-        });
-    });
-</script>
+                searchInput.addEventListener('input', function () {
+                    const term = this.value.trim().toLowerCase();
+
+                    rows.forEach(row => {
+                        // الأعمدة القابلة للبحث: User name, Language, Phone, Meet (Date + Status)
+                        const cells = [
+                            row.cells[0], // Name + Email
+                            row.cells[1], // Language
+                            row.cells[2], // Phone
+                            row.cells[3]  // Meet (Date + EnterView)
+                        ];
+
+                        let found = false;
+                        cells.forEach(cell => {
+                            if (cell) {
+                                const text = cell.textContent.trim().toLowerCase();
+                                if (text.includes(term)) {
+                                    found = true;
+                                }
+                            }
+                        });
+
+                        row.style.display = found ? '' : 'none';
+                    });
+                });
+            });
+        </script>
         <table class="table_align_middle">
             <thead>
                 <tr>

@@ -10,8 +10,12 @@
 <!-- tables -->
 <div class="content-box">
     <!-- Search Box -->
+    <!-- Search Box -->
     <div class="search-box d-flex align-items-center justify-content-between">
-        <span class="search-text">Search</span>
+        <input type="text"
+               class="search-text"
+               placeholder="Search..."
+               style="border: none; outline: none; width: 100%; background: transparent;" />
         <span class="search-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M9.64659 10.354C8.66059 11.1793 7.39059 11.6773 6.00592 11.6773C2.87459 11.6773 0.333252 9.136 0.333252 6.00534C0.333252 2.87467 2.87459 0.333336 6.00592 0.333336C9.13592 0.333336 11.6779 2.87467 11.6779 6.00534C11.6779 7.39067 11.1799 8.66134 10.3546 9.646L13.5206 12.8127C13.6179 12.91 13.6666 13.038 13.6666 13.1667C13.6666 13.558 13.3086 13.6667 13.1666 13.6667C13.0386 13.6667 12.9106 13.618 12.8126 13.52L9.64659 10.354ZM6.00592 1.334C3.42725 1.334 1.33459 3.42734 1.33459 6.00534C1.33459 8.58334 3.42725 10.6767 6.00592 10.6767C8.58325 10.6767 10.6773 8.58334 10.6773 6.00534C10.6773 3.42734 8.58325 1.334 6.00592 1.334Z"
@@ -375,6 +379,33 @@
       });
     });
 
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.querySelector('.search-text');
+        const table = document.querySelector('.table_align_middle');
+        const rows = Array.from(table.querySelectorAll('tbody tr'));
+
+        // التأكد من وجود الجدول والصفوف
+        if (!searchInput || !table) return;
+
+        searchInput.addEventListener('input', function () {
+            const searchTerm = this.value.trim().toLowerCase();
+
+            rows.forEach(row => {
+                // استهداف الأعمدة التي تحتوي على بيانات (نستثني عمود "Actions")
+                const cells = row.querySelectorAll('td:not(:last-child)');
+                let match = false;
+
+                cells.forEach(cell => {
+                    const text = cell.textContent.trim().toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        match = true;
+                    }
+                });
+
+                row.style.display = match ? '' : 'none';
+            });
+        });
+    });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">

@@ -25,7 +25,7 @@
 
     <!-- hiringreq -->
     <div class="table-responsive section">
-        <table class="table_align_middle">
+        <table id="requestsTable" class="table_align_middle">
             <thead>
                 <tr>
                     <th>Request ID</th>
@@ -142,9 +142,41 @@
         .status-badge.status-pending {
             background-color: #6c757d;
         }
+
+        .status-badge.status-Review{
+            background-color: #DCE9FC;
+            color: #28433E;
+        }
+
 </style>
 
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.querySelector('.search-text');
+        const table = document.getElementById('requestsTable');
+        const rows = Array.from(table.querySelectorAll('tbody tr'));
 
+        searchInput.addEventListener('input', function () {
+            const searchTerm = this.value.trim().toLowerCase();
+
+            rows.forEach(row => {
+                // استهداف الأعمدة فقط (tds)، وتجنب الروابط أو الأزرار
+                const cells = row.querySelectorAll('td:not(:last-child)'); // تجاهل عمود "Assign"
+                let found = false;
+
+                cells.forEach(cell => {
+                    // استخراج النص الفعلي دون عناصر HTML
+                    const cellText = cell.textContent.trim().toLowerCase();
+                    if (cellText.includes(searchTerm)) {
+                        found = true;
+                    }
+                });
+
+                row.style.display = found ? '' : 'none';
+            });
+        });
+    });
+</script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
