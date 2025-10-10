@@ -3,6 +3,8 @@
 @{
     ViewData["Title"] = "Inquiries";
     Layout = "~/Views/Shared/_AdminDashboard.cshtml";
+    ViewBag.ActivePage = "Inquiries";
+
 }
 
 <!-- tables -->
@@ -81,6 +83,30 @@
                 color: white;
                 font-weight: bold;
             }
+        /* Base style for all status badges */
+        .status-badge {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            display: inline-block;
+            text-align: center;
+            min-width: 120px;
+            color: #fff; 
+        }
+
+            /* Status: New → Green */
+            .status-badge.status-new {
+                background-color: #DCFCE7;
+                color: #34564F;
+            }
+
+            /* Status: Resolved → Blue */
+            .status-badge.status-resolved {
+                background-color: #DCEBFC; 
+                color: #2100DA;
+            }
+
 
     </style>
     <!-- contracts -->
@@ -112,9 +138,14 @@
                         <td class="text-gray">@item.PersonType</td>
                         <td class="text-gray">@item.Message</td>
                         <td class="text-gray">@item.Date</td>
-                        <td class="user-name user-status status-completed">@item.Status</td>
-                     
-                         <td>
+                        <td>
+                            <span class="status-badge
+            @(item.Status?.ToLower() == "resolved" ? "status-resolved" :
+                                            item.Status?.ToLower() == "new" ? "status-new" : "")">
+                            @item.Status
+                        </span>
+                    </td>
+                    <td>
                           
                             <button class="status-btn btn-approve">
                                 View

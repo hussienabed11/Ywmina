@@ -3,6 +3,8 @@
 @{
     ViewData["Title"] = "ManageAgent";
     Layout = "~/Views/Shared/_AdminDashboard.cshtml";
+    ViewBag.ActivePage = "Agents";
+
 }
 
 <!-- tables -->
@@ -119,6 +121,44 @@
                     color: white;
                     font-weight: bold;
                 }
+    /* Base badge style - نفس المقاسات اللي طلبتها */
+    .status-badge {
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        display: inline-block;
+        text-align: center;
+        min-width: 120px;
+        color: white;
+    }
+
+    /* الألوان حسب الحالة */
+    .status-badge.status-profile-completed {
+        background-color: #DCFCE7; 
+        color:#28433E;
+    }
+
+    .status-badge.status-interview-pending {
+        background-color: #FCF2DC; 
+        color:#B26A00;
+    }
+
+    .status-badge.status-interview-done {
+        background-color: #FCDCFB;
+        color:#C100BB;
+    }
+
+    .status-badge.status-new-coming {
+        background-color: #DCF1FC;
+        color:#003A53;
+    }
+
+    .status-badge.status-active {
+        background-color: #F9FFBC; 
+        color: #818800;
+    }
+
 
         </style>
 
@@ -177,8 +217,20 @@
                                 <span class="user-email">@item.DateMeet</span>
                             </div>
                         </td>
-                        <td class="user-name user-status status-completed">@item.Status</td>
-
+<td>
+    <span class="status-badge 
+        @(item.Status switch {
+            "ProfileCompleted" => "status-profile-completed",
+            "InterviewPending" => "status-interview-pending",
+            "InterviewDone" => "status-interview-done",
+            "NewComing" => "status-new-coming",
+            "Active" => "status-active",
+            "Rejected" => "status-rejected",
+            _ => "status-default"
+        })">
+        @item.Status
+    </span>
+</td>
                         <td>
 
                             <button type="button" class="status-btn btn-interview" onclick="openInterviewModal('@item.Id')">

@@ -3,19 +3,27 @@
 @{
     ViewData["Title"] = "Manage Company";
     Layout = "~/Views/Shared/_AdminDashboard.cshtml";
+    ViewBag.ActivePage = "Companies";
+
 }
 
 <!-- tables -->
 <div class="content-box">
     <!-- Search Box -->
-    <div class="search-box d-flex align-items-center justify-content-between">
-        <span class="search-text">Search</span>
-        <span class="search-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M9.64659 10.354C8.66059 11.1793 7.39059 11.6773 6.00592 11.6773C2.87459 11.6773 0.333252 9.136 0.333252 6.00534C0.333252 2.87467 2.87459 0.333336 6.00592 0.333336C9.13592 0.333336 11.6779 2.87467 11.6779 6.00534C11.6779 7.39067 11.1799 8.66134 10.3546 9.646L13.5206 12.8127C13.6179 12.91 13.6666 13.038 13.6666 13.1667C13.6666 13.558 13.3086 13.6667 13.1666 13.6667C13.0386 13.6667 12.9106 13.618 12.8126 13.52L9.64659 10.354ZM6.00592 1.334C3.42725 1.334 1.33459 3.42734 1.33459 6.00534C1.33459 8.58334 3.42725 10.6767 6.00592 10.6767C8.58325 10.6767 10.6773 8.58334 10.6773 6.00534C10.6773 3.42734 8.58325 1.334 6.00592 1.334Z"
-                      fill="#6F757E" />
-            </svg>
-        </span>
+    <div class="search-box d-flex align-items-center justify-content-between mb-3">
+        <div class="d-flex align-items-center position-relative" style="flex: 1; max-width: 300px;">
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search"
+                   class="form-control py-1 ps-3 pe-8"
+                   style="border: none; background: transparent; font-size: 14px; color: #6F757E; outline: none; width: 100%;" />
+            <span class="position-absolute end-0 me-2" style="pointer-events: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M9.64659 10.354C8.66059 11.1793 7.39059 11.6773 6.00592 11.6773C2.87459 11.6773 0.333252 9.136 0.333252 6.00534C0.333252 2.87467 2.87459 0.333336 6.00592 0.333336C9.13592 0.333336 11.6779 2.87467 11.6779 6.00534C11.6779 7.39067 11.1799 8.66134 10.3546 9.646L13.5206 12.8127C13.6179 12.91 13.6666 13.038 13.6666 13.1667C13.6666 13.558 13.3086 13.6667 13.1666 13.6667C13.0386 13.6667 12.9106 13.618 12.8126 13.52L9.64659 10.354ZM6.00592 1.334C3.42725 1.334 1.33459 3.42734 1.33459 6.00534C1.33459 8.58334 3.42725 10.6767 6.00592 10.6767C8.58325 10.6767 10.6773 8.58334 10.6773 6.00534C10.6773 3.42734 8.58325 1.334 6.00592 1.334Z"
+                          fill="#6F757E" />
+                </svg>
+            </span>
+        </div>
     </div>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -118,31 +126,58 @@
                     color: white;
                     font-weight: bold;
                 }
+            /* Status Badges */
+            .status-badge {
+                padding: 10px 16px;
+                border-radius: 8px;
+                font-size: 16px; 
+                font-weight: 500;
+                display: inline-block;
+                text-align: center;
+                min-width: 120px;
+            }
 
+            .status-approved {
+                background-color: #DCFCE7; /* أخضر فاتح */
+                color: #28433E;
+                margin-bottom:20px;
+            }
+
+            .status-pending {
+                background-color: #FCF2DC; /* أصفر فاتح */
+                color: #B26A00;
+            }
+
+            .status-rejected {
+                background-color: #FCDCDC; /* أحمر فاتح */
+                color: #FF0000;
+            }
+
+            .status-active {
+                background-color: #DCE9FC; /* أزرق فاتح */
+                color: #28433E;
+            }
+
+            .status-no-data {
+                background-color: #627085; /* رمادي فاتح */
+                color: #F1F9F7;
+            }
         </style>
+<script>
+    document.getElementById('searchInput').addEventListener('input', function () {
+        const term = this.value.toLowerCase().trim();
+        const rows = document.querySelectorAll('#companies-section table tbody tr');
 
-        <script>
-            const filterButtons = document.querySelectorAll('.filter-btn');
-            const cards = document.querySelectorAll('.card');
+        rows.forEach(row => {
+            const name = row.querySelector('.user-name')?.textContent.toLowerCase() || '';
+            const email = row.querySelector('.user-email')?.textContent.toLowerCase() || '';
+            const industry = row.querySelector('td.text-gray')?.textContent.toLowerCase() || '';
 
-            filterButtons.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    // غير اللون
-                    filterButtons.forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-
-                    // فلترة الداتا
-                    const filter = this.getAttribute('data-filter');
-                    cards.forEach(card => {
-                        if (filter === 'all' || card.getAttribute('data-status') === filter) {
-                            card.style.display = 'block';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                });
-            });
-        </script>
+            const show = name.includes(term) || email.includes(term) || industry.includes(term);
+            row.style.display = show ? '' : 'none';
+        });
+    });
+</script>
         <table class="table_align_middle">
             <thead>
                 <tr>
@@ -165,7 +200,16 @@
                             </div>
                         </td>
                         <td class="text-gray">@item.Industry</td>
-                        <td class="user-name user-status status-completed">@item.Status</td>
+                        <td>
+                            <span class="status-badge
+            @(item.Status == "Approved" ? "status-approved" :
+                                            item.Status == "Pending" ? "status-pending" :
+                                            item.Status == "Rejected" ? "status-rejected" :
+                                            item.Status == "Active" ? "status-active" :
+                                            "status-no-data")">
+                            @item.Status
+                        </span>
+                    </td>
 
 
                         <form asp-action="UpdateStatusComp" method="post">
