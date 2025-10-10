@@ -191,12 +191,7 @@
 
 
                         </td>
-                        <form asp-action="UpdateStatus" method="post">
-                            @Html.AntiForgeryToken()
-                            <input type="hidden" name="id" value="@item.Id" />
-                            <input type="hidden" name="actionType" value="accept" />
-
-                            <!-- زر الموافقة -->
+                        <!-- زر الموافقة -->
                         <td>
                             <button type="button" class="status-btn btn-approvee approveBtn" data-id="@item.Id">
                                 Approve
@@ -206,7 +201,8 @@
                                 </svg>
                             </button>
                         </td>
-                        <!-- البوب أب -->
+
+                        <!-- البوب أب للموافقة -->
                         <div id="approvalPopup-@item.Id" class="popup-overlay">
                             <div class="modal-content">
                                 <button type="button" class="close-btn closePopup" data-id="@item.Id">
@@ -229,24 +225,61 @@
                                     They can start receiving assignments and will appear in the active agents list.
                                 </p>
 
-                                <div class="modal-footer" style="display:flex; justify-content:end; gap:8px;">
-                                    <button type="button" class="cancel-btn cancelPopup" data-id="@item.Id">Cancel</button>
-                                    <button type="submit" class="done-btn okBtn" data-id="@item.Id">OK</button>
-                                </div>
+                                <form asp-action="UpdateStatus" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <input type="hidden" name="actionType" value="accept" />
+                                    <div class="modal-footer" style="display:flex; justify-content:end; gap:8px;">
+                                        <button type="button" class="cancel-btn cancelPopup" data-id="@item.Id">Cancel</button>
+                                        <button type="submit" class="done-btn okBtn" data-id="@item.Id">OK</button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
 
                         <!-- زر الرفض -->
                         <td>
-                            <button type="submit" name="actionType" value="reject" class="status-btn btn-reject">
+                            <button type="button" class="status-btn btn-reject rejectBtn" data-id="@item.Id">
                                 Reject
                                 <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
-                                    <path d="M5.71444 16.3333C5.71444 17.25 6.46444 18 7.3811 18H14.0478C14.9644 18 15.7144 17.25 15.7144 16.3333V6.33333H5.71444V16.3333ZM16.5478 3.83333H13.6311L12.7978 3H8.6311L7.79777 3.83333H4.8811V5.5H16.5478V3.83333Z"
-                                          fill="#F1F9F7" />
+                                    <path d="M5.71444 16.3333C5.71444 17.25 6.46444 18 7.3811 18H14.0478C14.9644 18 15.7144 17.25 15.7144 16.3333V6.33333H5.71444V16.3333ZM16.5478 3.83333H13.6311L12.7978 3H8.6311L7.79777 3.83333H4.8811V5.5H16.5478V3.83333Z" fill="#F1F9F7" />
                                 </svg>
                             </button>
                         </td>
-                        </form>
+
+                        <!-- البوب أب للرفض -->
+                        <div id="rejectPopup-@item.Id" class="popup-overlay" style="display:none;">
+                            <div class="modal-content">
+                                <button type="button" class="close-btn closeReject" data-id="@item.Id">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none">
+                                        <path d="M18 6L6 18M6 6L18 18" stroke="#717680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+
+                                <div class="modal-header">
+                                    <div class="icon-wrapperrg">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none">
+                                            <path d="M16 6V5.2C16 4.0799 16 3.51984 15.782 3.09202C15.5903 2.71569 15.2843 2.40973 14.908 2.21799C14.4802 2 13.9201 2 12.8 2H11.2C10.0799 2 9.51984 2 9.09202 2.21799C8.71569 2.40973 8.40973 2.71569 8.21799 3.09202C8 3.51984 8 4.0799 8 5.2V6M10 11.5V16.5M14 11.5V16.5M3 6H21M19 6V17.2C19 18.8802 19 19.7202 18.673 20.362C18.3854 21.3854 17.9265 22 17.362 22H9.8C8.11984 22 7.27976 22 6.63803 21.673C6.07354 21.3854 5.6146 20.9265 5.32698 20.362C5 19.7202 5 18.8802 5 17.2V6" stroke="#D92D20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                    <h3 class="reject-title">Agent Rejected</h3>
+                                </div>
+
+                                <p class="modal-body">
+                                    This agent has been rejected and will not have access to the platform. They have been notified by email.
+                                </p>
+
+                                <form asp-action="UpdateStatus" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <input type="hidden" name="actionType" value="reject" />
+                                    <div class="modal-footer" style="display:flex; justify-content:end; gap:8px;">
+                                        <button type="button" class="cancel-btn cancelReject" data-id="@item.Id">Cancel</button>
+                                        <button type="submit" class="done-btn reject-btn" data-id="@item.Id">OK</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                         <td>
                             <a asp-action="AgentDetails" asp-controller="Admin" asp-route-id="@item.Id"
                                class="status-btn btn-view">
@@ -399,10 +432,24 @@
             margin-bottom: 12px;
         }
 
+        .reject-title {
+            text-align: left;
+        }
+
         .icon-wrapper {
             border-radius: 28px;
             border: 8px solid #ECFDF3;
             background: #D1FADF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+
+        .icon-wrapperrg {
+            border-radius: 28px;
+            border: 8px solid rgba(217, 45, 32, 0.2);
+            background-color: rgba(217, 45, 32, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -438,6 +485,16 @@
                 background: #417362;
             }
 
+        .reject-btn {
+            background: #D92D20; /* لون أحمر */
+            border: 1px solid #D92D20;
+            color: #fff;
+        }
+
+            .reject-btn:hover {
+                background: #B42318; /* لون أحمر أغمق عند التحويم */
+                border-color: #B42318;
+            }
     </style>
 
     <!-- ✅ الجافاسكريبت -->
@@ -464,6 +521,34 @@
         });
     </script>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // فتح البوب أب عند الضغط على زر الرفض
+            document.querySelectorAll('.rejectBtn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const id = this.dataset.id;
+                    const popup = document.getElementById('rejectPopup-' + id);
+                    if (popup) popup.style.display = 'flex';
+                });
+            });
+
+            // إغلاق البوب أب عند الضغط على X أو Cancel
+            document.querySelectorAll('.closeReject, .cancelReject').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const id = this.dataset.id;
+                    const popup = document.getElementById('rejectPopup-' + id);
+                    if (popup) popup.style.display = 'none';
+                });
+            });
+
+            // إغلاق عند الضغط على الخلفية
+            document.addEventListener('click', function (e) {
+                if (e.target.classList.contains('popup-overlay')) {
+                    e.target.style.display = 'none';
+                }
+            });
+        });
+    </script>
 
 
 
