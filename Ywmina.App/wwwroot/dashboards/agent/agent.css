@@ -1127,7 +1127,7 @@ tbody td {
 
 /* Sections */
 .section-title {
-    color: #0F172B;
+    color: var(--foundation-green-dark-active);
     font-size: 18px;
     font-weight: 600;
     margin-bottom: 10px;
@@ -1660,4 +1660,17 @@ tbody td {
 .agent-email {
     font-size: 12px;
     color: #ffffff9d;
+}
+.profile-btn.active {
+    background-color: var(--foundation-green-dark-active);
+    color: white;
+}
+
+    .profile-btn.active svg path,
+    .profile-btn.active svg g {
+        fill: white !important;
+        stroke: white !important;
+    }
+.profile-btn {
+    text-decoration: none; /* ← دي اللي بتخلي الخط يتشال */
 }

@@ -1,6 +1,7 @@
 ﻿@{
     ViewData["Title"] = "Build Your Profile";
     Layout = "~/Views/Shared/_CompanyDashboard.cshtml";
+    ViewBag.ActivePage = "Profile"; // ← هذا السطر هو السر!
 }
 
     <!-- Main Content -->
@@ -296,7 +297,7 @@
                 }
 
         .next-btn {
-            background: var(--primary-color);
+        background: var(--foundation-green-dark-active);
             color: white;
             border: none;
             padding: 12px 32px;

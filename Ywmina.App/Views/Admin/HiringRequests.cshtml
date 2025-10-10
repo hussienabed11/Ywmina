@@ -3,6 +3,8 @@
 @{
     ViewData["Title"] = "HiringRequests";
     Layout = "~/Views/Shared/_AdminDashboard.cshtml";
+    ViewBag.ActivePage = "HiringRequests";
+
 }
 
 <!-- tables -->
@@ -49,7 +51,12 @@
                         <td class="text-gray">@item.Title</td>
                         <td class="text-gray">@item.NumAgents</td>
                         <td class="text-gray">@item.Languages</td>
-                        <td class="user-name user-status status-completed">@item.Status</td>
+                        <td>
+                            <span class="status-badge
+            @(item.Status?.ToLower() == "assigned" ? "status-assigned" : "status-pending")">
+                                @item.Status
+                            </span>
+                        </td>
                         <td>
                             <a asp-action="Requests" asp-controller="Admin" asp-route-id="@item.Id" class="status-btn btn-approvee">
                                 View Details
@@ -113,7 +120,29 @@
 
 
 </div>
+<style>
+    .status-badge {
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        display: inline-block;
+        text-align: center;
+        min-width: 120px;
+        color: white;
+    }
 
+        /* Assigned → أخضر فاتح */
+        .status-badge.status-assigned {
+            background-color: #DCFCE7;
+            color: #28433E;
+        }
+
+        /* Pending → رمادي */
+        .status-badge.status-pending {
+            background-color: #6c757d;
+        }
+</style>
 
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

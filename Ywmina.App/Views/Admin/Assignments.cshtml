@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Assignments";
     Layout = "~/Views/Shared/_AdminDashboard.cshtml";
+    ViewBag.ActivePage = "Assignments";
 }
 
 <div class="content-box">
@@ -30,7 +31,9 @@
                             </div>
                         </td>
                         <td class="text-gray">@company.Industry</td>
-                        <td class="user-name user-status status-completed">@company.Status</td>
+                        <td>
+                            <span class="status-badge">@company.Status</span>
+                        </td>
                         <td class="text-gray text-center">@company.CurrentAssignedAgents</td>
                         <td>
                             <a asp-action="Assign" asp-controller="Admin" asp-route-id="@company.Id" class="status-btn btn-approve assign-btn text-center">
@@ -95,6 +98,19 @@
 
     </div>
 </div>
+<style>
+    .status-badge {
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        display: inline-block;
+        text-align: center;
+        min-width: 120px;
+        background-color: #DCFCE7; 
+        color: #28433E;
+    }
+</style>
 <script>
 
         const allButtons = document.querySelectorAll('.profile-btn');
