@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Ywmina.App;
@@ -12,7 +13,6 @@ using Ywmina.Infrastructure.Data;
 using Ywmina.Infrastructure.Entites;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddScoped<IEmailService, EmailService>();
 
 
 // Add services to the container.
@@ -60,6 +60,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IAgentService, AgentService>();
 builder.Services.AddScoped<ICompanyService, CompanyService>();
 builder.Services.AddScoped<IGoogleMeetService, GoogleMeetService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddHttpClient(); // مهم لـ IHttpClientFactory
 
 
@@ -100,6 +101,28 @@ if (!Directory.Exists(wwwrootPath))
 
 builder.Services.AddSingleton<IFileProvider>(new PhysicalFileProvider(wwwrootPath));
 
+builder.WebHost.ConfigureKestrel(options =>
+{
+    // تحديد الحد الأقصى لعدد الاتصالات المتزامنة (Connections)
+    options.Limits.MaxConcurrentConnections = 1000;
+
+    // تحديد الحد الأقصى لعدد الطلبات المتزامنة لكل اتصال
+    options.Limits.MaxConcurrentUpgradedConnections = 1000;
+
+    // (اختياري) تحديد حجم الطلب الأقصى (مثلاً 50 ميجابايت)
+    options.Limits.MaxRequestBodySize = 50 * 1024 * 1024; // 50 MB
+});
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.AddFixedWindowLimiter("fixed", opt =>
+    {
+        opt.PermitLimit = 300; // عدد الطلبات
+        opt.Window = TimeSpan.FromMinutes(1); // في الدقيقة الواحدة
+        opt.QueueProcessingOrder = System.Threading.RateLimiting.QueueProcessingOrder.OldestFirst;
+        opt.QueueLimit = 10;
+    });
+});
 
 var app = builder.Build();
 
@@ -152,12 +175,17 @@ app.UseStaticFiles(new StaticFileOptions
         ctx.Context.Response.Headers["Accept-Ranges"] = "bytes";
     }
 });
+app.UseRateLimiter();
 
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
 
 app.Run();

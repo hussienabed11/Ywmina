@@ -16,6 +16,7 @@ namespace Ywmina.Infrastructure.DTOS.ManageAgentDTO
         public string Language { get; set; }
         public string EnterView { get; set; }
         public DateTime? DateMeet { get; set; }
+        public List<string>? CompanyName { get; set; }
 
     }
 }

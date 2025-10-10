@@ -53,10 +53,42 @@
                         <td class="text-gray">@item.Languages</td>
                         <td>
                             <span class="status-badge
-            @(item.Status?.ToLower() == "assigned" ? "status-assigned" : "status-pending")">
+        @(item.Status?.ToLower() == "pending" ? "status-pending" :
+          item.Status?.ToLower() == "review" ? "status-review" :
+          item.Status?.ToLower() == "assigned" ? "status-assigned" :
+          item.Status?.ToLower() == "closed" ? "status-closed" : "")">
                                 @item.Status
                             </span>
                         </td>
+
+                        <style>
+                            .status-badge {
+                                display: inline-block;
+                                padding: 4px 10px;
+                                border-radius: 12px;
+                                color: #fff;
+                                font-weight: 600;
+                                font-size: 0.9rem;
+                                margin-top: 5px;
+                            }
+
+                            .status-pending {
+                                background-color: #f39c12; /* أصفر */
+                            }
+
+                            .status-review {
+                                background-color: #3498db; /* أزرق */
+                            }
+
+                            .status-assigned {
+                                background-color: #27ae60; /* أخضر */
+                            }
+
+                            .status-closed {
+                                background-color: #e74c3c; /* أحمر */
+                            }
+                        </style>
+
                         <td>
                             <a asp-action="Requests" asp-controller="Admin" asp-route-id="@item.Id" class="status-btn btn-approvee">
                                 View Details

@@ -1,0 +1,661 @@
+﻿@using Ywmina.Infrastructure.Entites
+@{
+    ViewData["Title"] = "Over View";
+    Layout = "~/Views/Shared/_AdminDashboard.cshtml";
+    ViewBag.ActivePage = "OverView";
+
+}
+
+<!-- dashboard.html -->
+<section class="dashboard">
+
+    <!-- tables -->
+    <div class="content-box">
+
+        <!-- Search Box -->
+        <div class="search-box d-flex align-items-center justify-content-between mb-3">
+            <input type="text" id="searchInput" class="search-text" placeholder="Search..." />
+            <span class="search-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M9.64659 10.354C8.66059 11.1793 7.39059 11.6773 6.00592 11.6773C2.87459 11.6773 0.333252 9.136 0.333252 6.00534C0.333252 2.87467 2.87459 0.333336 6.00592 0.333336C9.13592 0.333336 11.6779 2.87467 11.6779 6.00534C11.6779 7.39067 11.1799 8.66134 10.3546 9.646L13.5206 12.8127C13.6179 12.91 13.6666 13.038 13.6666 13.1667C13.6666 13.558 13.3086 13.6667 13.1666 13.6667C13.0386 13.6667 12.9106 13.618 12.8126 13.52L9.64659 10.354ZM6.00592 1.334C3.42725 1.334 1.33459 3.42734 1.33459 6.00534C1.33459 8.58334 3.42725 10.6767 6.00592 10.6767C8.58325 10.6767 10.6773 8.58334 10.6773 6.00534C10.6773 3.42734 8.58325 1.334 6.00592 1.334Z" fill="#6F757E" />
+                </svg>
+            </span>
+        </div>
+
+        <!-- overview -->
+        <div id="overview-section" class="table-responsive section">
+
+            <!-- Cards -->
+            <section class="stat-section container my-5">
+
+                <div class="stat-wrapper d-flex flex-wrap justify-content-center gap-4">
+
+                    <!-- Card 1 -->
+                    <div class="stat-card-one d-flex justify-content-between align-items-center p-4">
+                        <div>
+                            <p class="stat-subtitle-one">Total Requests</p>
+                            <h3 class="stat-number-one">@ViewBag.TotalRequests</h3>
+                            <p class="stat-info-one">Needs Attention</p>
+                        </div>
+                        <div class="stat-icon-one">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                                <g clip-path="url(#clip0_1476_1396)">
+                                    <path d="M24.2 11.3H21.2V8.3H19.7V11.3H16.7V12.8H19.7V15.8H21.2V12.8H24.2V11.3ZM9.20001 3.8C9.94169 3.8 10.6667 4.01994 11.2834 4.43199C11.9001 4.84405 12.3807 5.42972 12.6646 6.11494C12.9484 6.80016 13.0227 7.55416 12.878 8.28159C12.7333 9.00902 12.3761 9.67721 11.8517 10.2017C11.3272 10.7261 10.659 11.0833 9.9316 11.2279C9.20417 11.3726 8.45017 11.2984 7.76495 11.0146C7.07973 10.7307 6.49406 10.2501 6.082 9.63339C5.66995 9.01671 5.45001 8.29168 5.45001 7.55C5.45001 6.55544 5.8451 5.60161 6.54836 4.89835C7.25162 4.19509 8.20545 3.8 9.20001 3.8ZM9.20001 2.3C8.16166 2.3 7.14663 2.60791 6.28327 3.18479C5.41991 3.76166 4.747 4.5816 4.34964 5.54092C3.95228 6.50023 3.84832 7.55583 4.05089 8.57423C4.25346 9.59263 4.75348 10.5281 5.4877 11.2623C6.22193 11.9965 7.15739 12.4966 8.17579 12.6991C9.19419 12.9017 10.2498 12.7977 11.2091 12.4004C12.1684 12.003 12.9884 11.3301 13.5652 10.4667C14.1421 9.60339 14.45 8.58836 14.45 7.55C14.45 6.15762 13.8969 4.82226 12.9123 3.83769C11.9278 2.85313 10.5924 2.3 9.20001 2.3ZM16.7 23.3H15.2V19.55C15.2 18.5554 14.8049 17.6016 14.1017 16.8984C13.3984 16.1951 12.4446 15.8 11.45 15.8H6.95001C5.95545 15.8 5.00162 16.1951 4.29836 16.8984C3.5951 17.6016 3.20001 18.5554 3.20001 19.55V23.3H1.70001V19.55C1.70001 18.1576 2.25314 16.8223 3.2377 15.8377C4.22227 14.8531 5.55763 14.3 6.95001 14.3H11.45C12.8424 14.3 14.1778 14.8531 15.1623 15.8377C16.1469 16.8223 16.7 18.1576 16.7 19.55V23.3Z" fill="#F1F9F7" />
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_1476_1396">
+                                        <rect width="24" height="24" fill="white" transform="translate(0.200012 0.800003)" />
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="stat-card-two d-flex justify-content-between align-items-center p-4">
+                        <div>
+                            <p class="stat-subtitle-two">Completed Requests</p>
+                            <h3 class="stat-number-two">@ViewBag.CompletedRequests</h3>
+                            <p class="stat-info-two">91.1% vs last week</p>
+                        </div>
+                        <div class="stat-icon-two">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                                <path d="M9.20001 10.8L12.458 13.244C12.6599 13.3954 12.9115 13.4649 13.1624 13.4385C13.4133 13.4122 13.645 13.292 13.811 13.102L20.2 5.8" stroke="#F1F9F7" stroke-width="2" stroke-linecap="round" />
+                                <path d="M21.2 12.8C21.2 14.6805 20.611 16.5138 19.5157 18.0424C18.4203 19.571 16.8737 20.7181 15.0929 21.3226C13.3122 21.927 11.3869 21.9585 9.58732 21.4126C7.78777 20.8667 6.20444 19.7708 5.05969 18.2788C3.91493 16.7869 3.26628 14.9738 3.20482 13.0943C3.14336 11.2148 3.67219 9.36322 4.71704 7.79967C5.76188 6.23612 7.27024 5.03913 9.03028 4.37683C10.7903 3.71452 12.7136 3.62016 14.53 4.10701" stroke="#F1F9F7" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="stat-card-three d-flex justify-content-between align-items-center p-4">
+                        <div>
+                            <p class="stat-subtitle-three">Total Companies</p>
+                            <h3 class="stat-number-three">@ViewBag.TotalCompanies</h3>
+                            <p class="stat-info-three">89.4% vs last week</p>
+                        </div>
+                        <div class="stat-icon-three">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                                <path d="M18.2001 15.8H16.2001V17.8H18.2001M18.2001 11.8H16.2001V13.8H18.2001M20.2001 19.8H12.2001V17.8H14.2001V15.8H12.2001V13.8H14.2001V11.8H12.2001V9.8H20.2001M10.2001 7.8H8.20007V5.8H10.2001M10.2001 11.8H8.20007V9.8H10.2001M10.2001 15.8H8.20007V13.8H10.2001M10.2001 19.8H8.20007V17.8H10.2001M6.20007 7.8H4.20007V5.8H6.20007M6.20007 11.8H4.20007V9.8H6.20007M6.20007 15.8H4.20007V13.8H6.20007M6.20007 19.8H4.20007V17.8H6.20007M12.2001 7.8V3.8H2.20007V21.8H22.2001V7.8H12.2001Z" fill="#F1F9F7" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="stat-card-four d-flex justify-content-between align-items-center p-4">
+                        <div>
+                            <p class="stat-subtitle-four">Assigned Agents</p>
+                            <h3 class="stat-number-four">@ViewBag.AssignedAgents</h3>
+                            <p class="stat-info-four">@ViewBag.AvailableAgents available</p>
+                        </div>
+                        <div class="stat-icon-four">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                                <path d="M16.2001 21.5V19.5C16.2001 18.4391 15.7786 17.4217 15.0285 16.6716C14.2784 15.9214 13.2609 15.5 12.2001 15.5H6.20007C5.13921 15.5 4.12179 15.9214 3.37165 16.6716C2.6215 17.4217 2.20007 18.4391 2.20007 19.5V21.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16.2001 3.62801C17.0578 3.85038 17.8175 4.35127 18.3598 5.05207C18.902 5.75287 19.1963 6.6139 19.1963 7.50001C19.1963 8.38612 18.902 9.24715 18.3598 9.94794C17.8175 10.6487 17.0578 11.1496 16.2001 11.372" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M22.2001 21.5V19.5C22.1994 18.6137 21.9044 17.7528 21.3614 17.0523C20.8184 16.3519 20.0582 15.8516 19.2001 15.63" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M9.20007 11.5C11.4092 11.5 13.2001 9.70914 13.2001 7.5C13.2001 5.29086 11.4092 3.5 9.20007 3.5C6.99093 3.5 5.20007 5.29086 5.20007 7.5C5.20007 9.70914 6.99093 11.5 9.20007 11.5Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Latest Requests -->
+            <h1 class="table_title">Latest Requests</h1>
+            <table class="table_align_middle" id="requestsTable">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Company</th>
+                        <th>Position Title</th>
+                        <th>No. of Agents</th>
+                        <th>Languages</th>
+                        <th>Status</th>
+                        <th>Assign</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var req in Model)
+                    {
+                        <tr>
+                            <td class="text-gray">@req.Code</td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <span class="user-name">@req.Name</span>
+                                    <span class="user-email">@req.Email</span>
+                                </div>
+                            </td>
+                            <td class="text-gray">@req.Title</td>
+                            <td class="text-gray">@req.NumAgents</td>
+                            <td class="text-gray">@req.Languages</td>
+                            <td>
+                                <span class="status-badge
+@(req.Status?.ToLower() == "pending" ? "status-pending" :
+  req.Status?.ToLower() == "review" ? "status-review" :
+  req.Status?.ToLower() == "assigned" ? "status-assigned" :
+  req.Status?.ToLower() == "closed" ? "status-closed" : "")">
+                                    @req.Status
+                                </span>
+                            </td>
+                            <td>
+                                <a asp-action="Requests" asp-controller="Admin" asp-route-id="@req.Id" class="status-btn btn-approvee">
+                                    View Details
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <script>
+                const searchInput = document.getElementById("searchInput");
+                const table = document.getElementById("requestsTable");
+                const rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+                searchInput.addEventListener("input", function() {
+                    const filter = searchInput.value.toLowerCase();
+
+                    for (let i = 0; i < rows.length; i++) {
+                        const code = rows[i].cells[0].innerText.toLowerCase();
+                        const name = rows[i].cells[1].innerText.toLowerCase();
+                        const title = rows[i].cells[2].innerText.toLowerCase();
+
+                        if (code.includes(filter) || name.includes(filter) || title.includes(filter)) {
+                            rows[i].style.display = "";
+                        } else {
+                            rows[i].style.display = "none";
+                        }
+                    }
+                });
+            </script>
+            <div class="footer d-flex justify-content-between align-items-center">
+                <div class="footer-left">
+                    Showing @(ViewBag.PageSize * (ViewBag.Page - 1) + Model.Count) of @ViewBag.TotalCount users
+                </div>
+
+                <div class="footer-right d-flex align-items-center gap-3">
+                    <!-- Prev -->
+                    @if (ViewBag.Page > 1)
+                    {
+                        <a asp-action="Index"
+                           asp-route-status="@ViewBag.Status"
+                           asp-route-page="@(ViewBag.Page - 1)"
+                           class="pagination-btn prev d-flex align-items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="9" height="11" viewBox="0 0 9 11" fill="none">
+                                <path d="M5.35714 1.25029C5.35714 0.973723 5.13951 0.720598 4.79129 0.589348C4.44308 0.458098 4.0212 0.47216 3.68973 0.626848L0.475446 2.12685C-0.0167411 2.35654 -0.147321 2.8206 0.180804 3.16747C0.508929 3.51435 1.17522 3.60575 1.66741 3.37607L3.21429 2.65185V9.50029H1.07143C0.478795 9.50029 0 9.83544 0 10.2503C0 10.6651 0.478795 11.0003 1.07143 11.0003H4.28571H7.5C8.09263 11.0003 8.57143 10.6651 8.57143 10.2503C8.57143 9.83544 8.09263 9.50029 7.5 9.50029H5.35714V1.25029Z" fill="white" />
+                            </svg>
+                            <span>Prev</span>
+                        </a>
+                    }
+
+                    <!-- Page numbers -->
+                    <div class="pagination-numbers d-flex gap-2">
+                        @{
+                            int totalPages = (int)Math.Ceiling((double)ViewBag.TotalCount / ViewBag.PageSize);
+                            for (int i = 1; i <= totalPages; i++)
+                            {
+                                <a asp-action="Index"
+                                   asp-route-status="@ViewBag.Status"
+                                   asp-route-page="@i"
+                                   class="page @(i == ViewBag.Page ? "active" : "")">
+                                    @i
+                                </a>
+                            }
+                        }
+                    </div>
+
+                    <!-- Next -->
+                    @if (ViewBag.Page < (int)Math.Ceiling((double)ViewBag.TotalCount / ViewBag.PageSize))
+                    {
+                        <a asp-action="Index"
+                           asp-route-status="@ViewBag.Status"
+                           asp-route-page="@(ViewBag.Page + 1)"
+                           class="pagination-btn next">
+                            <span>Next</span>
+                        </a>
+                    }
+                </div>
+            </div>
+            <br><hr>
+
+            <style>
+                .status-badge {
+                    display: inline-block;
+                    padding: 4px 10px;
+                    border-radius: 12px;
+                    color: #fff;
+                    font-weight: 600;
+                    font-size: 0.9rem;
+                    margin-top: 5px;
+                }
+
+                .status-pending {
+                    background-color: #f39c12; /* أصفر */
+                }
+
+                .status-review {
+                    background-color: #3498db; /* أزرق */
+                }
+
+                .status-assigned {
+                    background-color: #27ae60; /* أخضر */
+                }
+
+                .status-closed {
+                    background-color: #e74c3c; /* أحمر */
+                }
+            </style>
+            <!-- Latest Requests -->
+            <!-- Early Access Subscribers -->
+            <h1 class="table_title">Early Access Subscribers</h1>
+            <table id="subscribersTable" class="table_align_middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Email Address</th>
+                        <th>Date Subscribed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        var subscribers = ViewBag.EarlyAccessSubscribers as List<Subscription> ?? new List<Subscription>();
+                    }
+                    @if (subscribers.Any())
+                    {
+                        foreach (var sub in subscribers)
+                        {
+                            <tr>
+                                <td class="text-gray">@sub.Id</td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span class="user-email">@sub.Email</span>
+                                    </div>
+                                </td>
+                                <td class="text-gray">@sub.SubscribedAt.ToString("dd/MM/yyyy")</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted">No subscribers yet.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                  const table = document.getElementById("subscribersTable")?.querySelector("tbody");
+                  if (!table) return;
+
+                  const rows = Array.from(table.querySelectorAll("tr"));
+                  if (rows.length === 0) return;
+
+                  const rowsPerPage = 5;
+                  let currentPage = 1;
+                  const totalPages = Math.ceil(rows.length / rowsPerPage);
+
+                  const paginationContainer = document.createElement("div");
+                  paginationContainer.id = "subscribersPagination";
+                  paginationContainer.classList.add("pagination-container");
+                  table.parentElement.appendChild(paginationContainer);
+
+                  function displayRows() {
+                    rows.forEach((row, index) => {
+                      row.style.display = (index >= (currentPage - 1) * rowsPerPage && index < currentPage * rowsPerPage)
+                        ? "table-row"
+                        : "none";
+                    });
+                  }
+
+                  function createButton(text, clickHandler, disabled = false) {
+                    const btn = document.createElement("button");
+                    btn.textContent = text;
+                    btn.disabled = disabled;
+                    btn.classList.add("page-btn");
+                    btn.onclick = clickHandler;
+                    return btn;
+                  }
+
+                  function updatePagination() {
+                    paginationContainer.innerHTML = "";
+
+                    // Previous
+                    paginationContainer.appendChild(
+                      createButton("‹", () => {
+                        if (currentPage > 1) {
+                          currentPage--;
+                          displayRows();
+                          updatePagination();
+                        }
+                      }, currentPage === 1)
+                    );
+
+                    // Pages
+                    for (let i = 1; i <= totalPages; i++) {
+                      const btn = createButton(i, () => {
+                        currentPage = i;
+                        displayRows();
+                        updatePagination();
+                      });
+                      if (i === currentPage) btn.classList.add("active-page");
+                      paginationContainer.appendChild(btn);
+                    }
+
+                    // Next
+                    paginationContainer.appendChild(
+                      createButton("›", () => {
+                        if (currentPage < totalPages) {
+                          currentPage++;
+                          displayRows();
+                          updatePagination();
+                        }
+                      }, currentPage === totalPages)
+                    );
+                  }
+
+                  displayRows();
+                  if (totalPages > 1) {
+                    updatePagination();
+                  }
+                });
+            </script>
+
+            <style>
+                .pagination-container {
+                    margin-top: 20px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 8px;
+                }
+
+                .page-btn {
+                    width: 38px;
+                    height: 38px;
+                    border-radius: 50%;
+                    border: 1px solid #ccc;
+                    background: #f8f9fa;
+                    color: #333;
+                    font-weight: 500;
+                    cursor: pointer;
+                    transition: all 0.2s ease-in-out;
+                }
+
+                    .page-btn:hover {
+                        background: #27ae60;
+                        color: white;
+                        border-color: #27ae60;
+                    }
+
+                    .page-btn.active-page {
+                        background: #27ae60;
+                        color: white;
+                        border-color: #27ae60;
+                        font-weight: bold;
+                    }
+
+                    .page-btn:disabled {
+                        background: #eee;
+                        color: #999;
+                        cursor: not-allowed;
+                        border-color: #ddd;
+                    }
+            </style>
+
+        </div>
+    </div>
+
+</section>
+<style>
+    /* overview */
+    .table_title {
+        color: var(--Foundation-Green-Darker, #28433E);
+        /* H5 */
+        font-family: Poppins;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+    }
+
+    .stat-section {
+        width: 100%;
+    }
+
+    .stat-card-one, .stat-card-two, .stat-card-three, .stat-card-four {
+        width: 250px;
+        border-radius: 14px;
+        color: #fff;
+    }
+
+    .stat-card-one {
+        border-radius: 14px;
+        border: 0.8px solid #FFD6A7;
+        background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD4 100%);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.10), 0 2px 4px -2px rgba(0, 0, 0, 0.10);
+        color: #CA3500;
+        /* Body Base */
+        font-family: Poppins;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+    }
+
+    .stat-card-two {
+        border-radius: 14px;
+        border: 0.8px solid #B9F8CF;
+        background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.10), 0 2px 4px -2px rgba(0, 0, 0, 0.10);
+        color: #008236;
+        /* Body Base */
+        font-family: Poppins;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+    }
+
+    .stat-card-three {
+        border-radius: 14px;
+        border: 0.8px solid #E9D4FF;
+        background: linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.10), 0 2px 4px -2px rgba(0, 0, 0, 0.10);
+        color: #8200DB;
+        /* Body Base */
+        font-family: Poppins;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+    }
+
+    .stat-card-four {
+        border-radius: 14px;
+        border: 0.8px solid #BEDBFF;
+        background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.10), 0 2px 4px -2px rgba(0, 0, 0, 0.10);
+        color: #1447E6;
+        /* Body Base */
+        font-family: Poppins;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+    }
+
+    .stat-subtitle-one,
+    .stat-subtitle-two,
+    .stat-subtitle-three,
+    .stat-subtitle-four {
+        font-size: 16px;
+        opacity: 0.9;
+    }
+
+    .stat-number-one,
+    .stat-number-two,
+    .stat-number-three,
+    .stat-number-four {
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    .stat-info-one,
+    .stat-info-two,
+    .stat-info-three,
+    .stat-info-four {
+        font-size: 14px;
+        opacity: 0.8;
+    }
+
+    .stat-icon-one {
+        border-radius: 14px;
+        background: #FF6900;
+        display: flex;
+        width: 48px;
+        height: 48px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .stat-icon-two {
+        border-radius: 14px;
+        background: #00C950;
+        display: flex;
+        width: 48px;
+        height: 48px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .stat-icon-three {
+        border-radius: 14px;
+        background: #AD46FF;
+        display: flex;
+        width: 48px;
+        height: 48px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .stat-icon-four {
+        display: flex;
+        width: 48px;
+        height: 48px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 14px;
+        background: #2B7FFF;
+    }
+</style>
+
+<script>
+
+        const allButtons = document.querySelectorAll('.profile-btn');
+
+        function showSection(id, clickedBtn) {
+          document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+          document.getElementById(id).style.display = 'block';
+
+
+          allButtons.forEach(btn => {
+            btn.classList.remove('active');
+            const svgPath = btn.querySelector('svg path');
+            if (svgPath) svgPath.setAttribute('fill', '#12A994');
+          });
+
+          clickedBtn.classList.add('active');
+
+          const activeSvgPath = clickedBtn.querySelector('svg path');
+          if (activeSvgPath) activeSvgPath.setAttribute('fill', 'white');
+
+
+          localStorage.setItem("lastSection", id);
+        }
+
+        allButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            showSection(targetId, btn);
+          });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+          const lastSection = localStorage.getItem("lastSection") || "agents-section";
+          const btn = Array.from(allButtons).find(b => b.getAttribute('data-target') === lastSection);
+          if (btn) showSection(lastSection, btn);
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+          const assignBtn = document.querySelector(".btn-approve");
+          const mainContainer = document.querySelector(".container:not(#assign_company)");
+
+          assignBtn.addEventListener("click", function () {
+
+            mainContainer.style.display = "none";
+            assignBox.style.display = "block";
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          const btn = e.target.closest(".assign-btn[data-target='assign_company']");
+          if (!btn) return;
+
+          const tr = btn.closest("tr");
+          if (!tr) return;
+
+          const nameEl = tr.querySelector(".user-name");
+          const industryEl = tr.querySelector("td.text-gray");
+
+          const name = nameEl ? nameEl.textContent.trim() : "";
+          const type = industryEl ? industryEl.textContent.trim() : "";
+          const url =
+            "assign.html?company=" +
+            encodeURIComponent(name) +
+            "&type=" +
+            encodeURIComponent(type);
+          window.location.href = url;
+        });
+
+    // Open modal with row data
+    function openModal(button) {
+      const row = button.closest("tr");
+
+      const name = row.querySelector(".user-name").innerText;
+      const email = row.querySelector(".user-email").innerText;
+      const phone = row.children[1].innerText;
+      const role = row.children[2].innerText;
+      const message = row.children[3].innerText;
+
+      document.getElementById("modalName").innerText = name;
+      document.getElementById("modalEmail").innerText = email;
+      document.getElementById("modalPhone").innerText = phone;
+      document.getElementById("modalRole").innerText = role;
+      document.getElementById("modalMessage").innerText = message;
+
+      document.getElementById("contactModal").style.display = "flex";
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById("contactModal").style.display = "none";
+    }
+
+    // Attach events to all "View" buttons
+    document.querySelectorAll(".btn-approve").forEach(btn => {
+      btn.addEventListener("click", function() {
+        openModal(this);
+      });
+    });
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+

@@ -11,5 +11,6 @@ namespace Ywmina.Infrastructure.Entites
     {
         [EmailAddress(ErrorMessage = "Invalid email address format.")]
         public string Email { get; set; }
+        public DateTime SubscribedAt { get; set; } = DateTime.UtcNow;
     }
 }

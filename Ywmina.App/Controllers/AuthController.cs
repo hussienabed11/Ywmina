@@ -82,74 +82,48 @@ namespace Ywmina.App.Controllers
             }
 
             var email = info.Principal.FindFirstValue(ClaimTypes.Email);
-            var finduser = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == email);
+            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == email);
 
-            // 👇 خد الـ Refresh Token
+            if (user == null)
+            {
+                // البريد مش موجود → منع الدخول
+                TempData["LoginError"] = "Email not registered. Please sign up first.";
+                return RedirectToAction(nameof(Login));
+            }
+
+            // حفظ الـ Refresh Token لو موجود
             var refreshToken = info.AuthenticationTokens
                 .FirstOrDefault(t => t.Name == "refresh_token")?.Value;
 
-            if (finduser != null)
+            if (!string.IsNullOrEmpty(refreshToken) && user.GoogleRefreshToken != refreshToken)
             {
-                // 👇 احفظ الـ Refresh Token لو موجود
-                if (!string.IsNullOrEmpty(refreshToken) && finduser.GoogleRefreshToken != refreshToken)
-                {
-                    finduser.GoogleRefreshToken = refreshToken;
-                 //   finduser.GoogleRefreshTokenExpiry = DateTime.UtcNow.AddYears(1);
-                    await _userManager.UpdateAsync(finduser);
-                }
+                user.GoogleRefreshToken = refreshToken;
+                await _userManager.UpdateAsync(user);
+            }
 
-                await _signInManager.SignInAsync(finduser, isPersistent: false);
+            await _signInManager.SignInAsync(user, isPersistent: false);
 
-                var roles = await _userManager.GetRolesAsync(finduser);
-                if (roles.Contains("Admin"))
-                {
-                    return RedirectToAction("Index", "Dashboard");
-                }
-                else
+            // توجيه حسب الرول
+            if (await _userManager.IsInRoleAsync(user, "Agent"))
+            {
+                return RedirectToAction("Index", "AgentProfile");
+            }
+            if (await _userManager.IsInRoleAsync(user, "Company"))
+            {
+                var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == user.Id);
+                if (company?.Status != CompanyStatus.Approved)
                 {
                     return RedirectToAction("Index", "Home");
                 }
+                return RedirectToAction("Index", "CompanyProfile");
             }
-            else
+            if (await _userManager.IsInRoleAsync(user, "Admin"))
             {
-                var fullName = info.Principal.FindFirstValue(ClaimTypes.Name);
-
-                int atIndex = email.IndexOf('@');
-                string username = email.Substring(0, atIndex);
-
-                if (email != null)
-                {
-                    var user = new AppUser
-                    {
-                        UserName = username,
-                        Email = email,
-                        FullName = fullName,
-                        EmailConfirmed = true,
-                        GoogleRefreshToken = refreshToken, // ← احفظه هنا
-                     //   GoogleRefreshTokenExpiry = refreshToken != null ? DateTime.UtcNow.AddYears(1) : (DateTime?)null
-                    };
-
-                    var createResult = await _userManager.CreateAsync(user);
-                    if (createResult.Succeeded)
-                    {
-                        var roleResult = await _userManager.AddToRoleAsync(user, "Agent");
-                        if (!roleResult.Succeeded)
-                        {
-                            foreach (var error in roleResult.Errors)
-                            {
-                                ModelState.AddModelError("", error.Description);
-                            }
-                            return View("Error");
-                        }
-
-                        await _userManager.AddLoginAsync(user, info);
-                        await _signInManager.SignInAsync(user, isPersistent: false);
-                        return RedirectToAction("Index", "Home");
-                    }
-                }
-
-                return RedirectToAction("Error");
+                return RedirectToAction("Index", "Admin");
             }
+
+            // أي حالة غير متوقعة
+            return RedirectToAction("Login");
         }
 
         [HttpPost]
@@ -215,7 +189,7 @@ namespace Ywmina.App.Controllers
             }
             if (await _userManager.IsInRoleAsync(user, "Admin"))
             {
-                return RedirectToAction("ManageAgent", "Admin");
+                return RedirectToAction("Index", "Admin");
             }
 
             // لو مش Agent يروح الهوم

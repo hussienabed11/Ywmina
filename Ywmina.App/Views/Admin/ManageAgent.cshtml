@@ -214,6 +214,9 @@
                             <div class="d-flex flex-column">
                                 <span class="user-name">@item.Name</span>
                                 <span class="user-email">@item.Email</span>
+                                <span class="user-email">
+                                 @string.Join(" , ", item.CompanyName)
+                                </span>
                             </div>
                         </td>
                         <td class="text-gray">@item.Language</td>

@@ -161,9 +161,7 @@
                     }
                     else if (User.IsInRole("Admin"))
                     {
-                        <li class="nav-item d-lg-none">
-                            <button class="btn btn-login w-100 my-2" onclick="window.location.href='/Admin/ManageAgent'">Dashboard</button>
-                        </li>
+                            <button class="btn btn-login w-100 my-2" onclick="window.location.href='/Admin/Index'">Dashboard</button>
 
                     }
                 }
@@ -566,7 +564,7 @@
         <div class="row align-items-center">
             <div class="col-lg-6 ywmina-text">
                 <h1 class="ywmina-title">@L.GetValue("ReadyToTransform")</h1>
-                <button class="ywmina-btn d-flex align-items-center gap-1 mt-4" onclick="window.location.href='meet/meet.html'">
+                <button class="ywmina-btn d-flex align-items-center gap-1 mt-4" onclick="window.location.href='Home/Meet'">
                     @L.GetValue("StartWithYwmina")
                     <span class="ywmina-arrow">
                         <img src="images/arrow-right-line.svg" alt="@L.GetValue("ArrowRight")" />
@@ -915,67 +913,154 @@
         </div>
     </div>
 </section>
-
 <!-- contact us -->
 <section id="contact" class="contact-section py-5">
     <div class="container w-100 w-md-75 w-lg-50 mt-5 mb-5">
         <h5 class="contact-title mb-3">@L.GetValue("Contact")</h5>
         <h2 class="contact-title-2 fw-bold mb-4">@L.GetValue("LetsTalk")</h2>
 
-        <form asp-action="Add" asp-controller="ContactUs" method="post" id="contactForm" novalidate>
+        <form id="contactForm" novalidate>
             <div class="row mb-4">
                 <div class="col-md-6 mb-3 mb-md-0">
-                    <input asp-for="Name" id="fullName" placeholder="@L.GetValue("FullName")" class="form-control custom-input" type="text">
-                    <small class="error-text text-danger"></small>
+                    <input name="Name" id="fullName" placeholder="Full Name" class="form-control custom-input" type="text">
+                    <small class="text-danger d-block mt-1" id="nameError"></small>
                 </div>
                 <div class="col-md-6">
-                    <input asp-for="Email" id="email" placeholder="@L.GetValue("Email")" class="form-control custom-input" type="email">
-                    <small class="error-text text-danger"></small>
+                    <input name="Email" id="email" placeholder="Email Address" class="form-control custom-input" type="email">
+                    <small class="text-danger d-block mt-1" id="emailError"></small>
                 </div>
             </div>
 
             <div class="row mb-4">
                 <div class="col-md-6 mb-3 mb-md-0">
-                    <input asp-for="Phone" id="phone" placeholder="@L.GetValue("PhoneNumber")" class="form-control custom-input" type="tel">
-                    <small class="error-text text-danger"></small>
+                    <input name="Phone" id="phone" placeholder="Phone Number" class="form-control custom-input" type="tel">
+                    <small class="text-danger d-block mt-1" id="phoneError"></small>
                 </div>
-               @*  <div class="col-md-6">
-                    <div class="date-box d-flex align-items-center">
-                        <input asp-for="Da" id="date" type="text" class="form-control custom-input" placeholder="@L.GetValue("SelectDate")"
-                               onfocus="this.type='date'"
-                               onblur="if(!this.value)this.type='text'">
-                        <i class="bi bi-calendar calendar-icon"></i>
-                    </div>
-                    <small class="error-text text-danger"></small>
-                </div> *@
             </div>
 
             <div class="mb-4">
-                <label class="form-label">@L.GetValue("Role")</label>
-                <select asp-for="PersonType" id="role" class="form-select custom-input">
-                    <option value="">@L.GetValue("Choose")</option>
-                    <option value="Company">@L.GetValue("Company")</option>
-                    <option value="Agent">@L.GetValue("Agent")</option>
+                <label class="form-label">Role</label>
+                <select name="PersonType" id="role" class="form-select custom-input">
+                    <option value="">Choose</option>
+                    <option value="Company">Company</option>
+                    <option value="Agent">Agent</option>
                 </select>
-                <small class="error-text text-danger"></small>
+                <small class="text-danger d-block mt-1" id="roleError"></small>
             </div>
 
             <div class="mb-4">
-                <textarea asp-for="Message" id="message" placeholder="@L.GetValue("WriteMessage")" rows="5" class="form-control custom-input"></textarea>
-                <small class="error-text text-danger"></small>
+                <textarea name="Message" id="message" placeholder="Write your message..." rows="5" class="form-control custom-input"></textarea>
+                <small class="text-danger d-block mt-1" id="messageError"></small>
             </div>
 
             <div class="col-12">
-                <button asp-action="Add" asp-controller="ContactUs" type="submit" class="btn w-100 custom-btn">
-                    @L.GetValue("SendMessage")
+                <button type="submit" class="btn w-100 custom-btn">
+                    Send Message
                     <i class="fas fa-paper-plane ms-2"></i>
                 </button>
             </div>
+
+            <!-- Message Area -->
+            <div id="formMessage" class="mt-3 text-center fw-bold"></div>
         </form>
     </div>
 </section>
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
 
+    const formMessage = document.getElementById("formMessage");
+    formMessage.innerHTML = "";
 
+    // عناصر الإدخال
+    const nameInput = document.getElementById("fullName");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+    const roleInput = document.getElementById("role");
+    const messageInput = document.getElementById("message");
+      
+    // أماكن الأخطاء
+    const nameError = nameInput.nextElementSibling;
+    const emailError = emailInput.nextElementSibling;
+    const phoneError = phoneInput.nextElementSibling;
+    const roleError = roleInput.nextElementSibling;
+    const messageError = messageInput.nextElementSibling;
+
+    // تصفير الأخطاء
+    [nameError, emailError, phoneError, roleError, messageError].forEach(el => el.innerText = "");
+
+    let isValid = true;
+
+    if (!nameInput.value.trim()) {
+        nameError.innerText = "Please enter your full name.";
+        isValid = false;
+    }
+
+    const emailRegex = /^[^@@\s]+@@[^@@\s]+\.[^@@\s]+$/;
+    if (!emailInput.value.trim()) {
+        emailError.innerText = "Please enter your email address.";
+        isValid = false;
+    } else if (!emailRegex.test(emailInput.value)) {
+        emailError.innerText = "Please enter a valid email address.";
+        isValid = false;
+    }
+
+    if (!phoneInput.value.trim()) {
+        phoneError.innerText = "Please enter your phone number.";
+        isValid = false;
+    }
+
+    if (!roleInput.value) {
+        roleError.innerText = "Please select your role.";
+        isValid = false;
+    }
+
+    if (!messageInput.value.trim()) {
+        messageError.innerText = "Please write your message.";
+        isValid = false;
+    }
+
+    if (!isValid) return;
+
+    const data = {
+        Name: nameInput.value.trim(),
+        Email: emailInput.value.trim(),
+        Phone: phoneInput.value.trim(),
+        PersonType: roleInput.value,
+        Message: messageInput.value.trim()
+    };
+
+    try {
+        const response = await fetch('/ContactUs/Add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            formMessage.innerHTML = `<span class="text-success"> Your message has been sent successfully! We’ll contact you soon.</span>`;
+            document.getElementById("contactForm").reset();
+        } 
+        else if (result.errors) {
+            for (const key in result.errors) {
+                const fieldError = result.errors[key][0];
+                if (key === "Name") nameError.innerText = fieldError;
+                if (key === "Email") emailError.innerText = fieldError;
+                if (key === "Phone") phoneError.innerText = fieldError;
+                if (key === "PersonType") roleError.innerText = fieldError;
+                if (key === "Message") messageError.innerText = fieldError;
+            }
+        }
+        else {
+            formMessage.innerHTML = `<span class="text-danger">Something went wrong while sending your message.</span>`;
+        }
+    } catch (error) {
+        formMessage.innerHTML = `<span class="text-danger">A server error occurred. Please try again later.</span>`;
+    }
+});
+</script>
 <!-- Frequently Asked Questions -->
 <section class="faq-section py-5">
     <div class="container">
@@ -1051,9 +1136,48 @@
             @L.GetValue("EarlyAccessDescription")
         </p>
 
-        <form class="early-access-form">
-            <input type="email" placeholder="@L.GetValue("EnterYourEmailAddress")" required />
+        <form id="earlyAccessForm" class="early-access-form">
+            <input type="email" id="subscriptionEmail" placeholder="@L.GetValue("EnterYourEmailAddress")" required />
             <button type="submit">@L.GetValue("JoinEarlyAccess")</button>
         </form>
+        <div id="subscriptionMessage" style="margin-top:10px;font-weight:600;"></div>
     </div>
 </section>
+
+<script>
+    document.getElementById("earlyAccessForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById("subscriptionEmail").value.trim();
+        const messageDiv = document.getElementById("subscriptionMessage");
+        messageDiv.textContent = "";
+
+        if(!email) {
+            messageDiv.textContent = "Please enter your email.";
+            messageDiv.style.color = "#dc3545"; // أحمر للخطأ
+            return;
+        }
+
+        try {
+            const response = await fetch('/Home/AddSubscription', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email })
+            });
+
+            const data = await response.json();
+
+            if(data.success) {
+                messageDiv.textContent = data.message;
+                messageDiv.style.color = "#198754"; // اللون اللي عايزه
+                document.getElementById("subscriptionEmail").value = "";
+            } else {
+                messageDiv.textContent = data.message || "Something went wrong.";
+                messageDiv.style.color = "#dc3545";
+            }
+        } catch(err) {
+            messageDiv.textContent = "Something went wrong. Please try again.";
+            messageDiv.style.color = "#dc3545";
+        }
+    });
+</script>

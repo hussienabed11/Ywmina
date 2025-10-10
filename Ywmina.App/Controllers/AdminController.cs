@@ -30,7 +30,7 @@ using Org.BouncyCastle.Utilities;
 
 namespace Ywmina.App.Controllers
 {
-    //  [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin")]
     //  [Route("admin/agents")]
     public class AdminController : Controller
     {
@@ -57,6 +57,79 @@ namespace Ywmina.App.Controllers
         }
 
 
+        public async Task<IActionResult> Index(string? search = null, int page = 1, int pageSize = 10)
+        {
+            if (page < 1) page = 1;
+            if (pageSize < 1) pageSize = 10;
+            if (pageSize > 100) pageSize = 100;
+
+            var query = _db.CompanyRequests
+                .Include(x => x.Company)
+                .ThenInclude(x => x.AppUser)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                search = search.Trim().ToLower();
+                query = query.Where(x =>
+                    x.Code.ToLower().Contains(search) ||
+                    x.Company.AppUser.FullName.ToLower().Contains(search) ||
+                    x.Company.AppUser.Email.ToLower().Contains(search) ||
+                    x.Title.ToLower().Contains(search));
+            }
+
+            var totalCount = await query.CountAsync();
+
+            var pagedRequests = await query
+                .OrderByDescending(x => x.CreatedAt)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(x => new AllRequestDtos
+                {
+                    Id = x.Id,
+                    Code = x.Code,
+                    Name = x.Company.AppUser.FullName,
+                    Email = x.Company.AppUser.Email,
+                    Title = x.Title,
+                    NumAgents = x.TeamSize,
+                    Languages = x.Languages,
+                    Status = x.Status.ToString(),
+                })
+                .ToListAsync();
+
+
+            var totalRequests = await _db.CompanyRequests.CountAsync();
+            var completedRequests = await _db.CompanyRequests.CountAsync(x => x.Status == RequestStatus.Assigned); // تأكد من اسم الـ enum
+            var totalCompanies = await _db.Companies.Where(x => x.Status == CompanyStatus.Approved).CountAsync();
+
+            var totalAgents = await _db.AgentProfiles.Where(x => x.Status == AgentStatus.Active).CountAsync();
+
+            var assignedAgents = await _db.CompanyAgents
+                .Select(ca => ca.AgentId)
+                .Distinct()
+                .CountAsync();
+
+            var AvailableAgents = totalAgents - assignedAgents;
+
+
+            var earlyAccessSubscribers = await _db.Subscriptions
+       .OrderByDescending(x => x.SubscribedAt)
+       .ToListAsync();
+
+            ViewBag.EarlyAccessSubscribers = earlyAccessSubscribers;
+
+            ViewBag.TotalCount = totalCount;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+            ViewBag.TotalRequests = totalRequests;
+            ViewBag.CompletedRequests = completedRequests;
+            ViewBag.TotalCompanies = totalCompanies;
+            ViewBag.AssignedAgents = assignedAgents;
+            ViewBag.AvailableAgents = AvailableAgents;
+            ViewBag.SearchTerm = search;
+
+            return View(pagedRequests);
+        }
 
         private async Task<string> GetAccessTokenAsync()
         {
@@ -380,11 +453,12 @@ namespace Ywmina.App.Controllers
         public async Task<IActionResult> Inquiries(int page = 1, int pageSize = 10)
         {
             var inquiries = await _db.Contacts.
-                Select(x=> new AllContactUsDTo
+                OrderByDescending(x => x.CreatedAt).
+                Select(x => new AllContactUsDTo
                 {
                     Id = x.Id,
                     Name = x.Name,
-                    Phone=x.PhoneNumber,
+                    Phone = x.PhoneNumber,
                     Email = x.Email,
                     Message = x.Message,
                     Date = x.CreatedAt,
@@ -404,7 +478,7 @@ namespace Ywmina.App.Controllers
             ViewBag.TotalCount = totalCount;
             ViewBag.Page = page;
             ViewBag.PageSize = pageSize;
-         //   ViewBag.Status = status;
+            //   ViewBag.Status = status;
 
 
             return View(pagedAgents);
@@ -418,7 +492,7 @@ namespace Ywmina.App.Controllers
 
             if (actionType == "resolved")
                 us.Status = ContactStatus.Resolved;
-         
+
             _db.Contacts.Update(us);
             await _db.SaveChangesAsync();
 
@@ -428,7 +502,7 @@ namespace Ywmina.App.Controllers
         public async Task<IActionResult> Assignments(int page = 1, int pageSize = 10)
         {
             var comp = await _companyService.GetAllActiveCompAsync();
-            
+
             // حساب العدد الكلي
             var totalCount = comp.Count;
 
@@ -562,19 +636,19 @@ namespace Ywmina.App.Controllers
 
         public async Task<IActionResult> HiringRequests(int page = 1, int pageSize = 10)
         {
-            var allRequests =await _db.CompanyRequests.OrderByDescending(x=>x.CreatedAt)
-                .Include(x=>x.Company)
-                .ThenInclude(x=>x.AppUser)
+            var allRequests = await _db.CompanyRequests.OrderByDescending(x => x.CreatedAt)
+                .Include(x => x.Company)
+                .ThenInclude(x => x.AppUser)
                 .Select(x => new AllRequestDtos
                 {
-                  Id = x.Id,
-                  Code = x.Code,
-                  Name =x.Company.AppUser.FullName,
-                  Email = x.Company.AppUser.Email,
-                  Title = x.Title,
-                  NumAgents = x.TeamSize,
-                  Languages = x.Languages,
-                  Status =x.Status.ToString(),
+                    Id = x.Id,
+                    Code = x.Code,
+                    Name = x.Company.AppUser.FullName,
+                    Email = x.Company.AppUser.Email,
+                    Title = x.Title,
+                    NumAgents = x.TeamSize,
+                    Languages = x.Languages,
+                    Status = x.Status.ToString(),
                 }).ToListAsync();
 
             // حساب العدد الكلي

@@ -12,6 +12,7 @@ using Microsoft.Extensions.Localization;
 using Ywmina.Infrastructure.Data;
 using Ywmina.Infrastructure.DTOS;
 using Ywmina.Infrastructure.Entites;
+using Ywmina.Core.Interface;
 
 namespace Ywmina.App.Controllers
 {
@@ -21,13 +22,15 @@ namespace Ywmina.App.Controllers
         private readonly IMapper _mapper;
         private readonly AppDbContext _db;
         private readonly UserManager<AppUser> _userManager;
+        private readonly IEmailService _emailService;
 
-        public HomeController(ILogger<HomeController> logger, IMapper mapper, AppDbContext db, UserManager<AppUser> userManager)
+        public HomeController(ILogger<HomeController> logger, IMapper mapper, AppDbContext db, UserManager<AppUser> userManager, IEmailService emailService)
         {
             _logger = logger;
             _mapper = mapper;
             _db = db;
             _userManager = userManager;
+            _emailService = emailService;
         }
 
         public async Task<IActionResult> Index()
@@ -74,7 +77,7 @@ namespace Ywmina.App.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> AddSubscription(SubscriptionDto subscriptionDto)
+        public async Task<IActionResult> AddSubscription([FromBody] SubscriptionDto subscriptionDto)
         {
             if (subscriptionDto == null || string.IsNullOrEmpty(subscriptionDto.Email))
                 return BadRequest(new { success = false, message = "Email is required." });
@@ -83,8 +86,22 @@ namespace Ywmina.App.Controllers
             await _db.AddAsync(subscription);
             await _db.SaveChangesAsync();
 
+            try
+            {
+
+                var To = subscriptionDto.Email;
+                var Subject = "Welcome to Ywmina!";
+                var Body = "<h3>Thank you for joining early access!</h3><p>You'll receive all the latest updates and news from us.</p>";
+
+                await _emailService.SendEmailAsync(To, Subject, Body);
+            }
+            catch
+            {
+            }
+
             return Json(new { success = true, message = "Thank you for joining early access!" });
         }
+
 
 
         public IActionResult SetLanguage(string culture, string returnUrl = "/")

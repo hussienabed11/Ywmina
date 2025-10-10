@@ -17,7 +17,7 @@ namespace Ywmina.App.Controllers
             return View(allData);
         }
         [HttpPost]
-        public async Task<IActionResult> Add(ContactDTO dTO)
+        public async Task<IActionResult> Add([FromBody] ContactDTO dTO)
         {
             var allData = await _service.AddContact(dTO);
             return Json(new { success = true, message = allData });

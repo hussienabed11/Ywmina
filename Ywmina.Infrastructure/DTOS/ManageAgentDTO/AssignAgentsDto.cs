@@ -27,6 +27,7 @@ namespace Ywmina.Infrastructure.DTOS.ManageAgentDTO
         public int Experience { get; set; }
         public string ProfilePicture { get; set; }
         public List<string> Languages { get; set; }
+        public List<string>? Companies { get; set; }
     }
     public class AssignRequest
     {

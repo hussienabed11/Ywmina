@@ -29,6 +29,7 @@ namespace Ywmina.Core.Services
         public async Task<List<AllAgentDTO>> GetAllAsync()
         {
             return await _db.AgentProfiles.OrderByDescending(p => p.AppUser.CreatedAt)
+                .Include(x=>x.CompanyAgents).ThenInclude(ca => ca.Company)
                 .Include(p => p.AppUser)
                 .Select(p => new AllAgentDTO
                 {
@@ -40,6 +41,11 @@ namespace Ywmina.Core.Services
                     EnterView = p.MeetLink,
                     DateMeet = p.InterviewDate,
                     Status = p.Status.ToString(),
+                    CompanyName = p.CompanyAgents
+    .Where(ca => ca.AgentId == p.UserId)
+    .Select(ca => ca.Company.AppUser.FullName)
+    .ToList()
+
                 })
                 .ToListAsync();
         }

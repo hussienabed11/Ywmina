@@ -12,6 +12,7 @@ using Ywmina.Infrastructure.DTOS.ManageCompanyDTO;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 using AutoMapper;
 using System.Numerics;
+using System.ComponentModel.Design;
 
 namespace Ywmina.Core.Services
 {
@@ -60,7 +61,7 @@ namespace Ywmina.Core.Services
             var companies = await _db.Companies
                 .Where(p => p.Status == CompanyStatus.Approved)
                 .Include(p => p.AppUser)
-                .Include(p=>p.CompanyAgents)
+                .Include(p => p.CompanyAgents)
                 .OrderByDescending(p => p.AppUser.CreatedAt)
                 .Select(p => new AllCompanyDTO
                 {
@@ -143,7 +144,7 @@ namespace Ywmina.Core.Services
                 user.FullName = dto.GeneralInfo.CompanyName;
                 _db.Users.Update(user);
             }
-          
+
 
             company.Industry = dto.GeneralInfo.Industry;
             company.City = dto.GeneralInfo.City;
@@ -191,7 +192,7 @@ namespace Ywmina.Core.Services
 
             // جلب الشركة المرتبطة بالمستخدم الحالي
             var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
-            return await _db.CompanyRequests.Where(x=>x.CompanyId == company.UserId)
+            return await _db.CompanyRequests.Where(x => x.CompanyId == company.UserId)
                 .OrderByDescending(r => r.CreatedAt)
                 .ToListAsync();
         }
@@ -207,6 +208,9 @@ namespace Ywmina.Core.Services
 
             // جميع الوكلاء
             var agents = await _db.AgentProfiles
+                .Include(x => x.CompanyAgents)
+                    .ThenInclude(ca => ca.Company)
+                        .ThenInclude(c => c.AppUser)
                 .Include(a => a.AppUser)
                 .ToListAsync();
 
@@ -240,8 +244,21 @@ namespace Ywmina.Core.Services
                     Email = a.AppUser.Email,
                     Experience = a.YearsOfExperience ?? 0,
                     ProfilePicture = a.AppUser.ProfilePictureUrl,
-                    Languages = a.Languages?.Split(',').ToList() ?? new List<string>()
+                    Languages = a.Languages?.Split(',').ToList() ?? new List<string>(),
+                    Companies = a.CompanyAgents != null
+                        ? a.CompanyAgents
+                            .Where(ca =>
+                                ca.AgentId == a.UserId &&
+                                ca.Company != null &&
+                                ca.Company.AppUser != null &&
+                                ca.CompanyId != request.CompanyId // ⬅️ استبعاد الشركة الحالية
+                            )
+                            .Select(ca => ca.Company.AppUser.FullName)
+                            .ToList()
+                        : new List<string>()
                 })
+                .OrderBy(a => a.Companies.Count) // ⬅️ اللي عدد شركاتهم أقل ييجوا الأول
+                .ThenBy(a => a.FullName)
                 .ToList();
 
             // بناء الـ DTO النهائي

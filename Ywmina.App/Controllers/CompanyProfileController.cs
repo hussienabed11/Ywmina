@@ -14,7 +14,7 @@ using Ywmina.Infrastructure.DTOS;
 
 namespace Ywmina.App.Controllers
 {
-  //  [Authorize(Roles = "Company")]
+    [Authorize(Roles = "Company")]
     public class CompanyProfileController : Controller
     {
         private readonly UserManager<AppUser> _userManager;
@@ -284,7 +284,7 @@ namespace Ywmina.App.Controllers
 
 
         // Shifts
-        public async Task<IActionResult> Shifts()
+        public async Task<IActionResult> Shifts(int page = 1, int pageSize = 10)
         {
             var userId = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -293,7 +293,18 @@ namespace Ywmina.App.Controllers
                 .OrderByDescending(x => x.ShiftDate)
                 .ToListAsync();
 
-            return View(data);
+            var totalCount = data.Count;
+
+            var pagedAgents = data
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.TotalCount = totalCount;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+
+            return View(pagedAgents);
         }
 
 
