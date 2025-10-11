@@ -141,12 +141,28 @@ namespace Ywmina.App.Controllers
                 return View(dto);
             }
 
-            // ✋ تحقق من تأكيد الإيميل
-            //if (!user.EmailConfirmed)
-            //{
-            //    ModelState.AddModelError(string.Empty, "Please confirm your email before logging in.");
-            //    return View(dto);
-            //}
+            if (!user.EmailConfirmed)
+            {
+                ModelState.AddModelError(string.Empty, "Please confirm your email before logging in.");
+                var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+                var encodedToken = System.Web.HttpUtility.UrlEncode(token);
+
+                var confirmationLink = Url.Action(
+                    "ConfirmEmail",
+                    "Auth",
+                    new { userId = user.Id, token = encodedToken },
+                    Request.Scheme
+                );
+
+                var emailBody = $@"
+        <p>Hello {user.UserName},</p>
+        <p>Welcome to YWMINA! Please confirm your email by clicking below:</p>
+        <p><a href='{confirmationLink}'>Confirm My Account</a></p>
+        <p>If you didn’t register, please ignore this email.</p>";
+
+                await _emailService.SendEmailAsync(user.Email, "Confirm your YWMINA account", emailBody);
+                return View(dto);
+            }
 
             var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == user.Id);
             
