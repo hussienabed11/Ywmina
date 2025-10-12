@@ -26,18 +26,20 @@
             <!-- Cards -->
             <div class="cards-wrapper">
                 <!-- Card 1 -->
+                <!-- Card 1 -->
                 <div class="agent-card">
                     <p class="card-subtitle">Total Agents</p>
-                    <h3 class="card-number">@(Model.Count())</h3>
-                    <p class="card-info">+5 this week</p>
+                    <h3 class="card-number">@Model.Count()</h3>
+                    <p class="card-info">Total registered agents</p>
                 </div>
 
                 <!-- Card 2 -->
                 <div class="agent-card">
-                    <p class="card-subtitle">Active Now</p>
-                    <h3 class="card-number">@(Model.Count())</h3>
-                    <p class="card-info">83% utilization</p>
+                    <p class="card-subtitle">Experienced Agents</p>
+                    <h3 class="card-number">@Model.Where(x => x.Experience > 3).Count()</h3>
+                    <p class="card-info">3+ years of experience</p>
                 </div>
+
 
               @*   <!-- Card 3 -->
                 <div class="agent-card">

@@ -27,6 +27,7 @@ using System.Net.Mail;
 using System.Net;
 using System.Security.Claims;
 using Org.BouncyCastle.Utilities;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Ywmina.App.Controllers
 {
@@ -115,6 +116,31 @@ namespace Ywmina.App.Controllers
             var earlyAccessSubscribers = await _db.Subscriptions
        .OrderByDescending(x => x.SubscribedAt)
        .ToListAsync();
+
+
+
+            var today = DateTime.UtcNow;
+            var lastWeek = today.AddDays(-7);
+            var lastTwoWeeks = today.AddDays(-14);
+
+            // الشركات اللي اتعملت هذا الأسبوع
+            var thisWeekCompanies = _db.Companies.
+                Include(x=>x.AppUser)
+                .Where(c => c.AppUser.CreatedAt >= lastWeek)
+                .Count();
+
+            // الشركات اللي اتعملت الأسبوع اللي قبله
+            var previousWeekCompanies = _db.Companies.
+                 Include(x => x.AppUser)
+                .Where(c => c.AppUser.CreatedAt >= lastTwoWeeks && c.AppUser.CreatedAt < lastWeek)
+                .Count();
+
+            ViewBag.CompaniesGrowth = previousWeekCompanies == 0
+    ? 100
+    : Math.Round(((double)(thisWeekCompanies - previousWeekCompanies) / previousWeekCompanies) * 100, 1);
+
+
+
 
             ViewBag.EarlyAccessSubscribers = earlyAccessSubscribers;
 
@@ -435,18 +461,28 @@ namespace Ywmina.App.Controllers
 
             if (actionType == "accept")
                 comp.Status = CompanyStatus.Approved;
-            else if (actionType == "reject")
-                comp.Status = CompanyStatus.Rejected;
+            if (actionType == "reject")
+            {
+                comp.Status = CompanyStatus.Rejected; // غيّر الحالة
+                await _db.SaveChangesAsync();
+
+                var user = comp.AppUser;
+                if (user != null)
+                {
+                    user.SecurityStamp = Guid.NewGuid().ToString();
+                    await _userManager.UpdateAsync(user);
+                }
+
+                await _db.SaveChangesAsync();
+
+                return RedirectToAction("ManageCompany");
+            }
 
             _db.Companies.Update(comp);
             await _db.SaveChangesAsync();
 
-            return RedirectToAction("ManageCompany"); // أو رجعه لنفس الصفحة
+            return RedirectToAction("ManageCompany"); 
         }
-
-
-
-
 
         // Contact Us
 
@@ -485,18 +521,21 @@ namespace Ywmina.App.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateStatusContact(int id, string actionType)
         {
-            var us = await _db.Contacts.FindAsync(id);
-            if (us == null) return NotFound();
+            if (actionType != "resolved")
+                return BadRequest("Invalid action.");
 
-            if (actionType == "resolved")
-                us.Status = ContactStatus.Resolved;
+            var contact = await _db.Contacts.FindAsync(id); // غيّر "Contacts" لاسم جدولك
+            if (contact == null)
+                return NotFound();
 
-            _db.Contacts.Update(us);
+            contact.Status = ContactStatus.Resolved;
+            _db.Update(contact);
             await _db.SaveChangesAsync();
 
-            return RedirectToAction("Inquiries"); // أو رجعه لنفس الصفحة
+            return Json(new { success = true, message = "Status updated successfully." });
         }
 
         public async Task<IActionResult> Assignments(int page = 1, int pageSize = 10)

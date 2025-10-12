@@ -196,11 +196,11 @@
             <thead>
                 <tr>
                     <th>User name</th>
-                    <th>Language(s)</th>
-                    <th>Phone</th>
-                    <th>Meet</th>
-                    <th>Status</th>
-                    <th>Interview</th>
+                    <th class="text-center">Language(s)</th>
+@*                     <th>Phone</th>
+ *@                    <th class="text-center">Meet</th>
+                    <th class="text-center">Status</th>
+                    <th >Interview</th>
                     <th>Approve</th>
                     <th>Reject</th>
                     <th>View</th>
@@ -219,16 +219,61 @@
                                 </span>
                             </div>
                         </td>
-                        <td class="text-gray">@item.Language</td>
-                        <td class="text-gray">@item.PhoneNumber</td>
-                        <td>
+                        <td class="text-gray text-center">@item.Language</td>
+@*                         <td class="text-gray">@item.PhoneNumber</td>
+ *@                        <td>
                             <div class="d-flex flex-column">
-                                <span class="user-name">@item.EnterView</span>
-                                <span class="user-email">@item.DateMeet</span>
+                                <span class="user-name text-center">
+                                    @{
+                                        var text = item.EnterView ?? "";
+                                        if (text.Length > 8)
+                                        {
+                                            <text>
+                                                @text.Substring(0, 8)...
+                                                <a href="javascript:void(0);" class="copy-link text-primary" data-fulltext="@text">
+                                                    copy
+                                                </a>
+                                            </text>
+                                            ;
+                                        }
+                                        else
+                                        {
+                                            @text
+                                            ;
+                                        }
+                                    }
+                                </span>
+
+                                <script>
+                                    document.addEventListener('click', function (e) {
+                                        if (e.target.classList.contains('copy-link')) {
+                                            const fullText = e.target.getAttribute('data-fulltext');
+                                            navigator.clipboard.writeText(fullText).then(() => {
+
+                                                if (!e.target.querySelector('.check-icon')) {
+                                                    const checkIcon = document.createElement('span');
+                                                    checkIcon.textContent = ' ✅';
+                                                    checkIcon.classList.add('check-icon');
+                                                    checkIcon.style.marginLeft = '5px';
+                                                    e.target.appendChild(checkIcon);
+
+                                                    setTimeout(() => checkIcon.remove(), 1000);
+                                                }
+
+                                            }).catch(err => {
+                                                console.error('Copy failed:', err);
+                                            });
+                                        }
+                                    });
+                                </script>
+
+
+
+                                <span class="user-email text-center">@item.DateMeet</span>
                             </div>
                         </td>
 <td>
-    <span class="status-badge 
+                            <span class="status-badge text-center
         @(item.Status switch {
             "ProfileCompleted" => "status-profile-completed",
             "InterviewPending" => "status-interview-pending",

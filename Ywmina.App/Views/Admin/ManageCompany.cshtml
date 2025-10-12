@@ -219,13 +219,17 @@
                                 }
                         </td>
                         <td>
-                            <button type="submit" name="actionType" value="reject" class="status-btn btn-reject">
-                                Reject
-                                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
-                                    <path d="M5.71444 16.3333C5.71444 17.25 6.46444 18 7.3811 18H14.0478C14.9644 18 15.7144 17.25 15.7144 16.3333V6.33333H5.71444V16.3333ZM16.5478 3.83333H13.6311L12.7978 3H8.6311L7.79777 3.83333H4.8811V5.5H16.5478V3.83333Z"
-                                          fill="#F1F9F7" />
-                                </svg>
-                            </button>
+                            <form asp-action="UpdateStatusComp" method="post">
+                                <input type="hidden" name="companyId" value="@item.Id" />
+                                <button type="submit" name="actionType" value="reject" class="status-btn btn-reject">
+                                    Reject
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
+                                        <path d="M5.71444 16.3333C5.71444 17.25 6.46444 18 7.3811 18H14.0478C14.9644 18 15.7144 17.25 15.7144 16.3333V6.33333H5.71444V16.3333ZM16.5478 3.83333H13.6311L12.7978 3H8.6311L7.79777 3.83333H4.8811V5.5H16.5478V3.83333Z"
+                                              fill="#F1F9F7" />
+                                    </svg>
+                                </button>
+                            </form>
+
                         </td>
                         <td>
                             <a asp-action="Shifts" asp-controller="Admin"asp-route-id="@item.Id" class="status-btn btn-view">

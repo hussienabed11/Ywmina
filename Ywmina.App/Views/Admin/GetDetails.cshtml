@@ -14,10 +14,139 @@
     ViewBag.ActivePage = "Details";
 }
 
+<style>
+    .content-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
 
-<section class="dashboard">
+    .form-container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .user-img2 {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 16px;
+        border: 2px solid #e9ecef;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    /*   .form-group input,
+                    .form-group textarea,
+                    .form-group select {
+                        width: 100%;
+                        padding: 10px 12px;
+                        border: 1px solid #ced4da;
+                        border-radius: 6px;
+                        font-size: 14px;
+                        background-color: #ced4da;
+                    }
+
+                        .form-group input:focus,
+                        .form-group textarea:focus,
+                        .form-group select:focus {
+                            outline: none;
+                            border-color: #20c997;
+                            box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.15);
+                        } */
+
+    .row {
+        display: flex;
+        gap: 16px;
+    }
+
+        .row > .form-group {
+            flex: 1;
+        }
+
+    .voice-desc {
+        font-size: 13px;
+        color: #6c757d;
+        margin: 8px 0;
+    }
+
+    .upload-cv-title {
+        font-weight: 600;
+        color: #495057;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .status-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-interview {
+        background-color: #ffc107;
+        color: #212529;
+    }
+
+    .btn-approve {
+        background-color: #28a745;
+    }
+
+    .btn-reject {
+        background-color: #dc3545;
+    }
+
+    .status-btn:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+    }
+
+    .notes-textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .content {
+        margin-top:30px;
+        padding-right: 200px; /* يضيف مسافة داخلية ناحية الشمال */
+    }
+
+    input[disabled],
+    textarea[disabled],
+    select[disabled] {
+        background-color: #F2FBFA;
+        color: #555;
+        cursor: not-allowed;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 8px 10px;
+    }
+
+    textarea {
+        min-height: 100px;
+        resize: none;
+    }
+
+</style>
+
+
+
     <main class="content">
-        <div class="content-card">
+        <div class="content-card w-100">
 
             <!-- Back button -->
             <div style="display:flex; justify-content:flex-end; gap:8px; margin-bottom:8px;">
@@ -30,20 +159,15 @@
             <div class="form-container">
 
                 <!-- Profile Picture -->
-                <div class="form-group text-lg-center">
-                    <label>Profile Picture</label><br />
+
+                <div class="text-center mb-3">
                     @if (!string.IsNullOrEmpty(Model.ProfilePicture))
                     {
-                        <img src="~/uploads/@Model.ProfilePicture" alt="Profile"
-                             style="width:100px; height:100px; border-radius:50%; object-fit:cover;">
+                        <img src="~/uploads/@Model.ProfilePicture" alt="Profile" class="user-img2" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
                     }
                     else
                     {
-                        <img src="/dashboards/agent/Ellipse 4.svg"
-                             alt="Profile"
-                             class="user-img2"
-                             style="width:100px; height:100px; border-radius:50%; object-fit:cover;">
-
+                        <img src="~/dashboards/agent/Ellipse 4.svg" alt="Profile" class="user-img2" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
                     }
                 </div>
 
@@ -154,8 +278,7 @@
             </div>
         </div>
     </main>
-</section>
-
+@* 
 <style>
     .section-title {
         font-size: 1.1rem;
@@ -165,12 +288,12 @@
         border-left: 4px solid #569084;
         padding-left: 8px;
     }
-
+/* 
     .form-container {
         display: flex;
         flex-direction: column;
         gap: 12px;
-    }
+    } */
 
     .row {
         display: flex;
@@ -178,11 +301,11 @@
         flex-wrap: wrap;
     }
 
-    .form-group {
+   /*  .form-group {
         flex: 1;
         display: flex;
         flex-direction: column;
-    }
+    } */
 
     input[disabled],
     textarea[disabled],
@@ -200,7 +323,7 @@
         resize: none;
     }
 </style>
-
+ *@
 <script>
     const params = new URLSearchParams(window.location.search);
 

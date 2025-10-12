@@ -151,7 +151,13 @@
                     </td>
                     <td>
                           
-                            <button class="status-btn btn-approve">
+                           
+                            <button class="status-btn btn-approve" data-id="@item.Id"
+                                    data-name="@item.Name"
+                                    data-email="@item.Email"
+                                    data-phone="@item.Phone"
+                                    data-role="@item.PersonType"
+                                    data-message="@item.Message">
                                 View
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none">
                                     <path fill-rule="evenodd" clip-rule="evenodd"
@@ -161,7 +167,7 @@
                             </button>
                         </td>
                     </tr>
-                    <!-- Contact Details Modal -->
+                  @*   <!-- Contact Details Modal -->
                     <div id="contactModal" class="modal" style="display:none;">
                         <div class="modal-content">
                             <span class="close-btn" onclick="closeModal()">&times;</span>
@@ -201,29 +207,60 @@
                                     </div>
 
                                     <!-- Footer buttons (في العمود اليمين) -->
+                                    <!-- داخل الـ foreach، داخل المودال -->
                                     <div class="modal-footer">
-                                        <form asp-action="UpdateStatusContact" method="post">
-                                            @Html.AntiForgeryToken()
-                                            <input type="hidden" name="id" value="@item.Id" />
-                                        <button type="submit" name="actionType" value="resolved" class="btn-resolve">Mark as Resolved</button>
-                                            @{
-                                                var to = item?.Email ?? "";
-                                                var subject = Uri.EscapeDataString("Contact Us");
-                                                var body = Uri.EscapeDataString($"Hello {item?.Email ?? ""}.");
-                                                var gmailUrl = $"https://mail.google.com/mail/?view=cm&fs=1&to={Uri.EscapeDataString(to)}&su={subject}&body={body}";
-                                            }
-                                            <a href="@gmailUrl" target="_blank" rel="noopener" class="btn-reply">Reply via Gmail</a>
-                                        </form>
+                                        <button type="button" class="btn-resolve" data-id="@item.Id">Mark as Resolved</button>
+
+                                        @{
+                                            var to = item?.Email ?? "";
+                                            var subject = Uri.EscapeDataString("Contact Us");
+                                            var body = Uri.EscapeDataString($"Hello {item?.Name ?? ""},\n\nThank you for your message.");
+                                            var gmailUrl = $"https://mail.google.com/mail/?view=cm&fs=1&to={Uri.EscapeDataString(to)}&su={subject}&body={body}";
+                                        }
+                                        <a href="@gmailUrl" target="_blank" rel="noopener" class="btn-reply">Reply via Gmail</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-
+ *@
                    
                 }
-
+                <!-- Modal واحد بعد الجدول أو في نهاية الصفحة -->
+                <div id="contactModal" class="modal" style="display:none;">
+                    <div class="modal-content">
+                        <span class="close-btn" onclick="closeModal()">&times;</span>
+                        <div class="modal-body">
+                            <div class="modal-left">
+                                <h4 class="section-title">Contact Information</h4>
+                                <h2 id="modalName"></h2>
+                                <div class="info-row">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <!-- أيقونة البريد -->
+                                    </svg>
+                                    <span id="modalEmail"></span>
+                                </div>
+                                <div class="info-row">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <!-- أيقونة الهاتف -->
+                                    </svg>
+                                    <span id="modalPhone"></span>
+                                </div>
+                                <p class="role-title">Role</p>
+                                <span id="modalRole" class="role-pill"></span>
+                            </div>
+                            <div class="modal-right">
+                                <h4 class="section-title">Message Details</h4>
+                                <div class="message-box" id="modalMessage"></div>
+                                <div class="modal-footer">
+                                    <button type="button" id="resolveBtn" class="btn-resolve">Mark as Resolved</button>
+                                    <a id="replyLink" href="#" target="_blank" rel="noopener" class="btn-reply">Reply via Gmail</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </tbody>
         </table>
         <hr>
@@ -279,132 +316,122 @@
 
   
 </div>
-<script>
 
+<script>
+    // دالة فتح المودال
+    function openModal(button) {
+        const id = button.getAttribute('data-id');
+        const name = button.getAttribute('data-name');
+        const email = button.getAttribute('data-email');
+        const phone = button.getAttribute('data-phone');
+        const role = button.getAttribute('data-role');
+        const message = button.getAttribute('data-message');
+
+        document.getElementById("modalName").innerText = name;
+        document.getElementById("modalEmail").innerText = email;
+        document.getElementById("modalPhone").innerText = phone;
+        document.getElementById("modalRole").innerText = role;
+        document.getElementById("modalMessage").innerText = message;
+
+        const subject = encodeURIComponent("Contact Us");
+        const body = encodeURIComponent(`Hello ${name},\n\nThank you for your message.`);
+        document.getElementById("replyLink").href =
+            `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${subject}&body=${body}`;
+
+        document.getElementById("resolveBtn").setAttribute('data-id', id);
+        document.getElementById("contactModal").style.display = "flex";
+    }
+
+    // دالة إغلاق المودال
+    function closeModal() {
+        document.getElementById("contactModal").style.display = "none";
+    }
+
+    // ربط أزرار "View"
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll(".btn-approve").forEach(btn => {
+            btn.addEventListener("click", function () {
+                openModal(this);
+            });
+        });
+
+        // ربط زر "Mark as Resolved"
+          document.getElementById("resolveBtn").addEventListener("click", async function () {
+        const id = this.getAttribute('data-id');
+        const tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+        if (!tokenInput || !id) {
+            Swal.fire('Error!', 'Missing data.', 'error');
+            return;
+        }
+        const token = tokenInput.value;
+
+        const response = await fetch('/Admin/UpdateStatusContact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'RequestVerificationToken': token
+            },
+            body: `id=${encodeURIComponent(id)}&actionType=resolved`
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            Swal.fire('Success!', result.message, 'success').then(() => {
+                location.reload(); 
+            });
+        } else {
+            Swal.fire('Error!', result.message || 'Failed to update status.', 'error');
+        }
+    });
         const allButtons = document.querySelectorAll('.profile-btn');
 
         function showSection(id, clickedBtn) {
-          document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
-          document.getElementById(id).style.display = 'block';
+            document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
 
+            allButtons.forEach(btn => {
+                btn.classList.remove('active');
+                const svgPath = btn.querySelector('svg path');
+                if (svgPath) svgPath.setAttribute('fill', '#12A994');
+            });
 
-          allButtons.forEach(btn => {
-            btn.classList.remove('active');
-            const svgPath = btn.querySelector('svg path');
-            if (svgPath) svgPath.setAttribute('fill', '#12A994');
-          });
+            clickedBtn.classList.add('active');
+            const activeSvgPath = clickedBtn.querySelector('svg path');
+            if (activeSvgPath) activeSvgPath.setAttribute('fill', 'white');
 
-          clickedBtn.classList.add('active');
-
-          const activeSvgPath = clickedBtn.querySelector('svg path');
-          if (activeSvgPath) activeSvgPath.setAttribute('fill', 'white');
-
-
-          localStorage.setItem("lastSection", id);
+            localStorage.setItem("lastSection", id);
         }
 
         allButtons.forEach(btn => {
-          btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-target');
-            showSection(targetId, btn);
-          });
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-target');
+                showSection(targetId, btn);
+            });
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-          const lastSection = localStorage.getItem("lastSection") || "agents-section";
-          const btn = Array.from(allButtons).find(b => b.getAttribute('data-target') === lastSection);
-          if (btn) showSection(lastSection, btn);
+            const lastSection = localStorage.getItem("lastSection") || "agents-section";
+            const btn = Array.from(allButtons).find(b => b.getAttribute('data-target') === lastSection);
+            if (btn) showSection(lastSection, btn);
         });
 
-        document.addEventListener("DOMContentLoaded", function () {
-
-          const assignBtn = document.querySelector(".btn-approve");
-          const mainContainer = document.querySelector(".container:not(#assign_company)");
-
-          assignBtn.addEventListener("click", function () {
-
-            mainContainer.style.display = "none";
-            assignBox.style.display = "block";
-          });
-        });
-
-        document.addEventListener("click", function (e) {
-          const btn = e.target.closest(".assign-btn[data-target='assign_company']");
-          if (!btn) return;
-
-          const tr = btn.closest("tr");
-          if (!tr) return;
-
-          const nameEl = tr.querySelector(".user-name");
-          const industryEl = tr.querySelector("td.text-gray");
-
-          const name = nameEl ? nameEl.textContent.trim() : "";
-          const type = industryEl ? industryEl.textContent.trim() : "";
-          const url =
-            "assign.html?company=" +
-            encodeURIComponent(name) +
-            "&type=" +
-            encodeURIComponent(type);
-          window.location.href = url;
-        });
-
-    // Open modal with row data
-    function openModal(button) {
-      const row = button.closest("tr");
-
-      const name = row.querySelector(".user-name").innerText;
-      const email = row.querySelector(".user-email").innerText;
-      const phone = row.children[1].innerText;
-      const role = row.children[2].innerText;
-      const message = row.children[3].innerText;
-
-      document.getElementById("modalName").innerText = name;
-      document.getElementById("modalEmail").innerText = email;
-      document.getElementById("modalPhone").innerText = phone;
-      document.getElementById("modalRole").innerText = role;
-      document.getElementById("modalMessage").innerText = message;
-
-      document.getElementById("contactModal").style.display = "flex";
-    }
-
-    // Close modal
-    function closeModal() {
-      document.getElementById("contactModal").style.display = "none";
-    }
-
-    // Attach events to all "View" buttons
-    document.querySelectorAll(".btn-approve").forEach(btn => {
-      btn.addEventListener("click", function() {
-        openModal(this);
-      });
-    });
-
-    document.addEventListener('DOMContentLoaded', function () {
+        // البحث
         const searchInput = document.querySelector('.search-text');
         const table = document.querySelector('.table_align_middle');
-        const rows = Array.from(table.querySelectorAll('tbody tr'));
-
-        // التأكد من وجود الجدول والصفوف
-        if (!searchInput || !table) return;
-
-        searchInput.addEventListener('input', function () {
-            const searchTerm = this.value.trim().toLowerCase();
-
-            rows.forEach(row => {
-                // استهداف الأعمدة التي تحتوي على بيانات (نستثني عمود "Actions")
-                const cells = row.querySelectorAll('td:not(:last-child)');
-                let match = false;
-
-                cells.forEach(cell => {
-                    const text = cell.textContent.trim().toLowerCase();
-                    if (text.includes(searchTerm)) {
-                        match = true;
-                    }
+        if (searchInput && table) {
+            const rows = Array.from(table.querySelectorAll('tbody tr'));
+            searchInput.addEventListener('input', function () {
+                const term = this.value.trim().toLowerCase();
+                rows.forEach(row => {
+                    const cells = row.querySelectorAll('td:not(:last-child)');
+                    const match = Array.from(cells).some(cell =>
+                        cell.textContent.trim().toLowerCase().includes(term)
+                    );
+                    row.style.display = match ? '' : 'none';
                 });
-
-                row.style.display = match ? '' : 'none';
             });
-        });
+        }
     });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

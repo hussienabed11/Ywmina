@@ -71,55 +71,120 @@
                     <h5 class="company-name">@Model.CompanyName</h5>
                     <p class="company-type">@Model.Industry</p>
                 </div>
-
                 <!-- Search Bar -->
                 <div class="search-bar mb-4 d-flex align-items-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none">
-                        <path d="M17.5 18L13.8833 14.3833" stroke="#90A1B9" stroke-width="1.66667" stroke-linecap="round"
-                              stroke-linejoin="round" />
+                        <path d="M17.5 18L13.8833 14.3833" stroke="#90A1B9" stroke-width="1.66667"
+                              stroke-linecap="round" stroke-linejoin="round" />
                         <path d="M2.5 9.66667C2.5 13.3461 5.48723 16.3333 9.16667 16.3333C12.8461 16.3333 15.8333 13.3461 15.8333 9.66667C15.8333 5.98723 12.8461 3 9.16667 3C5.48723 3 2.5 5.98723 2.5 9.66667"
-                              stroke="#90A1B9" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                              stroke="#90A1B9" stroke-width="1.66667"
+                              stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
-                    <input type="text" class="form-control border-0 shadow-none p-0 search-input"
-                           placeholder="Search agents by name, Language...">
+                    <input id="agentSearch" type="text" class="form-control border-0 shadow-none p-0 search-input"
+                           placeholder="Search agents by name or language...">
                 </div>
 
                 <!-- Available Agents -->
                 <h5 class="section-title available-title">Available Agents (@Model.AvailableAgents.Count)</h5>
 
-                @foreach (var agent in Model.AvailableAgents)
-                {
-                    <div class="card available-agent-card mb-3 p-3">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div class="d-flex align-items-center">
-                                @if (!string.IsNullOrEmpty(agent.ProfilePicture))
-                                {
-                                    <img src="~/uploads/@agent.ProfilePicture" class="rounded-circle me-3" width="40" height="40" alt="Agent">
-                                }
-                                else
-                                {
-                                    <img src="/dashboards/agent/Ellipse 4.svg" alt="Default Profile" class="rounded-circle me-3" width="40" height="40" alt="Agent">
-                                }
-                                <div>
-                                    <h6 class="available-agent-name">@agent.FullName</h6>
-                                    <p class="available-agent-exp">@agent.Experience  years experience</p>
+                <div id="agentsContainer">
+                    @foreach (var agent in Model.AvailableAgents)
+                    {
+                        <div class="card available-agent-card mb-3 p-3 agent-card-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    @if (!string.IsNullOrEmpty(agent.ProfilePicture))
+                                    {
+                                        <img src="~/uploads/@agent.ProfilePicture" class="rounded-circle me-3" width="40" height="40" alt="Agent">
+                                    }
+                                    else
+                                    {
+                                        <img src="/dashboards/agent/Ellipse 4.svg" alt="Default Profile" class="rounded-circle me-3" width="40" height="40">
+                                    }
+                                    <div>
+                                        <h6 class="available-agent-name">@agent.FullName</h6>
+                                        <p class="available-agent-exp">@agent.Experience years experience</p>
+                                    </div>
                                 </div>
+                                <form asp-action="AssignAgent" method="post">
+                                    <input type="hidden" name="companyId" value="@Model.CompanyId" />
+                                    <input type="hidden" name="agentId" value="@agent.Id" />
+                                    <button type="submit" class="status-btn btn-approve assign-btn text-center">Assign</button>
+                                </form>
                             </div>
-                            <form asp-action="AssignAgent" method="post">
-                                <input type="hidden" name="companyId" value="@Model.CompanyId" />
-                                <input type="hidden" name="agentId" value="@agent.Id" />
-                                <button type="submit" class="status-btn btn-approve assign-btn text-center">Assign</button>
-                            </form>
+                            <div class="mt-2 d-flex gap-2">
+                                @foreach (var lang in agent.Languages)
+                                {
+                                    <span class="badge-lang">@lang</span>
+                                }
+                            </div>
                         </div>
-                        <div class="mt-2 d-flex gap-2">
-                            @foreach (var lang in agent.Languages)
-                            {
-                                <span class="badge-lang">@lang</span>
-                            }
-                        </div>
-                    </div>
-                }
+                    }
+                    <div id="pagination" class="d-flex justify-content-center mt-4"></div>
+
+                </div>
             </div>
+
+            <!-- Pagination -->
+
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    const agents = Array.from(document.querySelectorAll(".agent-card-item"));
+                    const searchInput = document.getElementById("agentSearch");
+                    const pagination = document.getElementById("pagination");
+
+                    let currentPage = 1;
+                    const itemsPerPage = 10;
+
+                    function renderAgents() {
+                        const searchText = searchInput.value.toLowerCase();
+                        const filteredAgents = agents.filter(agent => {
+                            const name = agent.querySelector(".available-agent-name").innerText.toLowerCase();
+                            const langs = Array.from(agent.querySelectorAll(".badge-lang")).map(l => l.innerText.toLowerCase());
+                            return name.includes(searchText) || langs.some(lang => lang.includes(searchText));
+                        });
+
+                        const totalPages = Math.ceil(filteredAgents.length / itemsPerPage);
+                        currentPage = Math.min(currentPage, totalPages || 1);
+
+                        agents.forEach(agent => agent.style.display = "none");
+
+                        const start = (currentPage - 1) * itemsPerPage;
+                        const end = start + itemsPerPage;
+                        filteredAgents.slice(start, end).forEach(agent => agent.style.display = "block");
+
+                        renderPagination(totalPages);
+                    }
+
+                    function renderPagination(totalPages) {
+                        pagination.innerHTML = "";
+
+                        if (totalPages <= 1) return;
+
+                        for (let i = 1; i <= totalPages; i++) {
+                            const btn = document.createElement("button");
+                            btn.textContent = i;
+                            btn.className = "btn btn-sm mx-1";
+                            btn.style.backgroundColor = (i === currentPage) ? "#e74818" : "#f1f1f1";
+                            btn.style.color = (i === currentPage) ? "white" : "black";
+
+                            btn.addEventListener("click", () => {
+                                currentPage = i;
+                                renderAgents();
+                            });
+
+                            pagination.appendChild(btn);
+                        }
+                    }
+
+                    searchInput.addEventListener("input", function () {
+                        currentPage = 1;
+                        renderAgents();
+                    });
+
+                    renderAgents(); // initial render
+                });
+            </script>
 
             <!-- Left Side -->
             <div class="col-lg-6 col-md-6 mb-4">
@@ -156,27 +221,6 @@
             </div>
         </div>
     </div>
-  @*   <script>
-        document.querySelectorAll('.assign-btn-ajax').forEach(btn => {
-            btn.addEventListener('click', function () {
-                const companyId = this.dataset.company;
-                const agentId = this.dataset.agent;
-
-                fetch('/Company/AssignAgentAjax', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ companyId, agentId })
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success) {
-                        location.reload(); // أو ممكن تحدث DOM من غير Reload
-                    }
-                });
-            });
-        });
-    </script> *@
-
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>

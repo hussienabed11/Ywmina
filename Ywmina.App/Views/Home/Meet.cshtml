@@ -4,7 +4,7 @@
 @inject JsonLocalizationService L
 @{
     ViewData["Title"] = L.GetValue("BookMeeting");
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
 }
 
 <!DOCTYPE html>
@@ -12,24 +12,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@L.GetValue("BookMeetingDescription")">
-    <title>@ViewData["Title"]</title>
-
+    <meta name="description" content="Hire multilingual talent faster and smarter with Ywmina. Connect with professional hiring agents specializing in German and English-speaking professionals.">
+    <title>Book Meeting</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- For Apple devices -->
-    <link rel="apple-touch-icon" sizes="180x180" href="images/Vector.png">
-
-    <!-- For multiple sizes -->
-    <link rel="icon" type="image/png" sizes="32x32" href="images/Vector.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/Vector.png">
-
-    <!-- Manifest (للـ PWA) -->
-    <link rel="manifest" href="site.webmanifest">
     <link rel="stylesheet" href="~/meet/meet.css">
-    <link rel="stylesheet" href="css/Ywmina.css">
+
 </head>
 <body>
 
@@ -100,24 +92,6 @@
                             </li>
                         }
 
-                        <li class="nav-item d-lg-none">
-                            <div class="language-dropdown">
-                                <button class="lang-btn" id="langToggleMobile">
-                                    <img src="../images/material-symbols_language.svg" alt="@L.GetValue("ChangeLanguage")" />
-                                </button>
-                                <div class="lang-menu" id="langMenuMobile">
-                                    <a class="lang-option" asp-action="SetLanguage" asp-controller="Home"
-                                       asp-route-culture="en" asp-route-returnUrl="@Context.Request.Path">
-                                        <img src="https://flagcdn.com/us.svg" alt="English" class="flag"> English (US)
-                                    </a>
-
-                                    <a class="lang-option" asp-action="SetLanguage" asp-controller="Home"
-                                       asp-route-culture="de" asp-route-returnUrl="@Context.Request.Path">
-                                        <img src="https://flagcdn.com/de.svg" alt="Deutsch" class="flag"> Deutsch
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
                     </ul>
                 </div>
 
@@ -296,6 +270,73 @@
             </div>
         </div>
     </div>
+    <!-- footer -->
+    <footer class="footer text-white">
+        <div class="container py-5">
+            <div class="row gx-lg-5 text-lg-start ">
+
+
+                <!-- Logo & About -->
+
+                <div class="col-md-4 mb-4 mb-md-0 pe-lg-5">
+                    <a href="#" class="d-flex align-items-center mb-3 text-decoration-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 35 35" fill="none">
+                            <path d="M32.6983 29.6406L26.546 14.7383C26.4324 14.4631 26.2396 14.2278 25.9921 14.0622C25.7447 13.8967 25.4536 13.8083 25.1559 13.8083C24.8582 13.8083 24.5671 13.8967 24.3197 14.0622C24.0722 14.2278 23.8794 14.4631 23.7658 14.7383L17.6135 29.6406C17.537 29.8234 17.4973 30.0194 17.4968 30.2176C17.4963 30.4157 17.535 30.6119 17.6106 30.7951C17.6862 30.9782 17.7972 31.1446 17.9373 31.2847C18.0773 31.4248 18.2437 31.5359 18.4269 31.6115C18.61 31.6871 18.8062 31.7257 19.0044 31.7253C19.2025 31.7248 19.3986 31.6852 19.5813 31.6087C19.7641 31.5322 19.9299 31.4204 20.0693 31.2796C20.2087 31.1388 20.319 30.9719 20.3937 30.7884L21.6467 27.7539H28.6651L29.9182 30.7884C30.0317 31.0637 30.2245 31.2991 30.4721 31.4647C30.7196 31.6304 31.0108 31.7188 31.3086 31.7188C31.5557 31.7186 31.799 31.6576 32.0169 31.541C32.2348 31.4245 32.4207 31.256 32.558 31.0506C32.6953 30.8451 32.7799 30.609 32.8043 30.3631C32.8286 30.1172 32.792 29.869 32.6977 29.6406H32.6983ZM22.8888 24.7461L25.1562 19.2534L27.4237 24.7461H22.8888ZM18.3094 23.4418C18.543 23.1191 18.639 22.7168 18.5764 22.3233C18.5137 21.9299 18.2974 21.5773 17.9751 21.3432C17.9614 21.3329 16.9497 20.5823 15.4807 18.969C18.1911 15.2995 19.7265 11.1248 20.3526 9.16016H22.5586C22.9575 9.16016 23.34 9.00171 23.622 8.71967C23.9041 8.43764 24.0625 8.05511 24.0625 7.65625C24.0625 7.25739 23.9041 6.87486 23.622 6.59283C23.34 6.31079 22.9575 6.15234 22.5586 6.15234H14.6289V4.78516C14.6289 4.3863 14.4705 4.00377 14.1884 3.72173C13.9064 3.4397 13.5239 3.28125 13.125 3.28125C12.7261 3.28125 12.3436 3.4397 12.0616 3.72173C11.7795 4.00377 11.6211 4.3863 11.6211 4.78516V6.15234H3.69141C3.29255 6.15234 2.91002 6.31079 2.62798 6.59283C2.34595 6.87486 2.1875 7.25739 2.1875 7.65625C2.1875 8.05511 2.34595 8.43764 2.62798 8.71967C2.91002 9.00171 3.29255 9.16016 3.69141 9.16016H17.1753C16.5245 11.0024 15.3262 13.9111 13.4982 16.5676C11.3511 13.7184 10.5533 11.8747 10.5472 11.8597C10.39 11.4964 10.0959 11.2097 9.72874 11.0619C9.36158 10.914 8.95092 10.9169 8.58584 11.0698C8.22076 11.2227 7.9307 11.5134 7.77856 11.8789C7.62642 12.2443 7.62447 12.6549 7.77314 13.0218C7.81279 13.1161 8.76777 15.3617 11.3866 18.7592C11.4495 18.8405 11.5117 18.9198 11.5739 18.9991C8.8915 22.0309 6.25967 23.9114 5.1584 24.5185C4.80822 24.7095 4.54825 25.0317 4.43569 25.4144C4.32314 25.7971 4.3672 26.2088 4.5582 26.559C4.7492 26.9092 5.07149 27.1691 5.45416 27.2817C5.83684 27.3942 6.24855 27.3502 6.59873 27.1592C6.74639 27.0785 9.921 25.321 13.5461 21.3083C15.0855 22.9544 16.1438 23.731 16.2073 23.7761C16.3673 23.8923 16.5486 23.9758 16.7408 24.0218C16.9331 24.0679 17.1326 24.0756 17.3278 24.0444C17.523 24.0133 17.7102 23.944 17.8787 23.8405C18.0471 23.737 18.1934 23.6013 18.3094 23.4411V23.4418Z" fill="#F1F9F7" />
+                        </svg>
+                        <h4 class="m-0 fw-bold text-white">Ywmina</h4>
+                    </a>
+
+                    <p class="small mb-0">
+                        Empowering companies and agents to connect, hire, and grow globally.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><a class="nav-link" href="@Url.Action("Index", "Home")">Home</a></li>
+                        <li class="mb-3"><a class="nav-link" href="@Url.Action("Index", "Home")#services">Services</a></li>
+                        <li class="mb-3"><a class="nav-link" href="@Url.Action("Index", "Home")#AgentBenefits">Agent Benefits</a></li>
+                        <li class="mb-3"><a class="nav-link" href="@Url.Action("Index", "Home")#WhatWeOffer">What We Offer</a></li>
+                        <li class="mb-3"><a class="nav-link" href="@Url.Action("Index", "Home")#OurValues">Our Values</a></li>
+                        <li class="mb-3"><a class="nav-link" href="@Url.Action("Index", "Home")#contact">Contact</a></li>
+                        <li class="mb-3"><a class="nav-link" href="@Url.Action("Policy", "Home")">Privacy & Policy</a></li>
+
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-4">Contact us</h5>
+
+                    <div class="d-flex mb-3">
+                        <img src="~/images/footer icons/mail.svg" alt="" class="me-3" style="width:20px;">
+                        <a href="https://www.ywmina.com" target="_blank" class="text-white text-decoration-none">
+                            www.Ywmina.com
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container d-flex justify-content-between align-items-center flex-wrap">
+
+                <p class="m-0 small">© Copyright 2028, All Rights Reserved by YWMINA</p>
+                <div class="media-icons d-flex align-items-center gap-3">
+                    <img src="~/images/media/Frame.svg" alt="">
+                    <img src="~/images/media/Frame (1).svg" alt="">
+                    <img src="~/images/media/Frame (2).svg" alt="">
+                    <img src="~/images/media/Frame (3).svg" alt="">
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <script src="~/main.js"></script>
 
     <!-- Scripts -->
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">

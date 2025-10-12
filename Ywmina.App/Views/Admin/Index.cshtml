@@ -56,8 +56,9 @@
                         <div>
                             <p class="stat-subtitle-two">Completed Requests</p>
                             <h3 class="stat-number-two">@ViewBag.CompletedRequests</h3>
-                            <p class="stat-info-two">91.1% vs last week</p>
+                            <p class="stat-info-two">More requests completed this week</p>
                         </div>
+
                         <div class="stat-icon-two">
                             <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
                                 <path d="M9.20001 10.8L12.458 13.244C12.6599 13.3954 12.9115 13.4649 13.1624 13.4385C13.4133 13.4122 13.645 13.292 13.811 13.102L20.2 5.8" stroke="#F1F9F7" stroke-width="2" stroke-linecap="round" />
@@ -71,7 +72,7 @@
                         <div>
                             <p class="stat-subtitle-three">Total Companies</p>
                             <h3 class="stat-number-three">@ViewBag.TotalCompanies</h3>
-                            <p class="stat-info-three">89.4% vs last week</p>
+                            <p class="stat-info-three">@ViewBag.CompaniesGrowth % vs last week</p>
                         </div>
                         <div class="stat-icon-three">
                             <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
@@ -254,6 +255,7 @@
                         <th>ID</th>
                         <th>Email Address</th>
                         <th>Date Subscribed</th>
+                        <th>Reply</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -272,6 +274,15 @@
                                     </div>
                                 </td>
                                 <td class="text-gray">@sub.SubscribedAt.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                @{
+                                    var to = sub?.Email ?? "";
+                                    var subject = Uri.EscapeDataString("Contact Us");
+                                    var body = Uri.EscapeDataString($"Hello {sub?.Email ?? ""}.");
+                                    var gmailUrl = $"https://mail.google.com/mail/?view=cm&fs=1&to={Uri.EscapeDataString(to)}&su={subject}&body={body}";
+                                }
+                                <a href="@gmailUrl" target="_blank" rel="noopener" class="btn-reply">Reply via Gmail</a>
+                                </td>
                             </tr>
                         }
                     }
