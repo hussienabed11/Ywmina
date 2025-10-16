@@ -15,4 +15,9 @@ namespace Ywmina.Infrastructure.Enum
         Active = 4,          
         Rejected = 5       
     }
+    public enum AgentJopStatus
+    {      
+        Active = 1,
+        Training = 2
+    }
 }

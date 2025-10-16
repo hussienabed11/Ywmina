@@ -23,12 +23,12 @@ namespace Ywmina.Infrastructure.Entites
 
         [MaxLength(100)]
         public string? Country { get; set; }
-        [MaxLength(500)]
+        [MaxLength(500)]  
         public string? About { get; set; }
 
 
-        public string? OwnerFullName { get; set; }
-        public string? OwnerPhone { get; set; }
+        //public string? OwnerFullName { get; set; }
+        //public string? OwnerPhone { get; set; }
 
 
 

@@ -91,7 +91,21 @@ namespace Ywmina.App.Controllers
 
                 var To = subscriptionDto.Email;
                 var Subject = "Welcome to Ywmina!";
-                var Body = "<h3>Thank you for joining early access!</h3><p>You'll receive all the latest updates and news from us.</p>";
+                var Body = $@"
+<div style='font-family: Arial, sans-serif; color: #333; line-height: 1.6; padding: 20px;'>
+    <h2 style='color: #5AE0C5; margin-bottom: 15px;'>Thank you for joining Early Access!</h2>
+    <p style='font-size: 16px; margin-bottom: 25px;'>
+        We're excited to have you on board. You'll receive all the latest updates and news from us directly in your inbox.
+    </p>
+    <p style='text-align: center;'>
+        <a href='https://ywmina.com' 
+           style='background-color:#5AE0C5; color:#fff; text-decoration:none; padding:12px 25px; border-radius:5px; font-weight:bold; display:inline-block;'>
+           Visit Our Website
+        </a>
+    </p>
+    <hr style='border:none; border-top:1px solid #eee; margin:30px 0;'/>
+    <p style='font-size:12px; color:#888; text-align:center;'>YWMINA Team</p>
+</div>";
 
                 await _emailService.SendEmailAsync(To, Subject, Body);
             }

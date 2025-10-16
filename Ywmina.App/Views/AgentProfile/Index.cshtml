@@ -5,75 +5,49 @@
 }
 
 <section class="dashboard">
-    <aside class="drawer">
-        <button class="profile-btn">
-            <span class="navigatdrawer">Profile</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M13 9V3H21V9H13ZM3 13V3H11V13H3ZM13 21V11H21V21H13ZM3 21V15H11V21H3ZM5 11H9V5H5V11ZM15 19H19V13H15V19ZM15 7H19V5H15V7ZM5 19H9V17H5V19Z"
-                      fill="#12A994" />
-            </svg>
-        </button>
-        <form asp-controller="Auth" asp-action="Logout" method="post" id="logoutForm">
-            <button type="submit" class="logout-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M19 21C19.55 21 20.0207 20.8043 20.412 20.413C20.8033 20.0217 20.9993 19.5507 21 19V5C21 4.45 20.804 3.97933 20.412 3.588C20.02 3.19667 19.5493 3.00067 19 3H12V5H19V19H12V21H19ZM8 17L9.375 15.55L6.825 13H15V11H6.825L9.375 8.45L8 7L3 12L8 17Z" fill="#FF1313" />
-                </svg>
-                <span class="logout">Logout</span>
-            </button>
-        </form>
-    </aside>
-    <script>
-        document.getElementById("logoutForm").addEventListener("submit", function () {
-            // مسح localStorage
-            localStorage.clear();
-
-            // مسح كل الكوكيز
-            document.cookie.split(";").forEach(function (c) {
-                document.cookie = c.trim().split("=")[0] +
-                                 "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/";
-            });
-        });
-              document.getElementById("logoutForm").addEventListener("submit", function () {
-            // حذف البيانات من Local Storage و Session Storage
-            localStorage.clear();
-            sessionStorage.clear();
-            console.log("✅ Local & Session Storage cleared successfully.");
-        });
-    </script>
+      
     <br />
     <main class="content">
         <div class="content-card">
-            <div class="header-section">
-                <h1 class="content-title">Build your profile</h1>
-                <p class="content-subtitle">This information will let us know more about you.</p>
-            </div>
+            @if (ViewBag.IsProfileCompleted)
+            {
+                <div class="header-section">
+                    <h1 class="content-title">Overview</h1>
+                    <p class="content-subtitle">You can edit your information anytime.</p>
+                </div>
 
-            <!-- Progress Steps -->
-            <div class="steps-wrapper">
-                <div class="steps">
-                    <div id="step1-indicator" class="step active">
-                        <div class="step-circle">
-                            <span class="step-number"></span>
+            }else{
+                <div class="header-section">
+                    <h1 class="content-title">Build your profile</h1>
+                    <p class="content-subtitle">This information will let us know more about you.</p>
+                </div>
+
+                <!-- Progress Steps -->
+                <div class="steps-wrapper">
+                    <div class="steps">
+                        <div id="step1-indicator" class="step active">
+                            <div class="step-circle">
+                                <span class="step-number"></span>
+                            </div>
+                            <p class="step-text">Personal Information</p>
                         </div>
-                        <p class="step-text">Personal Information</p>
-                    </div>
-                    <div class="step-line"></div>
-                    <div id="step2-indicator" class="step">
-                        <div class="step-circle">
-                            <span class="step-number"></span>
+                        <div class="step-line"></div>
+                        <div id="step2-indicator" class="step">
+                            <div class="step-circle">
+                                <span class="step-number"></span>
+                            </div>
+                            <p class="step-text">Professional Information</p>
                         </div>
-                        <p class="step-text">Professional Information</p>
-                    </div>
-                    <div class="step-line"></div>
-                    <div id="step3-indicator" class="step">
-                        <div class="step-circle">
-                            <span class="step-number"></span>
+                        <div class="step-line"></div>
+                        <div id="step3-indicator" class="step">
+                            <div class="step-circle">
+                                <span class="step-number"></span>
+                            </div>
+                            <p class="step-text">Additional Details</p>
                         </div>
-                        <p class="step-text">Additional Details</p>
                     </div>
                 </div>
-            </div>
-
+            }
             <!-- STEP 1 FORM -->
             <div id="step1" class="form-step active">
                 <form id="form-step1">
@@ -130,12 +104,7 @@
                         </div>
                         <div class="form-group col-md-6">
                             <label for="Nationality" class="form-label">Nationality</label>
-                            <select name="Nationality" id="Nationality" class="form-control">
-                                <option value="">Select Nationality</option>
-                                <option value="Egyptian" selected="@(ViewBag.Nationality == "Egyptian")">Egyptian</option>
-                                <option value="American" selected="@(ViewBag.Nationality == "American")">American</option>
-                                <option value="German" selected="@(ViewBag.Nationality == "German")">German</option>
-                            </select>
+                            <input name="Nationality" id="Nationality" class="form-control" placeholder="Enter your Nationality" value="@ViewBag.Nationality" />
                             <span class="text-danger field-validation" data-valmsg-for="Nationality"></span>
                         </div>
                     </div>
@@ -182,20 +151,25 @@
                                 <input name="Institution" id="Institution" class="form-control" placeholder="Enter institution" value="@ViewBag.Institution" />
                                 <span class="text-danger field-validation" data-valmsg-for="Institution"></span>
                             </div>
-                            <div class="form-group col-md-6">
+
+                                <div class="form-group col-md-6">
+                                    <label for="EndDate" class="form-label">Year of Graduation</label>
+                                    <input type="number" name="EndDate" id="EndDate"
+                                           class="form-control"
+                                           min="1950" max="@DateTime.Now.AddYears(10)"
+                                           value="@ViewBag.EndDate" />
+                                    <span class="text-danger field-validation" data-valmsg-for="EndDate"></span>
+                                </div>
+                          @*   <div class="form-group col-md-6">
                                 <label for="InstitutionUrl" class="form-label">Institution URL</label>
                                 <input name="InstitutionUrl" type="url" id="InstitutionUrl" class="form-control" placeholder="Enter institution URL" value="@ViewBag.InstitutionUrl" />
                                 <span class="text-danger field-validation" data-valmsg-for="InstitutionUrl"></span>
-                            </div>
+                            </div> *@
                         </div>
 
-                        <div class="form-row">
-                            <div class="form-group col-md-6">
-                                <label for="EndDate" class="form-label">Year of Graduation</label>
-                                <input name="EndDate" type="date" id="EndDate" class="form-control" value="@ViewBag.EndDate" />
-                                <span class="text-danger field-validation" data-valmsg-for="EndDate"></span>
-                            </div>
-                        </div>
+                      @*   <div class="form-row">
+                            
+                        </div> *@
                     </div>
 
                     <div class="form-actions">
@@ -307,7 +281,7 @@
                                 <span class="text-danger field-validation" data-valmsg-for="EmploymentType"></span>
                             </div>
                             <div class="form-group col-md-6">
-                                <label for="ExpectedSalary" class="form-label">Expected Salary / Hourly Rate</label>
+                                <label for="ExpectedSalary" class="form-label">Expected Salary / Hourly Rate ($)</label>
                                 <input name="ExpectedSalary" type="number" step="0.01" class="form-control" placeholder="Expected Salary / Hourly Rate" value="@ViewBag.ExpectedSalary" />
                                 <span class="text-danger field-validation" data-valmsg-for="ExpectedSalary"></span>
                             </div>
@@ -368,6 +342,25 @@
                                 }
                             </div>
                         </div>
+                        @if (!string.IsNullOrEmpty(ViewBag.CvFileUrl))
+                        {
+                            <div class="existing-cv mt-3 p-3 border rounded bg-light">
+                                <p class="mb-1 fw-bold">Current CV:</p>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <span>@System.IO.Path.GetFileName((string)ViewBag.CvFileUrl)</span>
+                                    <a href="@ViewBag.CvFileUrl" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        View CV
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-muted mt-2">
+                                No CV uploaded yet.
+                            </div>
+                        }
+
                     </div>
 
                     <div class="form-actions">
@@ -391,7 +384,418 @@
 </section>
 
 
+<script>
+    function showProfileImagePreview(input) {
+        const previewImg = document.querySelector('.profile-preview-img');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
 
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function showFileName(input) {
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+        if (input.files.length > 0) {
+            fileNameDisplay.style.display = 'block';
+            fileNameDisplay.innerHTML = `
+                <div class="current-file">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/>
+                    </svg>
+                    Selected file: ${input.files[0].name}
+                </div>
+            `;
+        } else {
+            fileNameDisplay.style.display = 'none';
+            fileNameDisplay.innerHTML = '';
+        }
+    }
+</script>
+
+@section Scripts {
+    <script>
+        let currentMediaRecorder = null;
+        let currentAudioChunks = [];
+        let isRecording = false;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // ✅ التحقق من وجود العناصر قبل استخدامها
+            const voiceRecordingsContainer = document.getElementById('voiceRecordingsContainer');
+            if (voiceRecordingsContainer) {
+                renderVoiceRecordings();
+            }
+
+            const languageCheckboxes = document.querySelectorAll('input[name="Language"]');
+            if (languageCheckboxes.length > 0) {
+                languageCheckboxes.forEach(checkbox => {
+                    checkbox.addEventListener('change', renderVoiceRecordings);
+                });
+            }
+        });
+
+        function renderVoiceRecordings() {
+            const container = document.getElementById('voiceRecordingsContainer');
+            if (!container) return;
+
+            const languageCheckboxes = document.querySelectorAll('input[name="Language"]:checked');
+            if (languageCheckboxes.length === 0) {
+                container.innerHTML = '<p class="text-muted">Please select at least one language</p>';
+                return;
+            }
+
+            const savedVoiceRecordsStr = "@Html.Raw(ViewBag.VoiceRecords ?? "")";
+            const recordings = {};
+
+            if (savedVoiceRecordsStr) {
+                savedVoiceRecordsStr.split(',').forEach(pair => {
+                    const [lang, file] = pair.split(':');
+                    if (lang && file) recordings[lang] = file;
+                });
+            }
+
+            container.innerHTML = '';
+
+            languageCheckboxes.forEach(checkbox => {
+                const lang = checkbox.value;
+
+                const card = document.createElement('div');
+                card.className = 'voice-card mb-4 p-3 border rounded';
+
+                let content = `
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="mb-0">${lang} Introduction</h6>
+                    </div>
+                `;
+
+                if (recordings[lang]) {
+                    const filePath = recordings[lang];
+                    content += `
+                        <audio controls class="w-100 mb-2">
+                            <source src="${filePath}" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <div class="alert alert-success small mb-0">
+                            <i class="bi bi-check-circle"></i> Recording saved. You cannot record again.
+                        </div>
+                    `;
+                } else {
+                    content += `
+                        <div class="recording-controls">
+                            <button type="button" class="record-btn mb-2 btn btn-outline-primary"
+                                    onclick="startRecording('${lang}', this)">
+                                🎙️ Record ${lang}
+                            </button>
+                            <button type="button" class="cancel-btn mb-2 btn btn-outline-danger"
+                                    style="display:none;" onclick="cancelRecording('${lang}', this)">
+                                ✖ Cancel
+                            </button>
+                        </div>
+                        <div id="recordingStatus-${lang}" class="text-muted small"></div>
+                        <audio id="audioPlayer-${lang}" controls style="display:none; width:100%; margin-top:10px;"></audio>
+                    `;
+                }
+
+                card.innerHTML = content;
+                container.appendChild(card);
+            });
+        }
+
+        async function startRecording(lang, button) {
+            const statusDiv = document.getElementById(`recordingStatus-${lang}`);
+            const audioPlayer = document.getElementById(`audioPlayer-${lang}`);
+            const base64Input = document.getElementById('VoiceFileBase64');
+            const selectedLanguageInput = document.getElementById('SelectedLanguage');
+
+            // ✅ التحقق من وجود العناصر
+            if (!statusDiv || !audioPlayer || !base64Input || !selectedLanguageInput) {
+                console.error('Required elements not found for recording');
+                return;
+            }
+
+            const cancelButton = button.parentElement.querySelector('.cancel-btn');
+
+            if (window.isRecording) {
+                window.currentMediaRecorder.stop();
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                window.currentMediaRecorder = new MediaRecorder(stream);
+                window.currentAudioChunks = [];
+
+                window.currentMediaRecorder.ondataavailable = e => window.currentAudioChunks.push(e.data);
+
+                window.currentMediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(window.currentAudioChunks, { type: 'audio/wav' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    audioPlayer.src = audioUrl;
+                    audioPlayer.style.display = 'block';
+                    statusDiv.innerHTML = `<div class="alert alert-success small">✅ Recording ready. Click "Next" to save.</div>`;
+
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        base64Input.value = reader.result.split(',')[1];
+                        selectedLanguageInput.value = lang;
+                    };
+                    reader.readAsDataURL(audioBlob);
+
+                    window.isRecording = false;
+                    button.innerHTML = `🎙️ Record Again`;
+                    if (cancelButton) cancelButton.style.display = 'none';
+                };
+
+                window.currentMediaRecorder.start();
+                window.isRecording = true;
+                button.innerHTML = `⏹ Stop Recording`;
+                if (cancelButton) cancelButton.style.display = 'inline-block';
+                statusDiv.innerHTML = `<div class="alert alert-info small">Recording... speak now in ${lang}</div>`;
+
+            } catch (err) {
+                alert("Microphone access denied.");
+                console.error(err);
+            }
+        }
+
+        function cancelRecording(lang, button) {
+            if (window.isRecording && window.currentMediaRecorder) {
+                window.currentMediaRecorder.stop();
+                window.isRecording = false;
+            }
+
+            const recordBtn = button.parentElement.querySelector('.record-btn');
+            const statusDiv = document.getElementById(`recordingStatus-${lang}`);
+            const audioPlayer = document.getElementById(`audioPlayer-${lang}`);
+
+            if (recordBtn) recordBtn.innerHTML = `🎙️ Record ${lang}`;
+            if (audioPlayer) audioPlayer.style.display = 'none';
+            if (statusDiv) statusDiv.innerHTML = '';
+            if (button) button.style.display = 'none';
+        }
+
+        function showStep(step) {
+            // ✅ التحقق من وجود العناصر قبل التعديل
+            document.querySelectorAll('.form-step').forEach(el => {
+                if (el) {
+                    el.style.display = 'none';
+                    el.classList.remove('active');
+                }
+            });
+
+            document.querySelectorAll('.step').forEach(el => {
+                if (el) {
+                    el.classList.remove('active', 'completed');
+                }
+            });
+
+            const currentStep = document.getElementById('step' + step);
+            if (currentStep) {
+                currentStep.style.display = 'block';
+                currentStep.classList.add('active');
+            }
+
+            const stepIndicator = document.getElementById('step' + step + '-indicator');
+            if (stepIndicator) stepIndicator.classList.add('active');
+
+            for (let i = 1; i < step; i++) {
+                const prevStepIndicator = document.getElementById('step' + i + '-indicator');
+                if (prevStepIndicator) prevStepIndicator.classList.add('completed');
+            }
+        }
+
+        async function saveStep(step) {
+            const form = document.getElementById('form-step' + step);
+            if (!form) {
+                alert('Form not found!');
+                return;
+            }
+
+            const submitButton = form.querySelector('.next-btn, .submit-btn');
+            const formData = new FormData(form);
+            const url = `/AgentProfile/SaveStep${step}`;
+
+            clearValidationErrors();
+
+            if (submitButton) {
+                submitButton.classList.add('loading');
+                submitButton.disabled = true;
+            }
+
+            try {
+                let response;
+
+                if (step === 1) {
+                    const profilePictureFile = formData.get('ProfilePicture');
+                    formData.delete('ProfilePicture');
+
+                    const data = {};
+                    for (let [key, value] of formData.entries()) {
+                        data[key] = value;
+                    }
+
+                    response = await fetch(url, {
+                        method: 'POST',
+                        body: JSON.stringify(data),
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error('Server error in Step 1: ' + errorText);
+                    }
+
+                    if (profilePictureFile && profilePictureFile.size > 0) {
+                        const pictureFormData = new FormData();
+                        pictureFormData.append('ProfilePicture', profilePictureFile);
+
+                        const pictureResponse = await fetch('/AgentProfile/UploadProfilePicture', {
+                            method: 'POST',
+                            body: pictureFormData
+                        });
+
+                        if (!pictureResponse.ok) {
+                            throw new Error('Failed to upload profile picture.');
+                        } else {
+                            const pictureResult = await pictureResponse.json();
+                            if (pictureResult.success) {
+                                const previewImg = document.querySelector('.profile-preview-img');
+                                if (previewImg) previewImg.src = pictureResult.imageUrl;
+                            }
+                        }
+                    }
+                } else if (step === 2) {
+                    formData.delete('VoiceFile');
+
+                    const base64Input = document.getElementById('VoiceFileBase64');
+                    if (base64Input && base64Input.value) {
+                        const base64Audio = base64Input.value;
+                        const byteCharacters = atob(base64Audio);
+                        const byteNumbers = new Array(byteCharacters.length);
+                        for (let i = 0; i < byteCharacters.length; i++) {
+                            byteNumbers[i] = byteCharacters.charCodeAt(i);
+                        }
+                        const byteArray = new Uint8Array(byteNumbers);
+                        const blob = new Blob([byteArray], { type: 'audio/wav' });
+                        formData.append('VoiceFile', blob, 'recording.wav');
+                    }
+
+                    response = await fetch(url, {
+                        method: 'POST',
+                        body: formData
+                    });
+                } else {
+                    response = await fetch(url, {
+                        method: 'POST',
+                        body: formData
+                    });
+                }
+
+                const responseText = await response.text();
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (e) {
+                    throw new Error('Invalid server response.');
+                }
+
+                if (result.success) {
+                    if (step < 3) {
+                        showStep(step + 1);
+                    } else {
+                        if (result.redirectUrl) {
+                            window.location.href = result.redirectUrl;
+                        }
+                    }
+                } else {
+                    displayErrors(result.errors);
+                }
+            } catch (error) {
+                console.error('Error in saveStep:', error);
+                alert('An unexpected error occurred: ' + error.message);
+            } finally {
+                if (submitButton) {
+                    submitButton.classList.remove('loading');
+                    submitButton.disabled = false;
+                }
+            }
+        }
+
+        function clearValidationErrors() {
+            document.querySelectorAll('.field-validation').forEach(el => {
+                if (el) el.textContent = '';
+            });
+            document.querySelectorAll('.form-control').forEach(el => {
+                if (el) el.classList.remove('is-invalid');
+            });
+        }
+
+        function displayErrors(errors) {
+            clearValidationErrors();
+
+            if (!errors) return;
+
+            if (Array.isArray(errors)) {
+                alert(errors[0]);
+            } else if (typeof errors === 'object') {
+                for (const [field, messages] of Object.entries(errors)) {
+                    const errorDiv = document.querySelector(`[data-valmsg-for="${field}"]`);
+                    const inputField = document.querySelector(`[name="${field}"]`);
+
+                    if (errorDiv && Array.isArray(messages) && messages.length > 0) {
+                        errorDiv.textContent = messages[0];
+                        if (inputField) {
+                            inputField.classList.add('is-invalid');
+                        }
+                    }
+                }
+            }
+        }
+
+        // ✅ التحقق من وجود العناصر في drag and drop
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileUploadContainer = document.querySelector('.file-upload-container');
+            const fileInput = document.getElementById('CvFile');
+
+            if (fileUploadContainer && fileInput) {
+                fileUploadContainer.addEventListener('click', () => fileInput.click());
+
+                fileUploadContainer.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    fileUploadContainer.style.borderColor = 'var(--primary-color)';
+                    fileUploadContainer.style.background = 'rgba(40, 67, 62, 0.05)';
+                });
+
+                fileUploadContainer.addEventListener('dragleave', (e) => {
+                    e.preventDefault();
+                    fileUploadContainer.style.borderColor = 'var(--border-color)';
+                    fileUploadContainer.style.background = '#fafbfc';
+                });
+
+                fileUploadContainer.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    fileUploadContainer.style.borderColor = 'var(--border-color)';
+                    fileUploadContainer.style.background = '#fafbfc';
+
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        fileInput.files = files;
+                        // تأكد من وجود دالة showFileName إذا كنت تحتاجها
+                        if (typeof showFileName === 'function') {
+                            showFileName(fileInput);
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+}
 <style>
     html, body, * {
         font-family: 'Poppins', sans-serif !important;
@@ -491,7 +895,7 @@
     .steps {
         display: flex;
         justify-content: center;
-        align-items: flex-start; 
+        align-items: flex-start;
         gap: 50px;
         flex-wrap: nowrap;
     }
@@ -512,7 +916,7 @@
         }
 
     .step-circle {
-        width: 20px; 
+        width: 20px;
         height: 20px;
         border-radius: 50%;
         background: #e9ecef;
@@ -536,7 +940,6 @@
         background: var(--foundation-green-dark-active);
         color: white;
         border-color: var(--foundation-green-dark-active);
-        
     }
 
     .step-number {
@@ -1168,446 +1571,3 @@
     }
 </style>
 
-
-
-<script>
-    function showProfileImagePreview(input) {
-        const previewImg = document.querySelector('.profile-preview-img');
-        const fileNameDisplay = document.getElementById('fileNameDisplay');
-
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                previewImg.src = e.target.result;
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
-    function showFileName(input) {
-        const fileNameDisplay = document.getElementById('fileNameDisplay');
-        if (input.files.length > 0) {
-            fileNameDisplay.style.display = 'block';
-            fileNameDisplay.innerHTML = `
-                <div class="current-file">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/>
-                    </svg>
-                    Selected file: ${input.files[0].name}
-                </div>
-            `;
-        } else {
-            fileNameDisplay.style.display = 'none';
-            fileNameDisplay.innerHTML = '';
-        }
-    }
-</script>
-
-@section Scripts {
-    <script>
-        let currentMediaRecorder = null;
-        let currentAudioChunks = [];
-        let isRecording = false;
-
-        document.addEventListener('DOMContentLoaded', function () {
-            loadFormData();
-            renderVoiceRecordings();
-
-            document.querySelectorAll('input[name="Language"]').forEach(checkbox => {
-                checkbox.addEventListener('change', renderVoiceRecordings);
-            });
-        });
-
-                  function renderVoiceRecordings() {
-            const container = document.getElementById('voiceRecordingsContainer');
-            const languageCheckboxes = document.querySelectorAll('input[name="Language"]:checked');
-
-            const savedVoiceRecordsStr = "@Html.Raw(ViewBag.VoiceRecords ?? "")";
-            const recordings = {};
-
-            if (savedVoiceRecordsStr) {
-                savedVoiceRecordsStr.split(',').forEach(pair => {
-                    const [lang, file] = pair.split(':');
-                    if (lang && file) recordings[lang] = file;
-                });
-            }
-
-            container.innerHTML = '';
-
-            languageCheckboxes.forEach(checkbox => {
-                const lang = checkbox.value;
-
-                const card = document.createElement('div');
-                card.className = 'voice-card mb-4 p-3 border rounded';
-
-                let content = `
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <h6 class="mb-0">${lang} Introduction</h6>
-                    </div>
-                `;
-
-                if (recordings[lang]) {
-                    // التسجيل موجود بالفعل — لا يمكن التسجيل مرة أخرى
-                    const filePath = recordings[lang];
-                    content += `
-                        <audio controls class="w-100 mb-2">
-                            <source src="${filePath}" type="audio/wav">
-                            Your browser does not support the audio element.
-                        </audio>
-                        <div class="alert alert-success small mb-0">
-                            <i class="bi bi-check-circle"></i> Recording saved. You cannot record again.
-                        </div>
-                    `;
-                } else {
-                    // لا يوجد تسجيل — نعرض زر التسجيل
-                    content += `
-                        <div class="recording-controls">
-                            <button type="button" class="record-btn mb-2 btn btn-outline-primary"
-                                    onclick="startRecording('${lang}', this)">
-                                🎙️ Record ${lang}
-                            </button>
-                            <button type="button" class="cancel-btn mb-2 btn btn-outline-danger"
-                                    style="display:none;" onclick="cancelRecording('${lang}', this)">
-                                ✖ Cancel
-                            </button>
-                        </div>
-                        <div id="recordingStatus-${lang}" class="text-muted small"></div>
-                        <audio id="audioPlayer-${lang}" controls style="display:none; width:100%; margin-top:10px;"></audio>
-                    `;
-                }
-
-                card.innerHTML = content;
-                container.appendChild(card);
-            });
-        }
-
-        // ✅ تعريف المتغيرات مرة واحدة فقط في النطاق العام
-        window.currentMediaRecorder = null;
-        window.currentAudioChunks = [];
-        window.isRecording = false;
-
-        async function startRecording(lang, button) {
-            const statusDiv = document.getElementById(`recordingStatus-${lang}`);
-            const audioPlayer = document.getElementById(`audioPlayer-${lang}`);
-            const cancelButton = button.parentElement.querySelector('.cancel-btn');
-            const base64Input = document.getElementById('VoiceFileBase64');
-            const selectedLanguageInput = document.getElementById('SelectedLanguage');
-
-            if (window.isRecording) {
-                // إيقاف التسجيل
-                window.currentMediaRecorder.stop();
-                return;
-            }
-
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                window.currentMediaRecorder = new MediaRecorder(stream);
-                window.currentAudioChunks = [];
-
-                window.currentMediaRecorder.ondataavailable = e => window.currentAudioChunks.push(e.data);
-
-                window.currentMediaRecorder.onstop = () => {
-                    const audioBlob = new Blob(window.currentAudioChunks, { type: 'audio/wav' });
-                    const audioUrl = URL.createObjectURL(audioBlob);
-                    audioPlayer.src = audioUrl;
-                    audioPlayer.style.display = 'block';
-                    statusDiv.innerHTML = `<div class="alert alert-success small">✅ Recording ready. Click "Next" to save.</div>`;
-
-                    const reader = new FileReader();
-                    reader.onload = () => {
-                        base64Input.value = reader.result.split(',')[1];
-                        selectedLanguageInput.value = lang;
-                    };
-                    reader.readAsDataURL(audioBlob);
-
-                    window.isRecording = false;
-                    button.innerHTML = `🎙️ Record Again`;
-                    cancelButton.style.display = 'none';
-                };
-
-                window.currentMediaRecorder.start();
-                window.isRecording = true;
-                button.innerHTML = `⏹ Stop Recording`;
-                cancelButton.style.display = 'inline-block';
-                statusDiv.innerHTML = `<div class="alert alert-info small">Recording... speak now in ${lang}</div>`;
-
-            } catch (err) {
-                alert("Microphone access denied.");
-                console.error(err);
-            }
-        }
-
-        function cancelRecording(lang, button) {
-            if (window.isRecording && window.currentMediaRecorder) {
-                window.currentMediaRecorder.stop();
-                window.isRecording = false;
-            }
-
-            const recordBtn = button.parentElement.querySelector('.record-btn');
-            const statusDiv = document.getElementById(`recordingStatus-${lang}`);
-            const audioPlayer = document.getElementById(`audioPlayer-${lang}`);
-
-            // إعادة الحالة الافتراضية
-            recordBtn.innerHTML = `🎙️ Record ${lang}`;
-            audioPlayer.style.display = 'none';
-            statusDiv.innerHTML = '';
-            button.style.display = 'none';
-        }
-
-        function showStep(step) {
-            // Hide all steps
-            document.querySelectorAll('.form-step').forEach(el => {
-                el.style.display = 'none';
-                el.classList.remove('active');
-            });
-
-            // Reset all step indicators
-            document.querySelectorAll('.step').forEach(el => {
-                el.classList.remove('active', 'completed');
-            });
-
-            // Show current step
-            const currentStep = document.getElementById('step' + step);
-            currentStep.style.display = 'block';
-            currentStep.classList.add('active');
-
-            // Update step indicators
-            document.getElementById('step' + step + '-indicator').classList.add('active');
-
-            // Mark previous steps as completed
-            for (let i = 1; i < step; i++) {
-                document.getElementById('step' + i + '-indicator').classList.add('completed');
-            }
-        }
-
-        async function saveStep(step) {
-            const form = document.getElementById('form-step' + step);
-            const submitButton = form.querySelector('.next-btn, .submit-btn');
-            const formData = new FormData(form);
-            const url = `/AgentProfile/SaveStep${step}`;
-
-            // Clear previous validation errors
-            clearValidationErrors();
-
-            // Add loading state
-            if (submitButton) {
-                submitButton.classList.add('loading');
-                submitButton.disabled = true;
-            }
-
-            try {
-                let response;
-
-                if (step === 1) {
-                    const profilePictureFile = formData.get('ProfilePicture');
-                    formData.delete('ProfilePicture');
-
-                    const data = {};
-                    for (let [key, value] of formData.entries()) {
-                        data[key] = value;
-                    }
-
-                    response = await fetch(url, {
-                        method: 'POST',
-                        body: JSON.stringify(data),
-                        headers: {
-                            'Content-Type': 'application/json'
-                        }
-                    });
-
-                    if (!response.ok) {
-                        const errorText = await response.text();
-                        console.error('Server Error (Step 1):', errorText);
-                        throw new Error('Server error in Step 1: ' + errorText);
-                    }
-
-                    if (profilePictureFile && profilePictureFile.size > 0) {
-                        const pictureFormData = new FormData();
-                        pictureFormData.append('ProfilePicture', profilePictureFile);
-
-                        const pictureResponse = await fetch('/AgentProfile/UploadProfilePicture', {
-                            method: 'POST',
-                            body: pictureFormData
-                        });
-
-                        if (!pictureResponse.ok) {
-                            const pictureError = await pictureResponse.text();
-                            console.error('Profile Picture Upload Failed:', pictureError);
-                            throw new Error('Failed to upload profile picture.');
-                        } else {
-                            const pictureResult = await pictureResponse.json();
-                            if (pictureResult.success) {
-                                console.log('Profile picture uploaded successfully.');
-                                const previewImg = document.querySelector('.profile-preview-img');
-                                previewImg.src = pictureResult.imageUrl;
-                            }
-                        }
-                    }
-                } else if (step === 2) {
-                    formData.delete('VoiceFile');
-
-                    const base64Audio = document.getElementById('VoiceFileBase64').value;
-                    if (base64Audio) {
-                        const byteCharacters = atob(base64Audio);
-                        const byteNumbers = new Array(byteCharacters.length);
-                        for (let i = 0; i < byteCharacters.length; i++) {
-                            byteNumbers[i] = byteCharacters.charCodeAt(i);
-                        }
-                        const byteArray = new Uint8Array(byteNumbers);
-                        const blob = new Blob([byteArray], { type: 'audio/wav' });
-                        formData.append('VoiceFile', blob, 'recording.wav');
-                    }
-
-                    response = await fetch(url, {
-                        method: 'POST',
-                        body: formData
-                    });
-                } else {
-                    response = await fetch(url, {
-                        method: 'POST',
-                        body: formData
-                    });
-                }
-
-                const responseText = await response.text();
-                let result;
-                try {
-                    result = JSON.parse(responseText);
-                } catch (e) {
-                    console.error('Invalid JSON Response:', responseText);
-                    throw new Error('Invalid server response.');
-                }
-
-                if (result.success) {
-                    saveFormData(step, Object.fromEntries(formData));
-
-                    if (step < 3) {
-                        showStep(step + 1);
-                    } else {
-                        if (result.redirectUrl) {
-                            window.location.href = result.redirectUrl;
-                        }
-                    }
-                } else {
-                    displayErrors(result.errors);
-                }
-            } catch (error) {
-                console.error('Error in saveStep:', error);
-                alert('An unexpected error occurred: ' + error.message);
-            } finally {
-                // Remove loading state
-                if (submitButton) {
-                    submitButton.classList.remove('loading');
-                    submitButton.disabled = false;
-                }
-            }
-        }
-
-        function clearValidationErrors() {
-            document.querySelectorAll('.field-validation').forEach(el => {
-                el.textContent = '';
-            });
-            document.querySelectorAll('.form-control').forEach(el => {
-                el.classList.remove('is-invalid');
-            });
-        }
-
-        function saveFormData(step, data) {
-            if (data.VoiceFileBase64) delete data.VoiceFileBase64;
-            sessionStorage.setItem('step' + step + 'Data', JSON.stringify(data));
-        }
-
-        function loadFormData() {
-            for (let step = 1; step <= 3; step++) {
-                const saved = sessionStorage.getItem('step' + step + 'Data');
-                if (saved) {
-                    const data = JSON.parse(saved);
-                    const form = document.getElementById('form-step' + step);
-                    if (form) {
-                        for (const [key, value] of Object.entries(data)) {
-                            const input = form.querySelector(`[name="${key}"]`);
-                            if (input) {
-                                if (input.type === 'checkbox' || input.type === 'radio') {
-                                    input.checked = value === 'true';
-                                } else if (input.tagName === 'SELECT') {
-                                    input.value = value;
-                                } else {
-                                    input.value = value;
-                                }
-                            }
-                        }
-
-                        if (step === 3 && data.CvFile_name) {
-                            const fileNameDisplay = document.getElementById('fileNameDisplay');
-                            fileNameDisplay.style.display = 'block';
-                            fileNameDisplay.innerHTML = `
-                                <div class="current-file">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                        <path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/>
-                                    </svg>
-                                    Selected file: ${data.CvFile_name}
-                                </div>
-                            `;
-                        }
-                    }
-                }
-            }
-        }
-
-        function displayErrors(errors) {
-            clearValidationErrors();
-
-            if (!errors) return;
-
-            if (Array.isArray(errors)) {
-                alert(errors[0]);
-            } else if (typeof errors === 'object') {
-                for (const [field, messages] of Object.entries(errors)) {
-                    const errorDiv = document.querySelector(`[data-valmsg-for="${field}"]`);
-                    const inputField = document.querySelector(`[name="${field}"]`);
-
-                    if (errorDiv && Array.isArray(messages) && messages.length > 0) {
-                        errorDiv.textContent = messages[0];
-                        if (inputField) {
-                            inputField.classList.add('is-invalid');
-                        }
-                    }
-                }
-            }
-        }
-
-        // Drag and drop functionality for file upload
-        document.addEventListener('DOMContentLoaded', function() {
-            const fileUploadContainer = document.querySelector('.file-upload-container');
-            const fileInput = document.getElementById('CvFile');
-
-            if (fileUploadContainer && fileInput) {
-                fileUploadContainer.addEventListener('click', () => fileInput.click());
-
-                fileUploadContainer.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    fileUploadContainer.style.borderColor = 'var(--primary-color)';
-                    fileUploadContainer.style.background = 'rgba(40, 67, 62, 0.05)';
-                });
-
-                fileUploadContainer.addEventListener('dragleave', (e) => {
-                    e.preventDefault();
-                    fileUploadContainer.style.borderColor = 'var(--border-color)';
-                    fileUploadContainer.style.background = '#fafbfc';
-                });
-
-                fileUploadContainer.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    fileUploadContainer.style.borderColor = 'var(--border-color)';
-                    fileUploadContainer.style.background = '#fafbfc';
-
-                    const files = e.dataTransfer.files;
-                    if (files.length > 0) {
-                        fileInput.files = files;
-                        showFileName(fileInput);
-                    }
-                });
-            }
-        });
-    </script>
-}

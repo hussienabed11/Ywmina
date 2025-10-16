@@ -13,6 +13,7 @@ using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 using AutoMapper;
 using System.Numerics;
 using System.ComponentModel.Design;
+using Microsoft.Extensions.Logging;
 
 namespace Ywmina.Core.Services
 {
@@ -23,15 +24,18 @@ namespace Ywmina.Core.Services
         private readonly UserManager<AppUser> _userManager;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ILogger<CompanyService> _logger = LoggerFactory.Create(builder => builder.AddConsole()).CreateLogger<CompanyService>();
 
 
-        public CompanyService(AppDbContext db, IWebHostEnvironment env, UserManager<AppUser> userManager, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+
+        public CompanyService(AppDbContext db, IWebHostEnvironment env, UserManager<AppUser> userManager, IMapper mapper, IHttpContextAccessor httpContextAccessor, ILogger<CompanyService> logger)
         {
             _db = db;
             _env = env;
             _userManager = userManager;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _logger = logger;
         }
 
         public async Task<List<AllCompanyDTO>> GetAllAsync()
@@ -90,83 +94,102 @@ namespace Ywmina.Core.Services
 
         public async Task<Company> RegisterCompanyAsync(CompanyProfileDto dto, string userId, IFormFile? logoFile = null)
         {
-            // جيب الـ User عشان تجيب CompanyName منه
-            var user = await _db.Users.FindAsync(userId);
-            if (user == null) throw new Exception("User not found");
-
-            // لو CompanyName مش موجود — خده من الـ DTO
-            if (string.IsNullOrEmpty(user.FullName))
+            try
             {
-                user.FullName = dto.GeneralInfo.CompanyName;
-                _db.Users.Update(user);
+                var user = await _db.Users.FindAsync(userId);
+                if (user == null)
+                    throw new Exception("User not found");
+
+                // تحديث اسم المستخدم إذا كان فارغاً
+                if (string.IsNullOrEmpty(user.FullName) && !string.IsNullOrEmpty(dto.GeneralInfo.CompanyName))
+                {
+                    user.FullName = dto.GeneralInfo.CompanyName.Trim();
+                    _db.Users.Update(user);
+                }
+
+                var company = new Company
+                {
+                    UserId = userId,
+                    Industry = dto.GeneralInfo.Industry?.Trim(),
+                    City = dto.GeneralInfo.City?.Trim(),
+                    Country = dto.GeneralInfo.Country?.Trim(),
+                    About = dto.GeneralInfo.About?.Trim(),
+                   
+
+                    CompanyLegalName = dto.LegalInfo?.CompanyLegalName?.Trim(),
+                    StreetAddress = dto.LegalInfo?.StreetAddress?.Trim(),
+                    PostalCode = dto.LegalInfo?.PostalCode?.Trim(),
+                    LegalCity = dto.LegalInfo?.LegalCity?.Trim(),
+                    LegalCountry = dto.LegalInfo?.LegalCountry?.Trim(),
+                    VATNumber = dto.LegalInfo?.VATNumber?.Trim(),
+
+                    LinkedInUrl = dto.LinkedInUrl?.Trim(),
+                    WebsiteUrl = dto.WebsiteUrl?.Trim(),
+
+                    Status = CompanyStatus.Pending,
+                  
+                };
+
+                await _db.Companies.AddAsync(company);
                 await _db.SaveChangesAsync();
+
+                return company;
             }
-
-
-            var company = new Company
+            catch (Exception ex)
             {
-                UserId = userId,
-                Industry = dto.GeneralInfo.Industry,
-                City = dto.GeneralInfo.City,
-                Country = dto.GeneralInfo.Country,
-                About = dto.GeneralInfo.About,
-                OwnerFullName = dto.GeneralInfo.OwnerFullName,
-                OwnerPhone = dto.GeneralInfo.OwnerPhone,
-
-                CompanyLegalName = dto.LegalInfo?.CompanyLegalName,
-                StreetAddress = dto.LegalInfo?.StreetAddress,
-                PostalCode = dto.LegalInfo?.PostalCode,
-                LegalCity = dto.LegalInfo?.LegalCity,
-                LegalCountry = dto.LegalInfo?.LegalCountry,
-                VATNumber = dto.LegalInfo?.VATNumber,
-
-                LinkedInUrl = dto.LinkedInUrl,
-                WebsiteUrl = dto.WebsiteUrl,
-
-                Status = CompanyStatus.Pending
-            };
-
-            await _db.Companies.AddAsync(company);
-            await _db.SaveChangesAsync();
-
-            return company;
+                _logger.LogError(ex, "Error in RegisterCompanyAsync for user {UserId}", userId);
+                throw;
+            }
         }
 
         public async Task<bool> UpdateCompanyAsync(string userId, CompanyProfileDto dto, IFormFile? logoFile = null)
         {
-            var company = await GetCompanyByUserIdAsync(userId);
-            if (company == null) return false;
-
-            // جيب الـ User عشان تجيب CompanyName منه
-            var user = await _db.Users.FindAsync(userId);
-            if (user != null && !string.IsNullOrEmpty(dto.GeneralInfo.CompanyName))
+            try
             {
-                user.FullName = dto.GeneralInfo.CompanyName;
-                _db.Users.Update(user);
+                var company = await GetCompanyByUserIdAsync(userId);
+                if (company == null)
+                    return false;
+
+                var user = await _db.Users.FindAsync(userId);
+                if (user != null && !string.IsNullOrEmpty(dto.GeneralInfo.CompanyName))
+                {
+                    user.FullName = dto.GeneralInfo.CompanyName.Trim();
+                    _db.Users.Update(user);
+                }
+
+                // تحديث البيانات العامة
+                company.Industry = dto.GeneralInfo.Industry?.Trim();
+                company.City = dto.GeneralInfo.City?.Trim();
+                company.Country = dto.GeneralInfo.Country?.Trim();
+                company.About = dto.GeneralInfo.About?.Trim();
+               
+
+                // تحديث البيانات القانونية
+                if (dto.LegalInfo != null)
+                {
+                    company.CompanyLegalName = dto.LegalInfo.CompanyLegalName?.Trim();
+                    company.StreetAddress = dto.LegalInfo.StreetAddress?.Trim();
+                    company.PostalCode = dto.LegalInfo.PostalCode?.Trim();
+                    company.LegalCity = dto.LegalInfo.LegalCity?.Trim();
+                    company.LegalCountry = dto.LegalInfo.LegalCountry?.Trim();
+                    company.VATNumber = dto.LegalInfo.VATNumber?.Trim();
+                    company.AppUser.IsProfileCompleted = true;
+                }
+
+                // تحديث الـ URLs
+                company.LinkedInUrl = dto.LinkedInUrl?.Trim();
+                company.WebsiteUrl = dto.WebsiteUrl?.Trim();
+
+
+                _db.Companies.Update(company);
+                return await _db.SaveChangesAsync() > 0;
             }
-
-
-            company.Industry = dto.GeneralInfo.Industry;
-            company.City = dto.GeneralInfo.City;
-            company.Country = dto.GeneralInfo.Country;
-            company.About = dto.GeneralInfo.About;
-            company.OwnerFullName = dto.GeneralInfo.OwnerFullName;
-            company.OwnerPhone = dto.GeneralInfo.OwnerPhone;
-
-            company.CompanyLegalName = dto.LegalInfo?.CompanyLegalName;
-            company.StreetAddress = dto.LegalInfo?.StreetAddress;
-            company.PostalCode = dto.LegalInfo?.PostalCode;
-            company.LegalCity = dto.LegalInfo?.LegalCity;
-            company.LegalCountry = dto.LegalInfo?.LegalCountry;
-            company.VATNumber = dto.LegalInfo?.VATNumber;
-
-            company.LinkedInUrl = dto.LinkedInUrl;
-            company.WebsiteUrl = dto.WebsiteUrl;
-
-            _db.Companies.Update(company);
-            return await _db.SaveChangesAsync() > 0;
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error in UpdateCompanyAsync for user {UserId}", userId);
+                return false;
+            }
         }
-
         public async Task<bool> ApproveCompanyAsync(string userId)
         {
             var company = await GetCompanyByUserIdAsync(userId);
@@ -228,6 +251,7 @@ namespace Ywmina.Core.Services
                     Id = a.UserId,
                     FullName = a.AppUser.FullName,
                     Email = a.AppUser.Email,
+                    JopStatus=a.JopStatus.ToString(),
                     Experience = a.YearsOfExperience ?? 0,
                     ProfilePicture = a.AppUser.ProfilePictureUrl,
                     Languages = a.Languages?.Split(',').ToList() ?? new List<string>()
@@ -242,6 +266,7 @@ namespace Ywmina.Core.Services
                     Id = a.UserId,
                     FullName = a.AppUser.FullName,
                     Email = a.AppUser.Email,
+                    JopStatus = a.JopStatus.ToString(),
                     Experience = a.YearsOfExperience ?? 0,
                     ProfilePicture = a.AppUser.ProfilePictureUrl,
                     Languages = a.Languages?.Split(',').ToList() ?? new List<string>(),
@@ -311,6 +336,7 @@ namespace Ywmina.Core.Services
                 FullName = a.AppUser.FullName,
                 Email = a.AppUser.Email,
                 Phone = a.PhoneNumber,
+                JopStatus = a.JopStatus.ToString(),
                 CurrentJobTitle = a.CurrentJobTitle,
                 Experience = a.YearsOfExperience ?? 0,
                 ProfilePicture = a.AppUser.ProfilePictureUrl,

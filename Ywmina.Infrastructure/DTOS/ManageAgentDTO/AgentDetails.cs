@@ -27,8 +27,8 @@ namespace Ywmina.Infrastructure.DTOS.ManageAgentDTO
         public string? LevelOfEducation { get; set; }
         public string? FieldOfStudy { get; set; }
         public string? Institution { get; set; }
-        public string? InstitutionURL { get; set; }
-        public DateTime? EndDate { get; set; }
+      //  public string? InstitutionURL { get; set; }
+        public int? EndDate { get; set; }
 
 
 

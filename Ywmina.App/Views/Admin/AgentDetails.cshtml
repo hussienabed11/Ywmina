@@ -194,8 +194,8 @@
 
             <div class="row">
                 <div class="form-group">
-                    <label>Institution URL</label>
-                    <input type="url" value="@Model.InstitutionURL" readonly />
+                    <label>Graduation Date</label>
+                    <input type="number" value="@(Model.EndDate)" readonly />
                 </div>
                 <div class="form-group">
                     <label>Institution Name</label>
@@ -203,10 +203,7 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                <label>Graduation Date</label>
-                <input type="date" value="@(Model.EndDate?.ToString("yyyy-MM-dd"))" readonly />
-            </div>
+          
 
             <!-- ================= JOB INFO ================= -->
             <h4 class="section-title">Job Information</h4>

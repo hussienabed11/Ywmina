@@ -189,8 +189,8 @@ namespace Ywmina.Infrastructure.Migrations
                     b.Property<string>("EmploymentType")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime?>("EndDate")
-                        .HasColumnType("datetime2");
+                    b.Property<int?>("EndYears")
+                        .HasColumnType("int");
 
                     b.Property<decimal?>("ExpectedSalary")
                         .HasColumnType("decimal(18,2)");
@@ -201,11 +201,11 @@ namespace Ywmina.Infrastructure.Migrations
                     b.Property<string>("Institution")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("InstitutionURL")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime?>("InterviewDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<int>("JopStatus")
+                        .HasColumnType("int");
 
                     b.Property<string>("Languages")
                         .HasColumnType("nvarchar(max)");
@@ -387,12 +387,6 @@ namespace Ywmina.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("LinkedInUrl")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("OwnerFullName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("OwnerPhone")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PostalCode")

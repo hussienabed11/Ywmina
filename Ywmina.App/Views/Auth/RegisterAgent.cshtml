@@ -101,8 +101,11 @@
       </div>
 
       <!-- Create Account button -->
-      <button type="submit" class="create-account-btn">Create Account</button>
-      <p class="login-text">
+                    <button type="submit" class="create-account-btn">
+                        <span class="btn-text">Create Account</span>
+                        <span class="spinner"></span>
+                    </button>
+                    <p class="login-text">
           Already have an account? <a asp-controller="Auth" asp-action="Login">Login</a>
       </p>
     </form>
@@ -111,6 +114,51 @@
 </div>
 
 <style>
+
+        .create-account-btn {
+            position: relative;
+            padding: 12px 25px;
+            font-size: 1rem;
+            background-color: #198754;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .create-account-btn:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+            }
+
+            .create-account-btn .spinner {
+                display: none;
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                width: 20px;
+                height: 20px;
+                border: 2px solid #fff;
+                border-top: 2px solid transparent;
+                border-radius: 50%;
+                animation: spin 0.8s linear infinite;
+                transform: translate(-50%, -50%);
+            }
+
+        @@keyframes spin {
+            0%
+
+        {
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+
+        100% {
+            transform: translate(-50%, -50%) rotate(360deg);
+        }
+
+        }
+
         .general-message {
             font-size: 0.95rem;
             padding: 10px 15px;
@@ -166,6 +214,7 @@
 </style>
 
 <script>
+// ===== عناصر الفورم =====
 const form = document.getElementById("registerForm");
 const fullName = document.getElementById("fullName");
 const email = document.getElementById("email");
@@ -176,6 +225,7 @@ const emailError = document.getElementById("emailError");
 const passwordError = document.getElementById("passwordError");
 const generalMessage = document.getElementById("generalMessage");
 
+// ===== Validation =====
 const validateFullName = () => {
   if (fullName.value.trim().length < 3) {
     fullNameError.textContent = "Full Name must be at least 3 characters";
@@ -221,17 +271,17 @@ fullName.addEventListener("input", validateFullName);
 email.addEventListener("input", validateEmail);
 password.addEventListener("input", validatePassword);
 
-// عرض الرسائل العامة
+// ===== General message display =====
 const showGeneralMessage = (message, type = "error") => {
   generalMessage.textContent = message;
   generalMessage.className = `general-message ${type}`;
   generalMessage.style.display = "block";
   setTimeout(() => {
     generalMessage.style.display = "none";
-  }, 3000); // تختفي بعد 3 ثواني
+  }, 3000);
 };
 
-// Validate on submit
+// ===== Submit form =====
 form.addEventListener("submit", async function (e) {
   e.preventDefault();
 
@@ -240,12 +290,19 @@ form.addEventListener("submit", async function (e) {
   const validPassword = validatePassword();
 
   if (validFullName && validEmail && validPassword) {
+    const btn = form.querySelector(".create-account-btn");
+    const btnText = btn.querySelector(".btn-text");
+    const spinner = btn.querySelector(".spinner");
+
+    // تفعيل اللودنج
+    btn.disabled = true;
+    btnText.textContent = "Creating...";
+    spinner.style.display = "block";
+
     try {
       const response = await fetch("/Auth/RegisterAgent", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: fullName.value,
           email: email.value,
@@ -257,11 +314,16 @@ form.addEventListener("submit", async function (e) {
 
       if (response.ok) {
         showGeneralMessage("Registration successful!", "success");
+        btnText.textContent = "Done!";
         setTimeout(() => {
-          window.location.href = "/";
+          window.location.href = "/Auth/Login";
         }, 1500);
       } else {
-        // أخطاء من السيرفر
+        // عند الخطأ
+        spinner.style.display = "none";
+        btn.disabled = false;
+        btnText.textContent = "Create Account";
+
         if (data.errors) {
           if (data.errors.DuplicateEmail) {
             showGeneralMessage(data.errors.DuplicateEmail, "error");
@@ -274,10 +336,13 @@ form.addEventListener("submit", async function (e) {
         } else if (data.message) {
           showGeneralMessage(data.message, "error");
         } else {
-            showGeneralMessage("The email already exists, please use another.", "error");
-                }
+          showGeneralMessage("The email already exists, please use another.", "error");
+        }
       }
     } catch (err) {
+      spinner.style.display = "none";
+      btn.disabled = false;
+      btnText.textContent = "Create Account";
       showGeneralMessage("Server error, please try again later.", "error");
     }
   }

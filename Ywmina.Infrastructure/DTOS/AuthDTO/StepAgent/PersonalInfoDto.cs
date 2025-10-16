@@ -56,7 +56,7 @@ namespace Ywmina.Infrastructure.DTOS.AuthDTO.StepAgent
 
         [Required(ErrorMessage = "End date is required")]
         [Display(Name = "End Date")]
-        public DateTime EndDate { get; set; }
+        public int EndDate { get; set; }
 
         public IFormFile? ProfilePicture { get; set; }
 

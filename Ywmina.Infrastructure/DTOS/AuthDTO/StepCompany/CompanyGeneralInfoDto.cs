@@ -20,11 +20,11 @@ namespace Ywmina.Infrastructure.DTOS.AuthDTO.StepCompany
         [Required, MaxLength(500)]
         public string? About { get; set; }
 
-        [Required, MaxLength(100)]
-        public string? OwnerFullName { get; set; }
+        //[Required, MaxLength(100)]
+        //public string? OwnerFullName { get; set; }
 
-        [Required, MaxLength(20)]
-        public string? OwnerPhone { get; set; }
+        //[Required, MaxLength(20)]
+        //public string? OwnerPhone { get; set; }
         public IFormFile? ProfilePicture { get; set; }
     }
 }

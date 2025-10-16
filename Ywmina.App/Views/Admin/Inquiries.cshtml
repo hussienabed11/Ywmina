@@ -167,64 +167,6 @@
                             </button>
                         </td>
                     </tr>
-                  @*   <!-- Contact Details Modal -->
-                    <div id="contactModal" class="modal" style="display:none;">
-                        <div class="modal-content">
-                            <span class="close-btn" onclick="closeModal()">&times;</span>
-
-                            <div class="modal-body">
-                                <!-- Left side -->
-                                <div class="modal-left">
-                                    <h4 class="section-title">Contact Information</h4>
-
-                                    <h2 id="modalName">John Smith</h2>
-
-                                    <div class="info-row">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                            <path d="M13.3333 6.66667V10.8333C13.3333 12.2131 14.4535 13.3333 15.8333 13.3333C17.2131 13.3333 18.3333 12.2131 18.3333 10.8333V10C18.3333 6.13519 15.676 2.77754 11.9146 1.88959C8.15318 1.00164 4.27484 2.81643 2.54644 6.27322C0.818043 9.73001 1.69322 13.9216 4.66044 16.3979C7.62765 18.8743 11.9081 18.9856 15 16.6667" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
-                                        </svg>
-                                        <span id="modalEmail">john.doe@example.com</span>
-                                    </div>
-
-                                    <div class="info-row">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                            <path d="M10.8333 1.66667C14.9727 1.66667 18.3333 5.0273 18.3333 9.16667" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
-                                            <path d="M10.8333 5C13.133 5 15 6.86702 15 9.16667" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
-                                            <path d="M11.5267 13.8067C11.8812 13.9695 12.3012 13.8646 12.5375 13.5542L12.8333 13.1667C13.1481 12.747 13.6421 12.5 14.1667 12.5H16.6667C17.5865 12.5 18.3333 13.2468 18.3333 14.1667V16.6667C18.3333 17.5865 17.5865 18.3333 16.6667 18.3333C8.38794 18.3333 1.66667 11.6121 1.66667 3.33333C1.66667 2.41286 2.41286 1.66667 3.33333 1.66667H5.83333C6.75319 1.66667 7.5 2.41347 7.5 3.33333V5.83333C7.5 6.35793 7.25301 6.85191 6.83333 7.16667L6.44333 7.45917C6.12789 7.70002 6.02609 8.12992 6.2 8.48667C7.3389 10.7999 9.21202 12.6707 11.5267 13.8067" stroke="#627085" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
-                                        </svg>
-                                        <span id="modalPhone">+1 (555) 123-4567</span>
-                                    </div>
-
-                                    <p class="role-title">Role</p>
-                                    <span id="modalRole" class="role-pill">Company</span>
-                                </div>
-
-                                <!-- Right side -->
-                                <div class="modal-right">
-                                    <h4 class="section-title">Message Details</h4>
-                                    <div class="message-box" id="modalMessage">
-                                        I’m reaching out to explore a potential collaboration...
-                                    </div>
-
-                                    <!-- Footer buttons (في العمود اليمين) -->
-                                    <!-- داخل الـ foreach، داخل المودال -->
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn-resolve" data-id="@item.Id">Mark as Resolved</button>
-
-                                        @{
-                                            var to = item?.Email ?? "";
-                                            var subject = Uri.EscapeDataString("Contact Us");
-                                            var body = Uri.EscapeDataString($"Hello {item?.Name ?? ""},\n\nThank you for your message.");
-                                            var gmailUrl = $"https://mail.google.com/mail/?view=cm&fs=1&to={Uri.EscapeDataString(to)}&su={subject}&body={body}";
-                                        }
-                                        <a href="@gmailUrl" target="_blank" rel="noopener" class="btn-reply">Reply via Gmail</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
- *@
                    
                 }
                 <!-- Modal واحد بعد الجدول أو في نهاية الصفحة -->

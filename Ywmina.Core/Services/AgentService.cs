@@ -68,11 +68,10 @@ namespace Ywmina.Core.Services
                 DateOfBirth = data.DateOfBirth,
                 EmploymentType = data.EmploymentType,
                 Skills = data.Skills,
-                EndDate = data.EndDate,
+                EndDate = data.EndYears,
                 ExpectedSalary = data.ExpectedSalary,
                 FieldOfStudy = data.FieldOfStudy,
                 Institution = data.Institution,
-                InstitutionURL = data.InstitutionURL,
                 Status = data.Status,
                 Languages = data.Languages,
                 LevelOfEducation = data.LevelOfEducation,
@@ -166,9 +165,9 @@ namespace Ywmina.Core.Services
             profile.FieldOfStudy = dto.FieldOfStudy;
             profile.LevelOfEducation = dto.EducationLevel;
             profile.Institution = dto.Institution;
-            profile.InstitutionURL = dto.InstitutionUrl;
+           // profile.InstitutionURL = dto.InstitutionUrl;
             // profile.StartDate = dto.StartDate;
-            profile.EndDate = dto.EndDate;
+            profile.EndYears = dto.EndDate;
 
             await CheckAndMarkProfileCompleted(profile);
             await _db.SaveChangesAsync();
@@ -231,6 +230,7 @@ namespace Ywmina.Core.Services
             profile.NotesCoverLetter = dto.CoverLetter;
             profile.Skills = dto.Skills;
             profile.LinkedInProfile = dto.LinkedInProfile;
+            profile.AppUser.IsProfileCompleted = true;
 
             if (cvFile != null)
                 profile.CvFilePath = await SaveFileAsync(cvFile, "cvs");

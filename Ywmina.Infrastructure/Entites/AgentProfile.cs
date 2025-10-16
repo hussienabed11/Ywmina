@@ -29,8 +29,8 @@ namespace Ywmina.Infrastructure.Entites
         public string? LevelOfEducation { get; set; }
         public string? FieldOfStudy { get; set; }
         public string? Institution { get; set; }
-        public string? InstitutionURL { get; set; }
-        public DateTime? EndDate { get; set; }
+      //  public string? InstitutionURL { get; set; }
+        public int? EndYears { get; set; }
 
 
 
@@ -61,6 +61,7 @@ namespace Ywmina.Infrastructure.Entites
 
         // الحالة
         public AgentStatus Status { get; set; } = AgentStatus.NewComing;
+        public AgentJopStatus JopStatus { get; set; } = AgentJopStatus.Active;
 
         public ICollection<CompanyAgent> CompanyAgents { get; set; }
 

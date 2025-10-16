@@ -23,9 +23,10 @@ namespace Ywmina.App.Controllers
         private readonly AppDbContext _db;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IAgentService _agentService;
+        private readonly ILogger<CompanyProfileController> _logger = null;
 
 
-        public CompanyProfileController(UserManager<AppUser> userManager, ICompanyService companyService, IWebHostEnvironment env, AppDbContext db, IHttpContextAccessor httpContextAccessor, IAgentService agentService)
+        public CompanyProfileController(UserManager<AppUser> userManager, ICompanyService companyService, IWebHostEnvironment env, AppDbContext db, IHttpContextAccessor httpContextAccessor, IAgentService agentService, ILogger<CompanyProfileController> logger)
         {
             _userManager = userManager;
             _companyService = companyService;
@@ -33,6 +34,7 @@ namespace Ywmina.App.Controllers
             _db = db;
             _httpContextAccessor = httpContextAccessor;
             _agentService = agentService;
+            _logger = logger;
         }
 
         public async Task<IActionResult> Index()
@@ -41,30 +43,29 @@ namespace Ywmina.App.Controllers
             var company = await _companyService.GetCompanyByUserIdAsync(userId);
             var user = await _userManager.FindByIdAsync(userId);
 
-                ViewBag.CompanyName = user?.FullName ?? "";
-                ViewBag.ProfilePictureUrl = user?.ProfilePictureUrl ?? ""; 
-                ViewBag.Industry = company?.Industry ?? "";
-                ViewBag.City = company?.City ?? "";
-                ViewBag.Country = company?.Country ?? "";
-                ViewBag.About = company?.About ?? ""; 
-                ViewBag.OwnerFullName = company?.OwnerFullName ?? ""; 
-                ViewBag.OwnerPhone = company?.OwnerPhone ?? ""; 
+            ViewBag.CompanyName = user?.FullName ?? "";
+            ViewBag.ProfilePictureUrl = user?.ProfilePictureUrl ?? "";
+            ViewBag.Industry = company?.Industry ?? "";
+            ViewBag.City = company?.City ?? "";
+            ViewBag.Country = company?.Country ?? "";
+            ViewBag.About = company?.About ?? "";
+            //ViewBag.OwnerFullName = company?.OwnerFullName ?? ""; 
+            //ViewBag.OwnerPhone = company?.OwnerPhone ?? ""; 
 
-                ViewBag.CompanyLegalName = company?.CompanyLegalName ?? "";
-                ViewBag.StreetAddress = company?.StreetAddress ?? "";
-                ViewBag.PostalCode = company?.PostalCode ?? ""; 
-                ViewBag.LegalCity = company?.LegalCity ?? "";
-                ViewBag.LegalCountry = company?.LegalCountry ?? ""; 
-                ViewBag.LinkedInUrl = company?.LinkedInUrl ?? "";
-                ViewBag.WebsiteUrl = company?.WebsiteUrl ?? "";
-                ViewBag.VATNumber = company?.VATNumber ?? ""; 
+            ViewBag.CompanyLegalName = company?.CompanyLegalName ?? "";
+            ViewBag.StreetAddress = company?.StreetAddress ?? "";
+            ViewBag.PostalCode = company?.PostalCode ?? "";
+            ViewBag.LegalCity = company?.LegalCity ?? "";
+            ViewBag.LegalCountry = company?.LegalCountry ?? "";
+            ViewBag.LinkedInUrl = company?.LinkedInUrl ?? "";
+            ViewBag.WebsiteUrl = company?.WebsiteUrl ?? "";
+            ViewBag.VATNumber = company?.VATNumber ?? "";
+            ViewBag.IsProfileCompleted = company?.AppUser.IsProfileCompleted;
 
-                ViewBag.Status = company?.Status;
-            
+            ViewBag.Status = company?.Status;
 
             return View();
         }
-
         [HttpPost]
         public async Task<IActionResult> UploadProfilePicture(IFormFile ProfilePicture)
         {
@@ -111,125 +112,108 @@ namespace Ywmina.App.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveStep1(IFormFile ProfilePicture,
+        public async Task<IActionResult> SaveStep1(
      [FromForm] string CompanyName,
      [FromForm] string Industry,
      [FromForm] string City,
      [FromForm] string Country,
      [FromForm] string About,
-     [FromForm] string OwnerFullName,
-     [FromForm] string OwnerPhone)
+     IFormFile ProfilePicture = null)
         {
-            // التحقق من CompanyName مطلوب
-            if (string.IsNullOrWhiteSpace(CompanyName))
+            try
             {
-                return Json(new { success = false, errors = new[] { "Company name is required." } });
-            }
+                if (string.IsNullOrWhiteSpace(CompanyName))
+                    return Json(new { success = false, errors = new[] { "Company name is required." } });
 
-            var userId = _userManager.GetUserId(User);
-            var user = await _userManager.FindByIdAsync(userId);
-            if (user == null)
-                return Json(new { success = false, errors = new[] { "User not found." } });
+                var userId = _userManager.GetUserId(User);
+                var user = await _userManager.FindByIdAsync(userId);
+                if (user == null)
+                    return Json(new { success = false, errors = new[] { "User not found." } });
 
-            // رفع الصورة إن وُجدت
-            if (ProfilePicture != null && ProfilePicture.Length > 0)
-            {
-                // حذف الصورة القديمة
-                if (!string.IsNullOrEmpty(user.ProfilePictureUrl))
+                // رفع الصورة
+                string profilePictureUrl = null;
+                if (ProfilePicture != null && ProfilePicture.Length > 0)
                 {
-                    var oldPath = Path.Combine(_env.WebRootPath, "uploads", user.ProfilePictureUrl);
-                    if (System.IO.File.Exists(oldPath))
-                        System.IO.File.Delete(oldPath);
+                    var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif" };
+                    var ext = Path.GetExtension(ProfilePicture.FileName).ToLower();
+                    if (!allowedExtensions.Contains(ext))
+                        return Json(new { success = false, errors = new[] { "Invalid file type." } });
+
+                    if (ProfilePicture.Length > 5 * 1024 * 1024)
+                        return Json(new { success = false, errors = new[] { "File too large." } });
+
+                    // حذف الصورة القديمة
+                    if (!string.IsNullOrEmpty(user.ProfilePictureUrl))
+                    {
+                        var oldPath = Path.Combine(_env.WebRootPath, "uploads", user.ProfilePictureUrl);
+                        if (System.IO.File.Exists(oldPath))
+                            System.IO.File.Delete(oldPath);
+                    }
+
+                    var fileName = $"{Guid.NewGuid()}{ext}";
+                    var filePath = Path.Combine(_env.WebRootPath, "uploads", fileName);
+
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await ProfilePicture.CopyToAsync(stream);
+                    }
+
+                    user.ProfilePictureUrl = fileName;
+                    profilePictureUrl = fileName;
                 }
 
-                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(ProfilePicture.FileName)}";
-                var filePath = Path.Combine(_env.WebRootPath, "uploads", fileName);
+                user.FullName = CompanyName.Trim();
+                await _userManager.UpdateAsync(user);
 
-                using (var stream = new FileStream(filePath, FileMode.Create))
+                // تحديث بيانات الشركة مباشرة من DbContext
+                var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+                if (company != null)
                 {
-                    await ProfilePicture.CopyToAsync(stream);
+                    company.AppUser.FullName = CompanyName.Trim();
+                    company.Industry = Industry?.Trim();
+                    company.City = City?.Trim();
+                    company.Country = Country?.Trim();
+                    company.About = About?.Trim();
+                    await _db.SaveChangesAsync();
                 }
 
-                user.ProfilePictureUrl = fileName;
-                ViewBag.ProfilePictureUrl = fileName; // لو حابب ترجعها
+                return Json(new { success = true, message = "Step 1 updated successfully", imageUrl = profilePictureUrl });
             }
-
-            // تحديث بيانات المستخدم
-            user.FullName = CompanyName;
-            await _userManager.UpdateAsync(user);
-
-            // حفظ بيانات الشركة
-            var dto = new CompanyGeneralInfoDto
+            catch (Exception ex)
             {
-                CompanyName = CompanyName,
-                Industry = Industry,
-                City = City,
-                Country = Country,
-                About = About,
-                OwnerFullName = OwnerFullName,
-                OwnerPhone = OwnerPhone
-            };
-
-            var profileDto = new CompanyProfileDto
-            {
-                GeneralInfo = dto,
-                LegalInfo = null
-            };
-
-            var company = await _companyService.GetCompanyByUserIdAsync(userId);
-            if (company == null)
-                await _companyService.RegisterCompanyAsync(profileDto, userId);
-            else
-                await _companyService.UpdateCompanyAsync(userId, profileDto);
-
-            return Json(new { success = true, message = "Step 1 saved", imageUrl = user.ProfilePictureUrl });
+                _logger.LogError(ex, "Error in SaveStep1");
+                return Json(new { success = false, errors = new[] { "An error occurred. Please try again." } });
+            }
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveStep2()
+        public async Task<IActionResult> SaveStep2(
+            [FromForm] string CompanyLegalName,
+            [FromForm] string StreetAddress,
+            [FromForm] string PostalCode,
+            [FromForm] string LegalCity,
+            [FromForm] string LegalCountry,
+            [FromForm] string LinkedInUrl,
+            [FromForm] string WebsiteUrl,
+            [FromForm] string VATNumber)
         {
             try
             {
                 var userId = _userManager.GetUserId(User);
-                var form = Request.Form;
-
-
-                var legalDto = new CompanyLegalInfoDto
-                {
-                    CompanyLegalName = form["CompanyLegalName"],
-                    StreetAddress = form["StreetAddress"],
-                    PostalCode = form["PostalCode"],
-                    LegalCity = form["LegalCity"],
-                    LinkedInUrl = form["LinkedInUrl"],
-                    WebsiteUrl = form["WebsiteUrl"],
-                    LegalCountry = form["LegalCountry"],
-                    VATNumber = form["VATNumber"]
-                };
-
-                var company = await _companyService.GetCompanyByUserIdAsync(userId);
+                var company = await _db.Companies.Include(x=>x.AppUser).FirstOrDefaultAsync(c => c.UserId == userId);
                 if (company == null)
-                {
                     return Json(new { success = false, errors = new[] { "Please complete Step 1 first." } });
-                }
 
-                var profileDto = new CompanyProfileDto
-                {
-                    GeneralInfo = new CompanyGeneralInfoDto
-                    {
-                        CompanyName = company.AppUser?.FullName,
-                        Industry = company.Industry,
-                        City = company.City,
-                        Country = company.Country,
-                        About = company.About,
-                        OwnerFullName = company.OwnerFullName,
-                        OwnerPhone = company.OwnerPhone
-                    },
-                    LegalInfo = legalDto,
-                    LinkedInUrl = form["LinkedInUrl"],
-                    WebsiteUrl = form["WebsiteUrl"]
-                };
-
-                await _companyService.UpdateCompanyAsync(userId, profileDto);
+                company.CompanyLegalName = CompanyLegalName?.Trim();
+                company.StreetAddress = StreetAddress?.Trim();
+                company.PostalCode = PostalCode?.Trim();
+                company.LegalCity = LegalCity?.Trim();
+                company.LegalCountry = LegalCountry?.Trim();
+                company.LinkedInUrl = LinkedInUrl?.Trim();
+                company.WebsiteUrl = WebsiteUrl?.Trim();
+                company.VATNumber = VATNumber?.Trim();
+                company.AppUser.IsProfileCompleted = true; 
+                await _db.SaveChangesAsync();
 
                 return Json(new
                 {
@@ -240,10 +224,10 @@ namespace Ywmina.App.Controllers
             }
             catch (Exception ex)
             {
-                return Json(new { success = false, errors = new[] { "An error occurred: " + ex.Message } });
+                _logger.LogError(ex, "Error in SaveStep2");
+                return Json(new { success = false, errors = new[] { "An error occurred. Please try again." } });
             }
         }
-
 
 
 

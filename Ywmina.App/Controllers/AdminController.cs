@@ -317,12 +317,7 @@ namespace Ywmina.App.Controllers
         [HttpGet]
         public IActionResult All() => Ok(_db.AgentProfiles.Include(a => a.AppUser).ToList());
 
-        //[HttpPost("{userId}/status")]
-        //public async Task<IActionResult> SetStatus(string userId, [FromQuery] AgentStatus status)
-        //{
-        //    await _agentService.SetStatusAsync(userId, status);
-        //    return Ok(new { message = "Status updated" });
-        //}
+     
 
         [HttpGet]
         public async Task<IActionResult> ManageAgent(string status = "all", int page = 1, int pageSize = 10)
@@ -435,8 +430,8 @@ namespace Ywmina.App.Controllers
                 City = company.City,
                 Country = company.Country,
                 About = company.About,
-                OwnerFullName = company.OwnerFullName,
-                OwnerPhone = company.OwnerPhone,
+                //OwnerFullName = company.OwnerFullName,
+                //OwnerPhone = company.OwnerPhone,
                 CompanyLegalName = company.CompanyLegalName,
                 StreetAddress = company.StreetAddress,
                 PostalCode = company.PostalCode,
@@ -731,6 +726,30 @@ namespace Ywmina.App.Controllers
             TempData["Message"] = "تم تحديث حالة الطلب بنجاح ✅";
             return RedirectToAction(nameof(Requests), new { id });
         }
+
+        [HttpPost]
+        public async Task<IActionResult> ToggleAgentStatus(string agentId)
+        {
+            if (string.IsNullOrEmpty(agentId))
+                return NotFound();
+
+            var agent = await _db.AgentProfiles.FirstOrDefaultAsync(a => a.UserId == agentId);
+            if (agent == null)
+                return NotFound();
+
+            // تبديل الحالة
+            agent.JopStatus = agent.JopStatus == AgentJopStatus.Active
+                ? AgentJopStatus.Training
+                : AgentJopStatus.Active;
+
+            _db.AgentProfiles.Update(agent);
+            await _db.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Agent status updated successfully!";
+            return Redirect(Request.Headers["Referer"].ToString());
+        }
+
+
 
         //Shifts
 

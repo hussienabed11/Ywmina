@@ -94,10 +94,21 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="~/main.js"></script>
+    <script>
+        // تأكد إن المينيو بيتقفل لما تضغط على أي لينك (تحسين للموبايل)
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const nav = document.querySelector('#mainNav');
+                const bsCollapse = new bootstrap.Collapse(nav, { toggle: false });
+                bsCollapse.hide();
+            });
+        });
+    </script>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.11/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/main.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
-
+  
 </body>
 </html>

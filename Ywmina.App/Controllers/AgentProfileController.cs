@@ -1,9 +1,13 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 using Ywmina.Core.Interface;
+using Ywmina.Infrastructure.Data;
 using Ywmina.Infrastructure.DTOS.AuthDTO.StepAgent;
 using Ywmina.Infrastructure.Entites;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Ywmina.App.Controllers
 {
@@ -13,15 +17,17 @@ namespace Ywmina.App.Controllers
         private readonly UserManager<AppUser> _userManager;
         private readonly IAgentService _agentService;
         private readonly IWebHostEnvironment _env;
+        private readonly AppDbContext _db;
 
-        public AgentProfileController(UserManager<AppUser> userManager, IAgentService agentService, IWebHostEnvironment env)
+        public AgentProfileController(UserManager<AppUser> userManager, IAgentService agentService, IWebHostEnvironment env, AppDbContext db)
         {
             _userManager = userManager;
             _agentService = agentService;
             _env = env;
+            _db = db;
         }
-        
-         
+
+
         public async Task<IActionResult> Index()
         {
             var userId = _userManager.GetUserId(User);
@@ -34,13 +40,14 @@ namespace Ywmina.App.Controllers
             ViewBag.Phone = profile?.PhoneNumber ?? "";
             ViewBag.DateOfBirth = profile?.DateOfBirth?.ToString("yyyy-MM-dd") ?? "";
             ViewBag.Nationality = profile?.Nationality ?? "";
+            ViewBag.Status = profile?.Status.ToString() ?? "";
          
             ViewBag.Address = profile?.Address ?? "";
             ViewBag.EducationLevel = profile?.LevelOfEducation ?? "";
             ViewBag.FieldOfStudy = profile?.FieldOfStudy ?? "";
             ViewBag.Institution = profile?.Institution ?? "";
-            ViewBag.InstitutionUrl = profile?.InstitutionURL ?? "";
-            ViewBag.EndDate = profile?.EndDate?.ToString("yyyy-MM-dd") ?? "";
+           // ViewBag.InstitutionUrl = profile?.InstitutionURL ?? "";
+            ViewBag.EndDate = profile?.EndYears;
             ViewBag.ProfilePictureUrl = user?.ProfilePictureUrl ?? "";
 
             // 🟢 Step 2
@@ -48,10 +55,8 @@ namespace Ywmina.App.Controllers
             ViewBag.YearsOfExperience = profile?.YearsOfExperience ?? 0;
             ViewBag.SkillsStep2 = profile?.Skills ?? "";
             ViewBag.Languages = profile.Languages?.Split(',').ToList() ?? new List<string>();
-            ViewBag.VoiceFileUrl = string.IsNullOrEmpty(profile?.VoiceRecord)
-                ? ""
-                : Url.Content(profile.VoiceRecord);
-            ViewBag.VoiceRecords = profile?.VoiceRecord ?? ""; // 👈 الجديد
+          
+            ViewBag.VoiceRecords = profile?.VoiceRecord ?? ""; 
 
             // 🟢 Step 3
             ViewBag.EmploymentType = profile?.EmploymentType ?? "Full-Time";
@@ -60,6 +65,8 @@ namespace Ywmina.App.Controllers
             ViewBag.SkillsStep3 = profile?.Skills ?? "";
             ViewBag.LinkedIn = profile?.LinkedInProfile ?? "";
             ViewBag.CvFileUrl = profile?.CvFilePath ?? "";
+            ViewBag.IsProfileCompleted = profile?.AppUser.IsProfileCompleted;
+
 
             return View();
         }
@@ -91,8 +98,8 @@ namespace Ywmina.App.Controllers
                     EducationLevel = profile.LevelOfEducation ?? "",
                     FieldOfStudy = profile.FieldOfStudy ?? "",
                     Institution = profile.Institution ?? "",
-                    InstitutionUrl = profile.InstitutionURL ?? "",
-                    EndDate = profile.EndDate?.ToString("yyyy-MM-dd") ?? "",
+                   // InstitutionUrl = profile.InstitutionURL ?? "",
+                    EndDate = profile.EndYears,
                     ProfilePictureUrl = user?.ProfilePictureUrl
                 };
 
