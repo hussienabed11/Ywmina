@@ -133,7 +133,5 @@ namespace Ywmina.App.Controllers
 
             return LocalRedirect(returnUrl);
         }
-
-
     }
 }

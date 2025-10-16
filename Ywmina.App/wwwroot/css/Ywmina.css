@@ -2132,3 +2132,191 @@ a {
     border-radius: 14px;
     background: #2B7FFF;
 }
+/* cashback */
+.profit-section {
+    background: #EAF6F3;
+}
+
+.profit-title {
+    background: linear-gradient(90deg, #14573A 0.04%, #00A991 118.23%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.profit-subtitle {
+    color: #627085;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.custom-card {
+    border-radius: 8px;
+    border: 0.8px solid rgba(98, 112, 133, 0.25);
+    background: #FFF;
+    transition: all 0.3s ease;
+}
+
+    .custom-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+.card-title {
+    color: #34564F;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.card-text {
+    color: #627085;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.profit-footer {
+    color: #28433E;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    max-width: 900px;
+    margin: 0 auto;
+}
+/* Responsive Adjustments */
+@media (max-width: 767px) {
+    .profit-title {
+        font-size: 28px;
+    }
+
+    .profit-subtitle, .profit-footer {
+        font-size: 16px;
+    }
+}
+/* industries */
+.industries-outsourcing-section {
+    background: #EAF6F3;
+    padding: 60px 0;
+}
+
+.industries-outsourcing-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.industries-outsourcing-title {
+    background: linear-gradient(90deg, #14573A 0.04%, #00A991 118.23%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: Poppins, sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.industries-outsourcing-desc {
+    color: #627085;
+    font-family: Poppins, sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.industries-outsourcing-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.industry-outsource-card {
+    display: flex;
+    width: 620px;
+    padding: 31px 22px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+    .industry-outsource-card:hover {
+        transform: translateY(-8px);
+    }
+
+.industry-outsource-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orange-gradient {
+    background: linear-gradient(90deg, #FB923C 0%, #F87171 100%);
+}
+
+.blue-gradient {
+    background: linear-gradient(90deg, #314158 0%, #009689 100%);
+}
+
+.green-gradient {
+    background: linear-gradient(90deg, #00AD89 0%, #73C0B0 100%);
+}
+
+.yellow-gradient {
+    background: linear-gradient(90deg, #FFD230 0%, #FB923C 100%);
+}
+
+.industry-outsource-title {
+    color: #14573A;
+    font-family: Poppins, sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.industry-outsource-text {
+    color: #627085;
+    font-family: Poppins, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    .industries-outsourcing-title {
+        font-size: 28px;
+    }
+
+    .industries-outsourcing-desc {
+        font-size: 16px;
+    }
+
+    .industry-outsource-card {
+        width: 100%;
+    }
+
+    .industry-outsource-title {
+        font-size: 20px;
+    }
+
+    .industry-outsource-text {
+        font-size: 15px;
+    }
+}
