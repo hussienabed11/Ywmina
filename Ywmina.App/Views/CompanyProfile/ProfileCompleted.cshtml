@@ -1,8 +1,9 @@
 ﻿
 @{
-    ViewData["Title"] = "ProfileCompleted";
+    ViewData["Title"] = "Profile Completed";
     Layout = "~/Views/Shared/_CompanyDashboard.cshtml";
 }
+@inject JsonLocalizationService L
 
 @* 
 @{
@@ -210,9 +211,9 @@
             </svg>
         </div>
 
-        <h1 class="title">Congratulations!</h1>
+        <h1 class="title">@L.GetValue("Congratulations")</h1>
         <p class="subtitle">
-            Your profile has been successfully completed and submitted. Our team will review your information shortly.
+            @L.GetValue("ProfileCompleted")
             <br>
         </p>
 
@@ -221,8 +222,9 @@
                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                 <polyline points="9 22 9 12 15 12 15 22"></polyline>
             </svg>
-            Go to Profile
+            @L.GetValue("GoToProfile")
         </button>
+
 
         <!-- Optional Illustration -->
         <!--

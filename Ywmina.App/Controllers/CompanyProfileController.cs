@@ -11,6 +11,9 @@ using Ywmina.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Ywmina.Infrastructure.DTOS;
+using Ywmina.Infrastructure.Enum;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Ywmina.App.Controllers
 {
@@ -41,6 +44,9 @@ namespace Ywmina.App.Controllers
         {
             var userId = _userManager.GetUserId(User);
             var company = await _companyService.GetCompanyByUserIdAsync(userId);
+            if (company.Status != CompanyStatus.Approved)
+                return RedirectToAction("Meet", "Home");
+
             var user = await _userManager.FindByIdAsync(userId);
 
             ViewBag.CompanyName = user?.FullName ?? "";
@@ -122,6 +128,11 @@ namespace Ywmina.App.Controllers
         {
             try
             {
+                var userId2 = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+                var company2 = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId2);
+                if (company2.Status != CompanyStatus.Approved)
+                    return RedirectToAction("Meet", "Home");
+
                 if (string.IsNullOrWhiteSpace(CompanyName))
                     return Json(new { success = false, errors = new[] { "Company name is required." } });
 
@@ -199,6 +210,11 @@ namespace Ywmina.App.Controllers
         {
             try
             {
+                var userId2 = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+                var company2 = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId2);
+                if (company2.Status != CompanyStatus.Approved)
+                    return RedirectToAction("Meet", "Home");
+
                 var userId = _userManager.GetUserId(User);
                 var company = await _db.Companies.Include(x=>x.AppUser).FirstOrDefaultAsync(c => c.UserId == userId);
                 if (company == null)
@@ -235,6 +251,8 @@ namespace Ywmina.App.Controllers
         {
             var userId = _httpContextAccessor.HttpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+            if (company.Status != CompanyStatus.Approved)
+                return RedirectToAction("Meet", "Home");
 
             var countRequest = await _db.CompanyRequests
               .Where(a => a.CompanyId == company.UserId)
@@ -260,6 +278,11 @@ namespace Ywmina.App.Controllers
 
         public async Task<IActionResult> MyAgentDetails(string id)
         {
+            var userId = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+            if (company.Status != CompanyStatus.Approved)
+                return RedirectToAction("Meet", "Home");
+
             if (id == null)
                 return NotFound("User Not Exist!");
             var data = await _agentService.GetAgentDetailsAsync(id);
@@ -271,6 +294,9 @@ namespace Ywmina.App.Controllers
         public async Task<IActionResult> Shifts(int page = 1, int pageSize = 10)
         {
             var userId = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+            if (company.Status != CompanyStatus.Approved)
+                return RedirectToAction("Meet", "Home");
 
             var data = await _db.Shifts
                 .Where(x => x.CompanyId == userId)
@@ -295,6 +321,11 @@ namespace Ywmina.App.Controllers
         // Hiring Requests
         public async Task<IActionResult> HiringRequests()
         {
+            var userId = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+            if (company.Status != CompanyStatus.Approved)
+                return RedirectToAction("Meet", "Home");
+
             var model = new CompanyRequestDto
             {
                 Requests = await _companyService.GetRequestsAsync()
@@ -307,6 +338,10 @@ namespace Ywmina.App.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> HiringRequests(CompanyRequestDto model)
         {
+            var userId = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+            if (company.Status != CompanyStatus.Approved)
+                return RedirectToAction("Meet", "Home");
             if (!ModelState.IsValid)
             {
                 // لو في خطأ رجع مع نفس الريكويستس
@@ -320,6 +355,11 @@ namespace Ywmina.App.Controllers
         [HttpPost]
         public async Task<IActionResult> DeleteRequest(int id)
         {
+            var userId = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var company = await _db.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+            if (company.Status != CompanyStatus.Approved)
+                return RedirectToAction("Meet", "Home");
+
             var request = await _db.CompanyRequests.FindAsync(id);
             if (request == null) return NotFound();
 

@@ -26,10 +26,23 @@ namespace Ywmina.Core.Services
             email.Body = new TextPart(TextFormat.Html) { Text = body };
 
             using var smtp = new MailKit.Net.Smtp.SmtpClient();
-            await smtp.ConnectAsync(emailSettings["SmtpServer"], int.Parse(emailSettings["Port"]), MailKit.Security.SecureSocketOptions.StartTls);
-            await smtp.AuthenticateAsync(emailSettings["Username"], emailSettings["Password"]);
-            await smtp.SendAsync(email);
-            await smtp.DisconnectAsync(true);
+
+            try
+            {
+                await smtp.ConnectAsync(emailSettings["SmtpServer"], int.Parse(emailSettings["Port"]), MailKit.Security.SecureSocketOptions.StartTls);
+                await smtp.AuthenticateAsync(emailSettings["Username"], emailSettings["Password"]);
+                await smtp.SendAsync(email);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"❌ فشل إرسال البريد: {ex.Message}");
+                throw; // أو ممكن ترجع false لو عايز تتحكم
+            }
+            finally
+            {
+                await smtp.DisconnectAsync(true);
+            }
         }
+
     }
 }

@@ -4,6 +4,7 @@
     ViewData["Title"] = "MyAgent Details";
     Layout = "~/Views/Shared/_CompanyDashboard.cshtml";
 }
+@inject JsonLocalizationService L
 
 
 <head>
@@ -134,109 +135,103 @@
 
         <!-- Back button -->
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-bottom:12px;">
-            <button class="btn btn-sm js-back-to-list" onclick="window.location.href='/Admin/ManageAgent'">← Back</button>
+            <button class="btn btn-sm js-back-to-list" onclick="window.location.href='/Admin/ManageAgent'">
+                ← @L.GetValue("Back")
+            </button>
         </div>
-
 
         <div class="form-container">
 
             <!-- ================= PROFILE SECTION ================= -->
-            <h4 class="section-title">Agent Profile</h4>
+            <h4 class="section-title">@L.GetValue("AgentProfile")</h4>
 
             <div class="text-center mb-3">
                 @if (!string.IsNullOrEmpty(Model.Photo))
                 {
-                    <img src="~/uploads/@Model.Photo" alt="Profile" class="user-img2" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
+                    <img src="~/uploads/@Model.Photo" alt="@L.GetValue("Profile")" class="user-img2" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
                 }
                 else
                 {
-                    <img src="~/dashboards/agent/Ellipse 4.svg" alt="Profile" class="user-img2" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
+                    <img src="~/dashboards/agent/Ellipse 4.svg" alt="@L.GetValue("DefaultProfile")" class="user-img2" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
                 }
             </div>
 
             <div class="form-group">
-                <label>Full Name</label>
+                <label>@L.GetValue("FullName")</label>
                 <input type="text" value="@Model.FullName" readonly />
             </div>
 
             <div class="form-group">
-                <label>Phone Number</label>
+                <label>@L.GetValue("PhoneNumber")</label>
                 <input type="tel" value="@Model.PhoneNumber" readonly />
             </div>
 
             <div class="form-group">
-                <label>Date of Birth</label>
+                <label>@L.GetValue("DateOfBirth")</label>
                 <input type="date" value="@(Model.DateOfBirth?.ToString("yyyy-MM-dd"))" readonly />
             </div>
 
             <div class="form-group">
-                <label>Nationality</label>
+                <label>@L.GetValue("Nationality")</label>
                 <input type="text" value="@Model.Nationality" readonly />
             </div>
 
             <div class="form-group">
-                <label>Address</label>
+                <label>@L.GetValue("Address")</label>
                 <input type="text" value="@Model.Address" readonly />
             </div>
 
             <!-- ================= EDUCATION ================= -->
-            <h4 class="section-title">Education</h4>
+            <h4 class="section-title">@L.GetValue("Education")</h4>
 
             <div class="row">
                 <div class="form-group">
-                    <label>Field of Study</label>
+                    <label>@L.GetValue("FieldOfStudy")</label>
                     <input type="text" value="@Model.FieldOfStudy" readonly />
                 </div>
                 <div class="form-group">
-                    <label>Education Level</label>
+                    <label>@L.GetValue("EducationLevel")</label>
                     <input type="text" value="@Model.LevelOfEducation" readonly />
                 </div>
             </div>
 
             <div class="row">
                 <div class="form-group">
-                    <label>Graduation Date</label>
+                    <label>@L.GetValue("GraduationDate")</label>
                     <input type="date" value="@(Model.EndDate?.ToString("yyyy-MM-dd"))" readonly />
                 </div>
                 <div class="form-group">
-                    <label>Institution Name</label>
+                    <label>@L.GetValue("InstitutionName")</label>
                     <input type="text" value="@Model.Institution" readonly />
                 </div>
             </div>
 
-            <div class="form-group">
-                <label>Graduation Date</label>
-                <input type="date" value="@(Model.EndDate?.ToString("yyyy-MM-dd"))" readonly />
-            </div>
-
             <!-- ================= JOB INFO ================= -->
-            <h4 class="section-title">Job Information</h4>
+            <h4 class="section-title">@L.GetValue("JobInformation")</h4>
 
             <div class="form-group">
-                <label>Current Job Title</label>
+                <label>@L.GetValue("CurrentJobTitle")</label>
                 <input type="text" value="@Model.CurrentJobTitle" readonly />
             </div>
 
             <div class="form-group">
-                <label>Years of Experience</label>
+                <label>@L.GetValue("YearsOfExperience")</label>
                 <input type="text" value="@Model.YearsOfExperience" readonly />
             </div>
 
             <div class="form-group">
-                <label>Skills</label>
+                <label>@L.GetValue("Skills")</label>
                 <input type="text" value="@Model.Skills" readonly />
             </div>
 
             <!-- ================= LANGUAGES ================= -->
-            <h4 class="section-title">Languages</h4>
-            <p class="voice-desc">Languages the agent can speak fluently or prefers to communicate in:</p>
+            <h4 class="section-title">@L.GetValue("Languages")</h4>
+            <p class="voice-desc">@L.GetValue("LanguagesDesc")</p>
             <input type="text" value="@Model.Languages" readonly />
 
             <!-- ================= VOICE INTRODUCTION ================= -->
-            <h4 class="section-title">Voice Introduction</h4>
-            <p class="voice-desc">
-                Short introduction about the agent in the languages they speak.
-            </p>
+            <h4 class="section-title">@L.GetValue("VoiceIntroduction")</h4>
+            <p class="voice-desc">@L.GetValue("VoiceIntroDesc")</p>
 
             @if (!string.IsNullOrEmpty(Model.VoiceRecord))
             {
@@ -249,10 +244,10 @@
                         var lang = parts[0];
                         var fileName = parts[1].Trim();
                         <div class="form-group">
-                            <label>@lang Voice:</label>
+                            <label>@lang @L.GetValue("Voice"):</label>
                             <audio controls style="width:100%; border-radius:6px;">
                                 <source src="@Url.Content(fileName)" type="audio/wav" />
-                                Your browser does not support audio.
+                                @L.GetValue("NoAudioSupport")
                             </audio>
                         </div>
                     }
@@ -260,40 +255,34 @@
             }
 
             <!-- ================= EMPLOYMENT INFO ================= -->
-            <h4 class="section-title">Employment Info</h4>
+            <h4 class="section-title">@L.GetValue("EmploymentInfo")</h4>
 
             <div class="form-group">
-                <label>Employment Type</label>
+                <label>@L.GetValue("EmploymentType")</label>
                 <input type="text" value="@Model.EmploymentType" readonly />
             </div>
-@* 
-            <div class="form-group">
-                <label>Expected Salary</label>
-                <input type="text" value="@Model.ExpectedSalary?.ToString("C")" readonly />
-            </div> *@
 
             <div class="form-group">
-                <label>LinkedIn Profile</label>
+                <label>@L.GetValue("LinkedInProfile")</label>
                 <input type="text" value="@Model.LinkedInProfile" readonly />
             </div>
 
             <!-- ================= COVER LETTER ================= -->
-            <h4 class="section-title">Cover Letter / Notes</h4>
+            <h4 class="section-title">@L.GetValue("CoverLetter")</h4>
             <textarea class="notes-textarea" readonly>@Model.NotesCoverLetter</textarea>
 
             <!-- ================= CV FILE ================= -->
-            <h4 class="section-title">CV</h4>
+            <h4 class="section-title">@L.GetValue("CV")</h4>
             @if (!string.IsNullOrEmpty(Model.CvFilePath))
             {
                 <a href="@Model.CvFilePath" target="_blank" class="btn btn-sm btn-outline-primary mt-2">
-                    View CV
+                    @L.GetValue("ViewCV")
                 </a>
             }
 
         </div>
     </div>
 </main>
-
 @section Scripts {
     <script>
         document.addEventListener('DOMContentLoaded', () => {

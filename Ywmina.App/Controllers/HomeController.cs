@@ -92,20 +92,31 @@ namespace Ywmina.App.Controllers
                 var To = subscriptionDto.Email;
                 var Subject = "Welcome to Ywmina!";
                 var Body = $@"
-<div style='font-family: Arial, sans-serif; color: #333; line-height: 1.6; padding: 20px;'>
-    <h2 style='color: #5AE0C5; margin-bottom: 15px;'>Thank you for joining Early Access!</h2>
-    <p style='font-size: 16px; margin-bottom: 25px;'>
-        We're excited to have you on board. You'll receive all the latest updates and news from us directly in your inbox.
-    </p>
-    <p style='text-align: center;'>
+<div style='font-family: Segoe UI, Arial, sans-serif; background-color: #f6f8fa; padding: 40px 0; text-align: center;'>
+    <div style='max-width: 600px; margin: auto; background-color: #ffffff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); padding: 40px;'>
+        
+        <h2 style='color: #333; margin-bottom: 15px;'>Thank you for joining <span style='color: #5AE0C5;'>Early Access!</span></h2>
+        
+        <p style='font-size: 16px; color: #555; line-height: 1.8; margin-bottom: 30px;'>
+            We're thrilled to have you on board! 🎉<br/>
+            You'll now receive the latest updates, news, and exclusive previews from <strong style='color:#5AE0C5;'>YWMINA</strong> directly to your inbox.
+        </p>
+
         <a href='https://ywmina.com' 
-           style='background-color:#5AE0C5; color:#fff; text-decoration:none; padding:12px 25px; border-radius:5px; font-weight:bold; display:inline-block;'>
+           style='background-color:#5AE0C5; color:#fff; text-decoration:none; padding:14px 35px; border-radius:6px; display:inline-block; font-weight:600; letter-spacing:0.5px;'>
            Visit Our Website
         </a>
-    </p>
-    <hr style='border:none; border-top:1px solid #eee; margin:30px 0;'/>
-    <p style='font-size:12px; color:#888; text-align:center;'>YWMINA Team</p>
+
+        <p style='font-size:14px; color:#777; margin-top:40px;'>
+            If you didn’t subscribe, you can safely ignore this email.
+        </p>
+
+        <hr style='border:none; border-top:1px solid #eee; margin:30px 0;' />
+        
+        <p style='font-size:13px; color:#aaa; margin:0;'>© 2025 YWMINA Team</p>
+    </div>
 </div>";
+
 
                 await _emailService.SendEmailAsync(To, Subject, Body);
             }

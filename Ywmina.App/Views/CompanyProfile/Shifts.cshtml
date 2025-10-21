@@ -5,6 +5,7 @@
     Layout = "~/Views/Shared/_CompanyDashboard.cshtml";
     ViewBag.ActivePage = "Shifts";
 }
+@inject JsonLocalizationService L
 
 
 <!-- content -->
@@ -15,7 +16,7 @@
     <div class="table-responsive section">
         <!-- Search Box -->
         <div class="search-box d-flex align-items-center justify-content-between">
-            <input type="text" id="searchInput" class="search-text" placeholder="Search..." />
+            <input type="text" id="searchInput" class="search-text" placeholder="@L.GetValue("Search")" />
             <span class="search-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path d="M9.64659 10.354C8.66059 11.1793 7.39059 11.6773 6.00592 11.6773C2.87459 11.6773 0.333252 9.136 0.333252 6.00534C0.333252 2.87467 2.87459 0.333336 6.00592 0.333336C9.13592 0.333336 11.6779 2.87467 11.6779 6.00534C11.6779 7.39067 11.1799 8.66134 10.3546 9.646L13.5206 12.8127C13.6179 12.91 13.6666 13.038 13.6666 13.1667C13.6666 13.558 13.3086 13.6667 13.1666 13.6667C13.0386 13.6667 12.9106 13.618 12.8126 13.52L9.64659 10.354ZM6.00592 1.334C3.42725 1.334 1.33459 3.42734 1.33459 6.00534C1.33459 8.58334 3.42725 10.6767 6.00592 10.6767C8.58325 10.6767 10.6773 8.58334 10.6773 6.00534C10.6773 3.42734 8.58325 1.334 6.00592 1.334Z"
@@ -27,10 +28,10 @@
         <table id="agentsTable" class="table_align_middle">
             <thead>
                 <tr>
-                    <th>Date</th>
-                    <th>Interval</th>
-                    <th>Agents Needed</th>
-                    <th>Agents Booked</th>
+                    <th>@L.GetValue("Date")</th>
+                    <th>@L.GetValue("Interval")</th>
+                    <th>@L.GetValue("AgentsNeeded")</th>
+                    <th>@L.GetValue("AgentsBooked")</th>
                 </tr>
             </thead>
             <tbody>
@@ -49,6 +50,7 @@
                 }
             </tbody>
         </table>
+
 
         <script>
             document.addEventListener('DOMContentLoaded', function () {

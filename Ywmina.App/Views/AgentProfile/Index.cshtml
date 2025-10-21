@@ -98,12 +98,12 @@
 
                     <div class="form-row">
                         <div class="form-group col-md-6">
-                            <label for="DateOfBirth" class="form-label">Date of Birth</label>
+                            <label for="DateOfBirth" class="form-label">Date of Birth <span class="required">*</span></label>
                             <input name="DateOfBirth" type="date" id="DateOfBirth" class="form-control" value="@ViewBag.DateOfBirth" />
                             <span class="text-danger field-validation" data-valmsg-for="DateOfBirth"></span>
                         </div>
                         <div class="form-group col-md-6">
-                            <label for="Nationality" class="form-label">Nationality</label>
+                            <label for="Nationality" class="form-label">Nationality <span class="required">*</span></label>
                             <input name="Nationality" id="Nationality" class="form-control" placeholder="Enter your Nationality" value="@ViewBag.Nationality" />
                             <span class="text-danger field-validation" data-valmsg-for="Nationality"></span>
                         </div>
@@ -111,7 +111,7 @@
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="Address" class="form-label">Address</label>
+                            <label for="Address" class="form-label">Address <span class="required">*</span></label>
                             <input name="Address" id="Address" class="form-control" placeholder="Enter your address" value="@ViewBag.Address" />
                             <span class="text-danger field-validation" data-valmsg-for="Address"></span>
                         </div>
@@ -126,7 +126,7 @@
                                 <span class="text-danger field-validation" data-valmsg-for="EducationLevel"></span>
                             </div> *@
                             <div class="form-group col-md-6">
-                                <label for="EducationLevel" class="form-label">Level of Education</label>
+                                <label for="EducationLevel" class="form-label">Level of Education <span class="required">*</span></label>
                                 <select name="EducationLevel" id="EducationLevel" class="form-control">
                                     <option  value="">-- Select education level --</option>
                                     <option value="First Year" selected="@(ViewBag.EducationLevel == "First Year" ? "selected" : "")">First Year</option>
@@ -139,7 +139,7 @@
                             </div>
 
                             <div class="form-group col-md-6">
-                                <label for="FieldOfStudy" class="form-label">Field of Study</label>
+                                <label for="FieldOfStudy" class="form-label">Field of Study <span class="required">*</span></label>
                                 <input name="FieldOfStudy" id="FieldOfStudy" class="form-control" placeholder="Enter field of study" value="@ViewBag.FieldOfStudy" />
                                 <span class="text-danger field-validation" data-valmsg-for="FieldOfStudy"></span>
                             </div>
@@ -147,18 +147,18 @@
 
                         <div class="form-row">
                             <div class="form-group col-md-6">
-                                <label for="Institution" class="form-label">Institution</label>
+                                <label for="Institution" class="form-label">Institution <span class="required">*</span></label>
                                 <input name="Institution" id="Institution" class="form-control" placeholder="Enter institution" value="@ViewBag.Institution" />
                                 <span class="text-danger field-validation" data-valmsg-for="Institution"></span>
                             </div>
 
                                 <div class="form-group col-md-6">
-                                    <label for="EndDate" class="form-label">Year of Graduation</label>
-                                    <input type="number" name="EndDate" id="EndDate"
+                                <label for="EndDate" class="form-label">Year of Graduation <span class="required">*</span></label>
+                                <input type="number" name="EndDate" placeholder="Year of Graduation" id="EndDate"
                                            class="form-control"
-                                           min="1950" max="@DateTime.Now.AddYears(10)"
+                                           min="1950" max="@DateTime.Now.AddYears(30)"
                                            value="@ViewBag.EndDate" />
-                                    <span class="text-danger field-validation" data-valmsg-for="EndDate"></span>
+                                <span class="text-danger field-validation" data-valmsg-for="Graduation"></span>
                                 </div>
                           @*   <div class="form-group col-md-6">
                                 <label for="InstitutionUrl" class="form-label">Institution URL</label>
@@ -198,7 +198,7 @@
 
                         <div class="form-row">
                             <div class="form-group col-md-6">
-                                <label for="YearsOfExperience" class="form-label">Years of Experience</label>
+                                <label for="YearsOfExperience" class="form-label">Years of Experience <span class="required">*</span></label>
                                 <input name="YearsOfExperience" type="number" class="form-control" placeholder="Years of Experience" value="@ViewBag.YearsOfExperience" />
                                 <span class="text-danger field-validation" data-valmsg-for="YearsOfExperience"></span>
                             </div>
@@ -213,7 +213,7 @@
                     <div class="form-section">
                         <h3 class="section-title">Languages</h3>
                         <div class="form-group">
-                            <label class="form-label d-block mb-3">Select Languages</label>
+                            <label class="form-label d-block mb-3">Select Languages <span class="required">*</span></label>
                             <div class="language-selection">
                                 <div class="language-option">
                                     <input type="checkbox" class="btn-check" name="Language" value="English" id="langEnglish"
@@ -273,7 +273,7 @@
                         <h3 class="section-title">Employment Preferences</h3>
                         <div class="form-row">
                             <div class="form-group col-md-6">
-                                <label for="EmploymentType" class="form-label">Employment Type</label>
+                                <label for="EmploymentType" class="form-label">Employment Type <span class="required">*</span></label>
                                 <select name="EmploymentType" class="form-control">
                                     <option value="Full-Time" selected="@(ViewBag.EmploymentType == "Full-Time")">Full-Time</option>
                                     <option value="Part-Time" selected="@(ViewBag.EmploymentType == "Part-Time")">Part-Time</option>
@@ -281,7 +281,7 @@
                                 <span class="text-danger field-validation" data-valmsg-for="EmploymentType"></span>
                             </div>
                             <div class="form-group col-md-6">
-                                <label for="ExpectedSalary" class="form-label">Expected Salary / Hourly Rate ($)</label>
+                                <label for="ExpectedSalary" class="form-label">Expected Salary / Hourly Rate ($) <span class="required">*</span></label>
                                 <input name="ExpectedSalary" type="number" step="0.01" class="form-control" placeholder="Expected Salary / Hourly Rate" value="@ViewBag.ExpectedSalary" />
                                 <span class="text-danger field-validation" data-valmsg-for="ExpectedSalary"></span>
                             </div>
@@ -291,7 +291,7 @@
                     <div class="form-section">
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="CoverLetter" class="form-label">Notes / Cover Letter</label>
+                                <label for="CoverLetter" class="form-label">Notes / Cover Letter <span class="required">*</span></label>
                                 <textarea name="CoverLetter" class="form-control textarea-control" placeholder="Tell us about yourself..." rows="5">@ViewBag.CoverLetter</textarea>
                                 <span class="text-danger field-validation" data-valmsg-for="CoverLetter"></span>
                             </div>
@@ -306,8 +306,8 @@
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="LinkedIn" class="form-label">LinkedIn URL</label>
-                                <input name="LinkedIn" class="form-control" placeholder="LinkedIn URL" value="@ViewBag.LinkedIn" />
+                                <label for="LinkedInProfile" class="form-label">LinkedIn URL</label>
+                                <input id="LinkedInProfile" name="LinkedInProfile" class="form-control" placeholder="LinkedIn URL" value="@ViewBag.LinkedIn" />
                                 <span class="text-danger field-validation" data-valmsg-for="LinkedIn"></span>
                             </div>
                         </div>
@@ -317,7 +317,7 @@
                     <div class="form-section">
                         <h3 class="section-title">Upload Documents</h3>
                         <div class="form-group">
-                            <label for="CvFile" class="form-label">Upload CV</label>
+                            <label for="CvFile" class="form-label">Upload CV <span class="required">*</span></label>
                             <div class="file-upload-container">
                                 <input name="CvFile" type="file" accept=".pdf,.doc,.docx" class="form-control file-input" id="CvFile" onchange="showFileName(this)" />
                                 <div class="file-upload-text">
@@ -436,7 +436,164 @@
                     checkbox.addEventListener('change', renderVoiceRecordings);
                 });
             }
+
+            // إضافة event listeners للتحقق الفوري
+            initializeFieldValidation();
         });
+
+        // دالة لتهيئة التحقق من الحقول
+        function initializeFieldValidation() {
+            const requiredInputs = document.querySelectorAll('input[required], textarea[required], select[required]');
+            requiredInputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+
+                input.addEventListener('input', function() {
+                    clearFieldError(this);
+                });
+            });
+        }
+
+        // دالة للتحقق من حقل فردي
+        function validateField(field) {
+            const fieldName = field.name;
+            const errorSpan = document.querySelector(`[data-valmsg-for="${fieldName}"]`);
+            
+            if (!field.value.trim()) {
+                const fieldLabel = field.labels[0]?.textContent?.replace('*', '').trim() || fieldName;
+                showFieldError(field, `${fieldLabel} is required`);
+                return false;
+            }
+
+            // تحقق إضافي من البريد الإلكتروني
+            if (fieldName === 'Email' && field.value.trim()) {
+                if (!isValidEmail(field.value)) {
+                    showFieldError(field, 'Please enter a valid email address');
+                    return false;
+                }
+            }
+
+            clearFieldError(field);
+            return true;
+        }
+
+        // دالة لعرض خطأ لحقل معين
+        function showFieldError(field, message) {
+            const fieldName = field.name;
+            const errorSpan = document.querySelector(`[data-valmsg-for="${fieldName}"]`);
+            
+            if (errorSpan) {
+                errorSpan.textContent = message;
+                errorSpan.style.display = 'block';
+                errorSpan.style.color = '#dc3545';
+                field.style.borderColor = '#dc3545';
+                field.classList.add('is-invalid');
+            }
+        }
+
+        // دالة لمسح خطأ الحقل
+        function clearFieldError(field) {
+            const fieldName = field.name;
+            const errorSpan = document.querySelector(`[data-valmsg-for="${fieldName}"]`);
+            
+            if (errorSpan) {
+                errorSpan.textContent = '';
+                errorSpan.style.display = 'none';
+                field.style.borderColor = '';
+                field.classList.remove('is-invalid');
+            }
+        }
+
+        // دالة للتحقق من صحة البريد الإلكتروني
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // دالة للتحقق من جميع الحقول المطلوبة في خطوة معينة
+        function validateStep(step) {
+            let isValid = true;
+            
+            // إخفاء جميع رسائل الخطأ أولاً
+            document.querySelectorAll(`#step${step} .field-validation`).forEach(el => {
+                el.textContent = '';
+                el.style.display = 'none';
+            });
+
+            document.querySelectorAll(`#step${step} .form-control`).forEach(field => {
+                field.style.borderColor = '';
+                field.classList.remove('is-invalid');
+            });
+
+            // التحقق من الحقول بناءً على الخطوة
+            if (step === 1) {
+                const requiredFields = ['FullName', 'Email', 'Phone', 'DateOfBirth', 'Nationality', 'Address', 'EducationLevel', 'FieldOfStudy', 'Graduation'];
+                
+                requiredFields.forEach(fieldName => {
+                    const field = document.querySelector(`[name="${fieldName}"]`);
+                    if (field && !validateField(field)) {
+                        isValid = false;
+                    }
+                });
+
+            } else if (step === 2) {
+                // الحقول النصية
+                const requiredFields = ['CurrentJobTitle', 'YearsOfExperience'];
+                requiredFields.forEach(fieldName => {
+                    const field = document.querySelector(`[name="${fieldName}"]`);
+                    if (field && !validateField(field)) {
+                        isValid = false;
+                    }
+                });
+
+                // التحقق من اللغات المختارة
+                const languageCheckboxes = document.querySelectorAll('input[name="Language"]:checked');
+                const languageError = document.querySelector(`[data-valmsg-for="Language"]`);
+                if (languageCheckboxes.length === 0) {
+                    isValid = false;
+                    if (languageError) {
+                        languageError.textContent = 'Please select at least one language';
+                        languageError.style.display = 'block';
+                        languageError.style.color = '#dc3545';
+                    }
+                } else {
+                    if (languageError) {
+                        languageError.style.display = 'none';
+                    }
+                }
+
+            } else if (step === 3) {
+                const requiredFields = ['EmploymentType', 'ExpectedSalary', 'CoverLetter'];
+                
+                requiredFields.forEach(fieldName => {
+                    const field = document.querySelector(`[name="${fieldName}"]`);
+                    if (field && !validateField(field)) {
+                        isValid = false;
+                    }
+                });
+
+                // التحقق من ملف السيرة الذاتية
+                const cvFileInput = document.getElementById('CvFile');
+                const cvError = document.querySelector(`[data-valmsg-for="CvFile"]`);
+                const hasExistingCv = '@(!string.IsNullOrEmpty(ViewBag.CvFileUrl))' === 'True';
+                
+                if (!cvFileInput.files.length && !hasExistingCv) {
+                    isValid = false;
+                    if (cvError) {
+                        cvError.textContent = 'CV file is required';
+                        cvError.style.display = 'block';
+                        cvError.style.color = '#dc3545';
+                    }
+                } else {
+                    if (cvError) {
+                        cvError.style.display = 'none';
+                    }
+                }
+            }
+
+            return isValid;
+        }
 
         function renderVoiceRecordings() {
             const container = document.getElementById('voiceRecordingsContainer');
@@ -609,6 +766,16 @@
         }
 
         async function saveStep(step) {
+            // التحقق من الصحة قبل الإرسال
+            if (!validateStep(step)) {
+                // التمرير إلى أول خطأ
+                const firstError = document.querySelector(`#step${step} .field-validation[style*="display: block"]`);
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
             const form = document.getElementById('form-step' + step);
             if (!form) {
                 alert('Form not found!');
@@ -729,7 +896,10 @@
 
         function clearValidationErrors() {
             document.querySelectorAll('.field-validation').forEach(el => {
-                if (el) el.textContent = '';
+                if (el) {
+                    el.textContent = '';
+                    el.style.display = 'none';
+                }
             });
             document.querySelectorAll('.form-control').forEach(el => {
                 if (el) el.classList.remove('is-invalid');
@@ -742,16 +912,21 @@
             if (!errors) return;
 
             if (Array.isArray(errors)) {
+                // إذا كانت الأخطاء كمصفوفة نصية
                 alert(errors[0]);
             } else if (typeof errors === 'object') {
+                // إذا كانت الأخطاء ككائن
                 for (const [field, messages] of Object.entries(errors)) {
                     const errorDiv = document.querySelector(`[data-valmsg-for="${field}"]`);
                     const inputField = document.querySelector(`[name="${field}"]`);
 
                     if (errorDiv && Array.isArray(messages) && messages.length > 0) {
                         errorDiv.textContent = messages[0];
+                        errorDiv.style.display = 'block';
+                        errorDiv.style.color = '#dc3545';
                         if (inputField) {
                             inputField.classList.add('is-invalid');
+                            inputField.style.borderColor = '#dc3545';
                         }
                     }
                 }
@@ -1571,3 +1746,34 @@
     }
 </style>
 
+<style>
+    .text-danger {
+        color: #dc3545 !important;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        display: none;
+    }
+
+    .field-validation {
+        display: block;
+    }
+
+    .form-control.error {
+        border-color: #dc3545 !important;
+    }
+
+    .required {
+        color: #dc3545;
+    }
+
+    /* تنسيق إضافي لتحسين المظهر */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+</style>

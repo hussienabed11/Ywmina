@@ -41,13 +41,15 @@ namespace Ywmina.App.Controllers
         private readonly UserManager<AppUser> _userManager;
         private readonly ICompanyService _companyService;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly SignInManager<AppUser> _signInManager;
 
 
-        private readonly string AccountId = "6CxeAgWbQTu0A5odTAJa4A";       // ضع الـ Account ID هنا
-        private readonly string ClientId = "UNwxituTT5WQ2ZKd5aGGzQ";         // ضع الـ Client ID هنا
-        private readonly string ClientSecret = "FlP5yQYco9J7Ty06afhxqoHE2cZOIIjp"; // ضع الـ Client Secret هنا
 
-        public AdminController(AppDbContext db, IAgentService agentService, IWebHostEnvironment env, UserManager<AppUser> userManager, ICompanyService companyService, IHttpContextAccessor httpContextAccessor)
+        private readonly string AccountId = "LBuy0U6ARNadr-q7pFfEcQ";       // ضع الـ Account ID هنا
+        private readonly string ClientId = "dK60nLLbS0mEH7bw_vlxbA";         // ضع الـ Client ID هنا
+        private readonly string ClientSecret = "m2N7Uor7m87GbxL6QxcuWtZRVkBQFcJN"; // ضع الـ Client Secret هنا
+
+        public AdminController(AppDbContext db, IAgentService agentService, IWebHostEnvironment env, UserManager<AppUser> userManager, ICompanyService companyService, IHttpContextAccessor httpContextAccessor, SignInManager<AppUser> signInManager)
         {
             _db = db;
             _agentService = agentService;
@@ -55,6 +57,7 @@ namespace Ywmina.App.Controllers
             _userManager = userManager;
             _companyService = companyService;
             _httpContextAccessor = httpContextAccessor;
+            _signInManager = signInManager;
         }
 
 
@@ -265,10 +268,10 @@ namespace Ywmina.App.Controllers
 
         private async Task SendInterviewEmailAsync(string toEmail, string userName, DateTime interviewTime, string meetingLink)
         {
-            var smtpClient = new SmtpClient("smtp.gmail.com")
+            var smtpClient = new SmtpClient("smtp.office365.com")
             {
                 Port = 587,
-                Credentials = new NetworkCredential("rawanhejaziiii@gmail.com", "foraycpzwifjlkma"),
+                Credentials = new NetworkCredential("info@ywmina.com", "wrgfggrkjtbzqwvm"),
                 EnableSsl = true,
             };
 
@@ -276,7 +279,7 @@ namespace Ywmina.App.Controllers
 
             var mail = new MailMessage
             {
-                From = new MailAddress("rawanhejaziiii@gmail.com", "Ywmina Support"),
+                From = new MailAddress("info@ywmina.com", "Ywmina Team"),
                 Subject = "Your Interview Schedule",
                 IsBodyHtml = true,
                 Body = $@"
@@ -293,7 +296,7 @@ namespace Ywmina.App.Controllers
                 </p>
 
                 <div style='text-align:center;margin-top:30px;'>
-                    <a href='{meetingLink}' style='background-color:#e74818;color:white;text-decoration:none;padding:12px 25px;border-radius:8px;font-size:16px;'>Join Meeting</a>
+                    <a href='{meetingLink}' style='background-color:#5AE0C5;color:white;text-decoration:none;padding:12px 25px;border-radius:8px;font-size:16px;'>Join Meeting</a>
                 </div>
 
                 <p style='font-size:14px;color:#777;margin-top:30px;'>
@@ -447,7 +450,6 @@ namespace Ywmina.App.Controllers
         }
 
 
-
         [HttpPost]
         public async Task<IActionResult> UpdateStatusComp(string id, string actionType)
         {
@@ -455,30 +457,30 @@ namespace Ywmina.App.Controllers
             if (comp == null) return NotFound();
 
             if (actionType == "accept")
-                comp.Status = CompanyStatus.Approved;
-            if (actionType == "reject")
             {
-                comp.Status = CompanyStatus.Rejected; // غيّر الحالة
-                await _db.SaveChangesAsync();
+                comp.Status = CompanyStatus.Approved;
+            }
+            else if (actionType == "reject")
+            {
+                comp.Status = CompanyStatus.Rejected;
 
                 var user = comp.AppUser;
                 if (user != null)
                 {
-                    user.SecurityStamp = Guid.NewGuid().ToString();
-                    await _userManager.UpdateAsync(user);
+                    // طريقة أكيدة لتسجيل الخروج
+                    await _userManager.UpdateSecurityStampAsync(user);
+
+                    // البحث عن الجلسات النشطة وتسجيل الخروج
+                    var signInManager = HttpContext.RequestServices.GetService<SignInManager<AppUser>>();
+                    await signInManager.SignOutAsync();
                 }
-
-                await _db.SaveChangesAsync();
-
-                return RedirectToAction("ManageCompany");
             }
 
             _db.Companies.Update(comp);
             await _db.SaveChangesAsync();
 
-            return RedirectToAction("ManageCompany"); 
+            return RedirectToAction("ManageCompany");
         }
-
         // Contact Us
 
         public async Task<IActionResult> Inquiries(int page = 1, int pageSize = 10)

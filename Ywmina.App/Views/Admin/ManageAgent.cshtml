@@ -403,7 +403,6 @@
 
             </tbody>
         </table>
-        <!-- ضع هذا خارج الـ foreach -->
         <div class="modal fade" id="interviewModal" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -428,7 +427,10 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <button type="submit" class="btn btn-primary">Schedule</button>
+                            <button type="submit" class="btn btn-primary" id="scheduleBtn">
+                                <span class="spinner-border spinner-border-sm d-none" id="btnLoader" role="status" aria-hidden="true"></span>
+                                <span id="btnText">Schedule</span>
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -486,6 +488,20 @@
 
     </div>
 
+    <script>
+        document.getElementById("interviewForm").addEventListener("submit", async function (e) {
+            e.preventDefault(); // منع إعادة تحميل الصفحة افتراضياً
+
+            const btn = document.getElementById("scheduleBtn");
+            const btnLoader = document.getElementById("btnLoader");
+            const btnText = document.getElementById("btnText");
+
+            // 🔸 إظهار اللودر داخل الزر
+            btn.disabled = true;
+            btnLoader.classList.remove("d-none");
+            btnText.textContent = "Scheduling...";
+        });
+    </script>
 
 
     <!-- ✅ التنسيق -->
@@ -835,8 +851,20 @@
 
             <!-- Footer -->
             <div class="modal-footer">
-                <button asp-action="ManageAgent" asp-controller="Admin" class="done-btn" onclick="$('#successOverlay').hide()">Done</button>
+                <button type="submit" asp-action="ManageAgent" asp-controller="Admin" class="done-btn" onclick="reloadPage()">Done</button>
             </div>
+
+            <script>
+                function reloadPage() {
+                    // إظهار لودر الصفحة (اختياري)
+                    document.body.style.opacity = '0.5';
+                    document.body.style.pointerEvents = 'none';
+
+                    // 🔸 عمل إعادة تحميل كاملة للصفحة
+                    location.reload();
+                }
+            </script>
+
         </div>
     </div>
 

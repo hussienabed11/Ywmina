@@ -158,19 +158,31 @@ namespace Ywmina.App.Controllers
                     Request.Scheme
                 );
 
+
                 var emailBody = $@"
-<div style='font-family: Arial, sans-serif; line-height:1.6; color:#333;'>
-    <h2 style='color:#5AE0C5;'>Hello {user.FullName},</h2>
-    <p>Welcome to <strong>YWMINA</strong>! Please confirm your email by clicking the button below:</p>
-    <p style='text-align:center; margin:30px 0;'>
+<div style='font-family:Segoe UI, Arial, sans-serif; background-color:#f6f8fa; padding:40px 0; text-align:center;'>
+    <div style='max-width:600px; margin:auto; background:#ffffff; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1); padding:40px;'>
+        
+        
+        <h2 style='color:#333; margin-bottom:10px;'>Hello <span style='color:#5AE0C5;'>{user.FullName}</span>,</h2>
+        <p style='color:#555; font-size:16px; line-height:1.7; margin-bottom:30px;'>
+            Welcome to <strong style='color:#5AE0C5;'>YWMINA</strong>!<br/>
+            Please confirm your email address to activate your account.
+        </p>
+
         <a href='{confirmationLink}' 
-           style='background-color:#5AE0C5; color:#fff; text-decoration:none; padding:12px 25px; border-radius:5px; display:inline-block; font-weight:bold;'>
+           style='background-color:#5AE0C5; color:#fff; text-decoration:none; padding:14px 35px; border-radius:6px; display:inline-block; font-weight:600; letter-spacing:0.5px;'>
            Confirm My Account
         </a>
-    </p>
-    <p>If you didn’t register, please ignore this email.</p>
-    <hr style='border:none; border-top:1px solid #eee; margin:20px 0;'/>
-    <p style='font-size:12px; color:#888;'>YWMINA Support</p>
+
+        <p style='color:#777; font-size:14px; margin-top:35px;'>
+            If you didn’t register, you can safely ignore this email.
+        </p>
+
+        <hr style='border:none; border-top:1px solid #eee; margin:30px 0;'/>
+        
+        <p style='font-size:13px; color:#aaa; margin:0;'>© 2025 YWMINA Support Team</p>
+    </div>
 </div>";
 
                 await _emailService.SendEmailAsync(user.Email, "Confirm your YWMINA account", emailBody);
@@ -245,7 +257,7 @@ namespace Ywmina.App.Controllers
 
             var user = await _userManager.FindByEmailAsync(dto.Email);
             var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-            var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+            var encodedToken = System.Web.HttpUtility.UrlEncode(token);
 
             var confirmationLink = Url.Action(
                 "ConfirmEmail",
@@ -254,30 +266,34 @@ namespace Ywmina.App.Controllers
                 Request.Scheme
             );
 
-
-            // إعداد رسالة الإيميل
             var emailBody = $@"
-    <p>Hello {user.FullName},</p>
-    <p>Welcome to <strong>YWMINA</strong>! Please confirm your email by clicking the link below:</p>
-    <p><a href='{confirmationLink}' style='color:#ffffff; background-color:#5AE0C5; padding:10px 15px; text-decoration:none; border-radius:5px;'>Confirm My Account</a></p>
-    <p>If you didn’t register, please ignore this email.</p>
-    <hr />
-    <p style='font-size:12px; color:#888;'>YWMINA Support</p>
-";
+<div style='font-family:Segoe UI, Arial, sans-serif; background-color:#f6f8fa; padding:40px 0; text-align:center;'>
+    <div style='max-width:600px; margin:auto; background:#ffffff; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1); padding:40px;'>
+        
+        
+        <h2 style='color:#333; margin-bottom:10px;'>Hello <span style='color:#5AE0C5;'>{user.FullName}</span>,</h2>
+        <p style='color:#555; font-size:16px; line-height:1.7; margin-bottom:30px;'>
+            Welcome to <strong style='color:#5AE0C5;'>YWMINA</strong>!<br/>
+            Please confirm your email address to activate your account.
+        </p>
 
-            // إذا تستخدم MimeKit مباشرة
-            var emailMessage = new MimeMessage();
-            emailMessage.From.Add(new MailboxAddress("YWMINA Support", "yourEmail@gmail.com"));
-            emailMessage.To.Add(MailboxAddress.Parse(user.Email));
-            emailMessage.Subject = "Confirm your YWMINA account";
-            emailMessage.Body = new TextPart(TextFormat.Html) { Text = emailBody };
+        <a href='{confirmationLink}' 
+           style='background-color:#5AE0C5; color:#fff; text-decoration:none; padding:14px 35px; border-radius:6px; display:inline-block; font-weight:600; letter-spacing:0.5px;'>
+           Confirm My Account
+        </a>
 
-            // إرسال الإيميل باستخدام الخدمة
-            await _emailService.SendEmailAsync(
-                user.Email,
-                "Confirm your YWMINA account",
-                emailBody
-            );
+        <p style='color:#777; font-size:14px; margin-top:35px;'>
+            If you didn’t register, you can safely ignore this email.
+        </p>
+
+        <hr style='border:none; border-top:1px solid #eee; margin:30px 0;'/>
+        
+        <p style='font-size:13px; color:#aaa; margin:0;'>© 2025 YWMINA Support Team</p>
+    </div>
+</div>";
+
+
+            await _emailService.SendEmailAsync(user.Email, "Confirm your YWMINA account", emailBody);
 
             // إعادة النتيجة
             return Ok(new
@@ -320,19 +336,31 @@ namespace Ywmina.App.Controllers
                 Request.Scheme
             );
 
+
             var emailBody = $@"
-<div style='font-family: Arial, sans-serif; line-height:1.6; color:#333;'>
-    <h2 style='color:#5AE0C5;'>Hello {user.FullName},</h2>
-    <p>Welcome to <strong>YWMINA</strong>! Please confirm your email by clicking the button below:</p>
-    <p style='text-align:center; margin:30px 0;'>
+<div style='font-family:Segoe UI, Arial, sans-serif; background-color:#f6f8fa; padding:40px 0; text-align:center;'>
+    <div style='max-width:600px; margin:auto; background:#ffffff; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1); padding:40px;'>
+        
+        
+        <h2 style='color:#333; margin-bottom:10px;'>Hello <span style='color:#5AE0C5;'>{user.FullName}</span>,</h2>
+        <p style='color:#555; font-size:16px; line-height:1.7; margin-bottom:30px;'>
+            Welcome to <strong style='color:#5AE0C5;'>YWMINA</strong>!<br/>
+            Please confirm your email address to activate your account.
+        </p>
+
         <a href='{confirmationLink}' 
-           style='background-color:#5AE0C5; color:#fff; text-decoration:none; padding:12px 25px; border-radius:5px; display:inline-block; font-weight:bold;'>
+           style='background-color:#5AE0C5; color:#fff; text-decoration:none; padding:14px 35px; border-radius:6px; display:inline-block; font-weight:600; letter-spacing:0.5px;'>
            Confirm My Account
         </a>
-    </p>
-    <p>If you didn’t register, please ignore this email.</p>
-    <hr style='border:none; border-top:1px solid #eee; margin:20px 0;'/>
-    <p style='font-size:12px; color:#888;'>YWMINA Support</p>
+
+        <p style='color:#777; font-size:14px; margin-top:35px;'>
+            If you didn’t register, you can safely ignore this email.
+        </p>
+
+        <hr style='border:none; border-top:1px solid #eee; margin:30px 0;'/>
+        
+        <p style='font-size:13px; color:#aaa; margin:0;'>© 2025 YWMINA Support Team</p>
+    </div>
 </div>";
 
             await _emailService.SendEmailAsync(user.Email, "Confirm your YWMINA account", emailBody);
@@ -404,29 +432,44 @@ namespace Ywmina.App.Controllers
         }
 
 
-
         [AllowAnonymous]
         [HttpGet]
         public IActionResult ForgotPassword()
         {
             return View();
         }
-
         [AllowAnonymous]
         [HttpPost]
-        public async Task<IActionResult> SendResetLink(string email)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(string email)
         {
-            var user = await _userManager.FindByEmailAsync(email);
-            if (user == null)
+            if (string.IsNullOrEmpty(email))
             {
-                TempData["Message"] = "No user found with this email.";
+                TempData["Message"] = "Please enter your email.";
                 return RedirectToAction("ForgotPassword");
             }
 
-            var resetLink = Url.Action("ResetPassword", "Auth", new { email = user.Email }, Request.Scheme);
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user == null || !(await _userManager.IsEmailConfirmedAsync(user)))
+            {
+                TempData["Message"] = "If this email exists, a reset link will be sent.";
+                return RedirectToAction("ForgotPassword");
+            }
 
-            var userName = string.IsNullOrWhiteSpace(user.FullName) ? user.UserName : user.FullName;
+            // إنشاء توكن
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
 
+            // توليد رابط إعادة التعيين
+            var resetLink = Url.Action("ResetPassword", "Auth", new { token, email = user.Email }, Request.Scheme);
+
+            // إرسال الإيميل
+            await SendResetEmailAsync(user, resetLink);
+
+            TempData["Message"] = "If this email exists, a reset link will be sent.";
+            return RedirectToAction("ForgotPassword");
+        }
+        private async Task SendResetEmailAsync(AppUser user, string resetLink)
+        {
             var settings = _config.GetSection("EmailSettings");
             var smtpServer = settings["SmtpServer"];
             var port = int.Parse(settings["Port"]);
@@ -435,7 +478,6 @@ namespace Ywmina.App.Controllers
             var senderName = settings["SenderName"];
             var senderEmail = settings["SenderEmail"];
 
-            // ✉️ إنشاء الرسالة
             var message = new MimeMessage();
             message.From.Add(new MailboxAddress(senderName, senderEmail));
             message.To.Add(MailboxAddress.Parse(user.Email));
@@ -444,148 +486,77 @@ namespace Ywmina.App.Controllers
             var builder = new BodyBuilder
             {
                 HtmlBody = $@"
-<!DOCTYPE html>
-<html lang='en'>
-<head>
-  <meta charset='UTF-8'>
-  <title>Password Reset</title>
-  <style>
-    body {{
-      font-family: 'Poppins', Arial, sans-serif;
-      background-color: #f1f9f7;
-      margin: 0; padding: 0;
-    }}
-    .email-container {{
-      max-width: 550px;
-      margin: 40px auto;
-      background: #ffffff;
-      border-radius: 15px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-      overflow: hidden;
-      border-top: 5px solid #73c0b0;
-    }}
-    .header {{
-      background: linear-gradient(135deg, #73c0b0, #68ad9e);
-      padding: 25px;
-      text-align: center;
-      color: #fff;
-    }}
-    .header h2 {{
-      margin: 0;
-      font-size: 26px;
-      font-weight: 600;
-    }}
-    .content {{
-      padding: 35px 30px;
-      color: #34564f;
-      line-height: 1.7;
-      text-align: center;
-    }}
-    .content p {{
-      font-size: 15px;
-      margin-bottom: 20px;
-    }}
-    .btn {{
-      background: #73c0b0;
-      color: #fff;
-      text-decoration: none;
-      padding: 12px 35px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 600;
-      display: inline-block;
-      margin: 25px 0;
-      transition: all 0.3s ease;
-    }}
-    .btn:hover {{
-      background: #68ad9e;
-      transform: translateY(-2px);
-    }}
-    .footer {{
-      background-color: #f8f9fa;
-      padding: 20px;
-      text-align: center;
-      font-size: 13px;
-      color: #5c9a8d;
-      border-top: 1px solid #d4ebe7;
-    }}
-  </style>
-</head>
-<body>
-  <div class='email-container'>
-    <div class='header'>
-      <h2>Ywmina Password Reset</h2>
-    </div>
-    <div class='content'>
-      <p>Hi <strong>{WebUtility.HtmlEncode(userName)}</strong>,</p>
-      <p>We received a request to reset your password. Click the button below to continue:</p>
-      <a href='{resetLink}' class='btn'>Reset Password</a>
-      <p>If you didn’t request this, please ignore this email.</p>
-    </div>
-    <div class='footer'>
-      <p>© {DateTime.Now.Year} Ywmina. All rights reserved.</p>
-    </div>
-  </div>
-</body>
-</html>"
+        <div style='font-family:Segoe UI,Arial,sans-serif;background:#f6f8fa;padding:40px;text-align:center;'>
+            <div style='max-width:600px;margin:auto;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);padding:30px;'>
+                <h2 style='color:#5AE0C5;'>Password Reset Request</h2>
+                <p style='color:#555;font-size:15px;'>Hello <strong>{WebUtility.HtmlEncode(user.FullName ?? user.UserName)}</strong>,</p>
+                <p style='color:#555;font-size:15px;'>Click the button below to reset your password:</p>
+                <a href='{resetLink}' style='display:inline-block;background:#5AE0C5;color:#fff;padding:12px 25px;border-radius:5px;text-decoration:none;margin:20px 0;'>Reset Password</a>
+                <p style='font-size:13px;color:#888;'>If you didn’t request this, please ignore this email.</p>
+                <hr style='margin:25px 0;border:none;border-top:1px solid #eee;'/>
+                <p style='font-size:12px;color:#aaa;'>© {DateTime.Now.Year} Ywmina Support</p>
+            </div>
+        </div>"
             };
 
             message.Body = builder.ToMessageBody();
 
-            using var smtp = new MailKit.Net.Smtp.SmtpClient
+            try
             {
-                Timeout = 10000 
-            };
-            await smtp.ConnectAsync(smtpServer, port, MailKit.Security.SecureSocketOptions.StartTls);
-            await smtp.AuthenticateAsync(username, password);
-            await smtp.SendAsync(message);
-            await smtp.DisconnectAsync(true);
-
-            TempData["Message"] = "Password reset link sent! Check your inbox.";
-            return RedirectToAction("ForgotPassword");
+                using var smtp = new MailKit.Net.Smtp.SmtpClient();
+                await smtp.ConnectAsync(smtpServer, port, MailKit.Security.SecureSocketOptions.StartTls);
+                await smtp.AuthenticateAsync(username, password);
+                await smtp.SendAsync(message);
+                await smtp.DisconnectAsync(true);
+            }
+            catch (Exception ex)
+            {
+                // تسجيل الخطأ في الـ Logs
+                _logger.LogError(ex, "Error sending reset email");
+            }
         }
 
 
         [AllowAnonymous]
         [HttpGet]
-        public IActionResult ResetPassword(string email)
+        public IActionResult ResetPassword(string token, string email)
         {
-            if (string.IsNullOrEmpty(email))
+            if (string.IsNullOrEmpty(token) || string.IsNullOrEmpty(email))
                 return BadRequest("Invalid password reset link.");
 
-            ViewBag.Email = email;
-            return View();
+            var model = new ResetPasswordViewModel
+            {
+                Token = token,
+                Email = email
+            };
+            return View(model);
         }
 
         [AllowAnonymous]
         [HttpPost]
-        public async Task<IActionResult> ResetPassword(string email, string newPassword)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
         {
-            var user = await _userManager.FindByEmailAsync(email);
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var user = await _userManager.FindByEmailAsync(model.Email);
             if (user == null)
-                return BadRequest("User not found.");
+                return RedirectToAction("Login", "Auth"); // لا نكشف وجود الإيميل
 
-            // نحذف الباسورد القديم (لو موجود)
-            var removeResult = await _userManager.RemovePasswordAsync(user);
-            if (!removeResult.Succeeded)
-            {
-                TempData["Message"] = "Error while removing old password.";
-                return RedirectToAction("ResetPassword", new { email });
-            }
+            var result = await _userManager.ResetPasswordAsync(user, model.Token, model.NewPassword);
 
-            // نضيف الباسورد الجديد
-            var addResult = await _userManager.AddPasswordAsync(user, newPassword);
-            if (addResult.Succeeded)
+            if (result.Succeeded)
             {
-                TempData["Message"] = "Password changed successfully!";
+                TempData["Message"] = "Your password has been reset successfully!";
                 return RedirectToAction("Login", "Auth");
             }
 
-            TempData["Message"] = "Failed to change password.";
-            return RedirectToAction("ResetPassword", new { email });
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(string.Empty, error.Description);
+
+            return View(model);
         }
-
-
 
     }
 }

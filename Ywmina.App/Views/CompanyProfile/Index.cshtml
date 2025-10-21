@@ -3,6 +3,7 @@
     Layout = "~/Views/Shared/_CompanyDashboard.cshtml";
     ViewBag.ActivePage = "Profile";
 }
+@inject JsonLocalizationService L
 
 <style>
     :root {
@@ -221,13 +222,14 @@
     <div class="content-card">
         @if (ViewBag.IsProfileCompleted)
         {
-            <h1 class="content-title">Overview</h1>
-            <p class="content-subtitle">You can edit your information anytime.</p>
+            <h1 class="content-title">@L.GetValue("ProfileCompleteTitle")</h1>
+            <p class="content-subtitle">@L.GetValue("ProfileCompleteSubtitle")</p>
         }
         else
         {
-            <h1 class="content-title">Build your profile</h1>
-            <p class="content-subtitle">This information will let us know more about you.</p>
+            <h1 class="content-title">@L.GetValue("ProfileIncompleteTitle")</h1>
+            <p class="content-subtitle">@L.GetValue("ProfileIncompleteSubtitle")</p>
+
             <!-- Steps -->
             <div class="steps-wrapper">
                 <div class="steps">
@@ -235,7 +237,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="19" height="18" viewBox="0 0 19 18" fill="none">
                             <circle cx="9.5" cy="9" r="9" fill="#e9ecef" class="step-circle" />
                         </svg>
-                        <p>Company & Contact Information</p>
+                        <p>@L.GetValue("Step1")</p>
                     </div>
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="259" height="3" viewBox="0 0 259 3" fill="none">
@@ -246,12 +248,12 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="19" height="18" viewBox="0 0 19 18" fill="none">
                             <circle cx="9.5" cy="9" r="9" fill="#e9ecef" class="step-circle" />
                         </svg>
-                        <p>Legal Details</p>
+                        <p>@L.GetValue("Step2")</p>
                     </div>
                 </div>
             </div>
-
         }
+
         <!-- Form Container -->
         <div class="form-container">
             <!-- Step 1 -->
@@ -277,98 +279,94 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Company Name <span class="required">*</span></label>
-                    <input type="text" id="companyName" placeholder="Enter your company name" value="@ViewBag.CompanyName" required />
+                    <label>@L.GetValue("CompanyName") <span class="required">*</span></label>
+                    <input type="text" id="companyName" placeholder="@L.GetValue("CompanyName")" value="@ViewBag.CompanyName" required />
                     <div class="error-message" id="companyName-error"></div>
                 </div>
 
                 <div class="form-group">
-                    <label>Industry <span class="required">*</span></label>
+                    <label>@L.GetValue("Industry") <span class="required">*</span></label>
                     <select id="industry" required>
-                        <option value="">Select Industry</option>
-                        <option value="Travel and Transportation" selected="@(ViewBag.Industry == "Travel and Transportation")">Travel and Transportation</option>
-                        <option value="Apparel and Fashion" selected="@(ViewBag.Industry == "Apparel and Fashion")">Apparel and Fashion</option>
-                        <option value="E-commerce" selected="@(ViewBag.Industry == "E-commerce")">E-commerce</option>
-                        <option value="E-learning" selected="@(ViewBag.Industry == "E-learning")">E-learning</option>
-                        <option value="Fintech" selected="@(ViewBag.Industry == "Fintech")">Fintech</option>
-                        <option value="Mobile Gaming" selected="@(ViewBag.Industry == "Mobile Gaming")">Mobile Gaming</option>
-                        <option value="PC and Console Gaming" selected="@(ViewBag.Industry == "PC and Console Gaming")">PC and Console Gaming</option>
+                        <option value="">- @L.GetValue("SelectIndustry") -</option>
+                        <option value="Telecommunications" selected="@(ViewBag.Industry == "Telecommunications")">Telecommunications</option>
+                        <option value="Energy & Utilities" selected="@(ViewBag.Industry == "Energy & Utilities")">Energy & Utilities</option>
+                        <option value="Travel & Hospitality" selected="@(ViewBag.Industry == "Travel & Hospitality")">Travel & Hospitality</option>
+                        <option value="Retail" selected="@(ViewBag.Industry == "Retail")">Retail</option>
                         <option value="Other" selected="@(ViewBag.Industry == "Other")">Other</option>
                     </select>
                     <div class="error-message" id="industry-error"></div>
                 </div>
 
                 <div class="form-group">
-                    <label>City <span class="required">*</span></label>
-                    <input type="text" id="city" placeholder="Enter city" value="@ViewBag.City" required />
+                    <label>@L.GetValue("City") <span class="required">*</span></label>
+                    <input type="text" id="city" placeholder="@L.GetValue("City")" value="@ViewBag.City" required />
                     <div class="error-message" id="city-error"></div>
                 </div>
 
                 <div class="form-group">
-                    <label>Country <span class="required">*</span></label>
-                    <input type="text" id="country" placeholder="Enter country" value="@ViewBag.Country" required />
+                    <label>@L.GetValue("Country") <span class="required">*</span></label>
+                    <input type="text" id="country" placeholder="@L.GetValue("Country")" value="@ViewBag.Country" required />
                     <div class="error-message" id="country-error"></div>
                 </div>
 
                 <div class="form-group">
-                    <label>About</label>
-                    <textarea maxlength="499" id="about" placeholder="Tell us about your company" rows="4">@ViewBag.About</textarea>
-                    <div class="error-message" id="about"></div>
-
+                    <label>@L.GetValue("About")</label>
+                    <textarea maxlength="499" id="about" placeholder="@L.GetValue("About")" rows="4">@ViewBag.About</textarea>
+                    <div class="error-message" id="about-error"></div>
                 </div>
 
-                <button type="button" class="next-btn" onclick="saveStep1()">Next</button>
+                <button type="button" class="next-btn" onclick="saveStep1()">@L.GetValue("Next")</button>
             </div>
 
             <!-- Step 2 -->
             <div id="step2" style="display: none;">
                 <div class="form-group">
-                    <label>Company Legal Name <span class="required">*</span></label>
-                    <input type="text" id="companyLegalName" placeholder="Enter legal company name" value="@ViewBag.CompanyLegalName" required />
+                    <label>@L.GetValue("CompanyLegalName") <span class="required">*</span></label>
+                    <input type="text" id="companyLegalName" placeholder="@L.GetValue("CompanyLegalName")" value="@ViewBag.CompanyLegalName" required />
                     <div class="error-message" id="companyLegalName-error"></div>
                 </div>
 
                 <div class="form-group">
-                    <label>Street Address <span class="required">*</span></label>
-                    <input type="text" id="streetAddress" placeholder="Enter street address" value="@ViewBag.StreetAddress" required />
+                    <label>@L.GetValue("StreetAddress") <span class="required">*</span></label>
+                    <input type="text" id="streetAddress" placeholder="@L.GetValue("StreetAddress")" value="@ViewBag.StreetAddress" required />
                     <div class="error-message" id="streetAddress-error"></div>
                 </div>
 
                 <div class="form-group">
-                    <label>Postal Code <span class="required">*</span></label>
-                    <input type="text" id="postalCode" placeholder="Enter postal code" value="@ViewBag.PostalCode" required />
+                    <label>@L.GetValue("PostalCode") <span class="required">*</span></label>
+                    <input type="text" id="postalCode" placeholder="@L.GetValue("PostalCode")" value="@ViewBag.PostalCode" required />
                     <div class="error-message" id="postalCode-error"></div>
                 </div>
 
                 <div class="row">
                     <div class="form-group half">
-                        <label>Legal City <span class="required">*</span></label>
-                        <input type="text" id="legalCity" placeholder="Enter legal city" value="@ViewBag.LegalCity" required />
+                        <label>@L.GetValue("LegalCity") <span class="required">*</span></label>
+                        <input type="text" id="legalCity" placeholder="@L.GetValue("LegalCity")" value="@ViewBag.LegalCity" required />
                         <div class="error-message" id="legalCity-error"></div>
                     </div>
                     <div class="form-group half">
-                        <label>Legal Country <span class="required">*</span></label>
-                        <input type="text" id="legalCountry" placeholder="Enter legal country" value="@ViewBag.LegalCountry" required />
+                        <label>@L.GetValue("LegalCountry") <span class="required">*</span></label>
+                        <input type="text" id="legalCountry" placeholder="@L.GetValue("LegalCountry")" value="@ViewBag.LegalCountry" required />
                         <div class="error-message" id="legalCountry-error"></div>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="form-group half">
-                        <label>LinkedIn URL</label>
+                        <label>@L.GetValue("LinkedInUrl")</label>
                         <input type="url" id="linkedInUrl" placeholder="https://linkedin.com/..." value="@ViewBag.LinkedInUrl" />
                         <div class="error-message" id="linkedInUrl-error"></div>
                     </div>
                     <div class="form-group half">
-                        <label>Website URL</label>
+                        <label>@L.GetValue("WebsiteUrl")</label>
                         <input type="url" id="websiteUrl" placeholder="https://yourcompany.com" value="@ViewBag.WebsiteUrl" />
                         <div class="error-message" id="websiteUrl-error"></div>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label>VAT Number</label>
-                    <input type="text" id="vatNumber" placeholder="Enter VAT number" value="@ViewBag.VATNumber" />
+                    <label>@L.GetValue("VATNumber")</label>
+                    <input type="text" id="vatNumber" placeholder="@L.GetValue("VATNumber")" value="@ViewBag.VATNumber" />
                 </div>
 
                 <div class="form-actions">
@@ -376,15 +374,14 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 6px;">
                             <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z" />
                         </svg>
-                        Back
+                        @L.GetValue("Back")
                     </button>
-                    <button type="button" class="next-btn" onclick="saveStep2()">Submit</button>
+                    <button type="button" class="next-btn" onclick="saveStep2()">@L.GetValue("Submit")</button>
                 </div>
             </div>
         </div>
     </div>
 </main>
-
 <script>
     function showProfileImagePreview(input) {
         const previewImg = document.querySelector('.profile-preview-img');

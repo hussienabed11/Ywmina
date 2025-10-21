@@ -7,6 +7,7 @@
     Layout = "~/Views/Shared/_CompanyDashboard.cshtml";
     ViewBag.ActivePage = "HiringRequests";
 }
+@inject JsonLocalizationService L
 
 <!-- content -->
 <div class="content-box">
@@ -15,7 +16,7 @@
     <div class="table-responsive section">
         <!-- Search Box -->
         <div class="search-box d-flex align-items-center justify-content-between">
-            <input type="text" id="searchInput" class="search-text" placeholder="Search..." />
+            <input type="text" id="searchInput" class="search-text" placeholder="@L.GetValue("Search")" />
             <span class="search-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path d="M9.64659 10.354C8.66059 11.1793 7.39059 11.6773 6.00592 11.6773C2.87459 11.6773 0.333252 9.136 0.333252 6.00534C0.333252 2.87467 2.87459 0.333336 6.00592 0.333336C9.13592 0.333336 11.6779 2.87467 11.6779 6.00534C11.6779 7.39067 11.1799 8.66134 10.3546 9.646L13.5206 12.8127C13.6179 12.91 13.6666 13.038 13.6666 13.1667C13.6666 13.558 13.3086 13.6667 13.1666 13.6667C13.0386 13.6667 12.9106 13.618 12.8126 13.52L9.64659 10.354ZM6.00592 1.334C3.42725 1.334 1.33459 3.42734 1.33459 6.00534C1.33459 8.58334 3.42725 10.6767 6.00592 10.6767C8.58325 10.6767 10.6773 8.58334 10.6773 6.00534C10.6773 3.42734 8.58325 1.334 6.00592 1.334Z"
@@ -28,8 +29,8 @@
 
             <!-- Left Column: Active Requests -->
             <div class="active-requests-column">
-                <h2 class="hiring-title">Hiring Requests</h2>
-                <h5 class="active-title">Active Requests</h5> <br>
+                <h2 class="hiring-title">@L.GetValue("HiringRequests")</h2>
+                <h5 class="active-title">@L.GetValue("ActiveRequests")</h5> <br>
 
                 @foreach (var req in Model.Requests)
                 {
@@ -47,23 +48,19 @@
                                     switch (req.Status.ToString())
                                     {
                                         case var s when s == RequestStatus.Pending.ToString():
-                                            statusColor = "#f39c12"; // أصفر
+                                            statusColor = "#f39c12";
                                             break;
-
                                         case var s when s == RequestStatus.Review.ToString():
-                                            statusColor = "#3498db"; // أزرق
+                                            statusColor = "#3498db";
                                             break;
-
                                         case var s when s == RequestStatus.Assigned.ToString():
-                                            statusColor = "#27ae60"; // أخضر
+                                            statusColor = "#27ae60";
                                             break;
-
                                         case var s when s == RequestStatus.Closed.ToString():
-                                            statusColor = "#e74c3c"; // أحمر
+                                            statusColor = "#e74c3c";
                                             break;
-
                                         default:
-                                            statusColor = "#000"; // أسود افتراضي
+                                            statusColor = "#000";
                                             break;
                                     }
                                 }
@@ -86,31 +83,31 @@
                         </div>
 
                         <div class="job-section">
-                            <h4 class="section-title">Job Description</h4>
+                            <h4 class="section-title">@L.GetValue("JobDescription")</h4>
                             <p class="job-desc">@req.JobDescription</p>
                         </div>
 
                         <div class="job-section">
-                            <h4 class="section-title">Team Size Needed</h4>
+                            <h4 class="section-title">@L.GetValue("TeamSizeNeeded")</h4>
                             <p class="job-desc">@req.TeamSize</p>
                         </div>
 
                         <div class="job-section">
-                            <h4 class="section-title">Languages</h4>
+                            <h4 class="section-title">@L.GetValue("Languages")</h4>
                             <p class="job-desc">@req.Languages</p>
                         </div>
 
                         <div class="card-footer">
                             <div class="info-block">
-                                <span class="label">Department</span>
+                                <span class="label">@L.GetValue("Department")</span>
                                 <span class="value">@req.Department</span>
                             </div>
                             <div class="info-block">
-                                <span class="label">Submitted</span>
+                                <span class="label">@L.GetValue("Submitted")</span>
                                 <span class="value">@req.CreatedAt.ToShortDateString()</span>
                             </div>
                             <div class="info-block">
-                                <span class="label">Expected Start</span>
+                                <span class="label">@L.GetValue("ExpectedStart")</span>
                                 <span class="value">@req.ExpectedStartDate?.ToShortDateString()</span>
                             </div>
                         </div>
@@ -121,9 +118,8 @@
                             <input type="hidden" name="id" value="@req.Id" />
                             <button type="button" class="btn btn-outline-danger btn-sm d-flex align-items-center gap-2 shadow-sm px-3 py-2 rounded-pill delete-btn">
                                 <i class="fas fa-trash-alt"></i>
-                                <span>Delete</span>
+                                <span>@L.GetValue("Delete")</span>
                             </button>
-
                         </form>
                     }
                     <hr />
@@ -153,178 +149,162 @@
                         <path d="M6.66667 10.5H13.3333" stroke="#28433E" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
                         <path d="M10 7.16667V13.8333" stroke="#28433E" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
-                    <h4 class="form-title">New Request</h4>
-
+                    <h4 class="form-title">@L.GetValue("NewRequest")</h4>
                 </div>
 
-
                 <form class="new-request-form card shadow p-4" asp-action="HiringRequests" method="post">
-
-                    <!-- Position Title -->
                     <div class="mb-3">
-                        <label asp-for="NewRequest.Title" class="form-label fw-bold">Position Title</label>
-                        <input asp-for="NewRequest.Title" class="form-control" placeholder="e.g. Senior Sales Agent" />
+                        <label asp-for="NewRequest.Title" class="form-label fw-bold">@L.GetValue("PositionTitle")</label>
+                        <input asp-for="NewRequest.Title" class="form-control" placeholder="@L.GetValue("PlaceholderTitle")" />
                     </div>
 
-                    <!-- Team Size -->
                     <div class="mb-3">
-                        <label asp-for="NewRequest.TeamSize" class="form-label fw-bold">Team Size Needed</label>
-                        <input asp-for="NewRequest.TeamSize" type="number" class="form-control" placeholder="e.g. 2 Senior Sales Agent" />
+                        <label asp-for="NewRequest.TeamSize" class="form-label fw-bold">@L.GetValue("TeamSizeNeeded")</label>
+                        <input asp-for="NewRequest.TeamSize" type="number" class="form-control" placeholder="@L.GetValue("PlaceholderTeamSize")" />
                     </div>
 
-                    <!-- Languages -->
                     <div class="mb-3">
-                        <label class="form-label fw-bold fs-5 text-dark">Languages</label>
+                        <label class="form-label fw-bold fs-5 text-dark">@L.GetValue("Languages")</label>
                         <div class="languages-container">
                             <div class="language-option">
                                 <input type="checkbox" name="NewRequest.Languages" value="English" id="langEnglish" />
                                 <label for="langEnglish" class="d-flex flex-column align-items-center justify-content-center">
-                                    <i class="bi bi-translate"></i>
-                                    <span class="mt-1">English</span>
+                                    <i class="bi bi-translate" style="font-size: 20px; color: #12A994;"></i>
+                                    <span class="mt-1">@L.GetValue("English")</span>
                                 </label>
                             </div>
                             <div class="language-option">
                                 <input type="checkbox" name="NewRequest.Languages" value="German" id="langGerman" />
                                 <label for="langGerman" class="d-flex flex-column align-items-center justify-content-center">
-                                    <i class="bi bi-translate"></i>
-                                    <span class="mt-1">German</span>
+                                    <i class="bi bi-translate" style="font-size: 20px; color: #12A994;"></i>
+                                    <span class="mt-1">@L.GetValue("German")</span>
                                 </label>
                             </div>
-                            <!-- يمكنك إضافة المزيد من اللغات هنا بنفس الهيكل -->
                         </div>
-                        <small class="text-muted d-block mt-4">
-                            Select one or more languages required for the position.
-                        </small>
-                    </div>
-
-                    <style>
-                        /* 🌿 Modern Language Selector - Custom Green Accent */
-                        .languages-container {
-                            display: flex;
-                            flex-wrap: wrap;
-                            gap: 12px; /* مسافة أصغر بين البطاقات */
-                            margin-top: 10px;
-                        }
-
-                        .language-option {
-                            position: relative;
-                            width: 120px;
-                            height: 96px; /* أصغر قليلاً */
-                            cursor: pointer;
-                        }
-
-                            .language-option input[type="checkbox"] {
-                                position: absolute;
-                                opacity: 0;
-                                pointer-events: none;
-                            }
-
-                            .language-option label {
-                                display: flex;
-                                flex-direction: column;
-                                align-items: center;
-                                justify-content: center;
-                                width: 100%;
-                                height: 100%;
-                                background: #fff;
-                                border: 2px solid #dee2e6;
-                                border-radius: 12px; /* زوايا أنعم قليلاً */
-                                padding: 8px; /* padding أصغر */
-                                font-weight: 600;
-                                color: #495057;
-                                text-align: center;
-                                transition: all 0.2s ease;
-                                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-                                font-size: 0.92rem;
-                            }
-
-                            .language-option:hover label {
-                                border-color: #2E8B57; /* لون أخضر داكن للتحويم */
-                                background-color: #f8fdfa;
-                                transform: translateY(-2px);
-                                box-shadow: 0 4px 8px rgba(46, 139, 87, 0.12);
-                            }
-
-                            .language-option input[type="checkbox"]:checked + label {
-                                background-color: #DCFCE7; /* ✅ لونك المطلوب */
-                                color: #166534; /* نص أخضر داكن للقراءة الواضحة */
-                                border-color: #A7F3D0; /* حدود فاتحة تتناسق مع الخلفية */
-                                box-shadow: 0 3px 8px rgba(46, 139, 87, 0.18);
-                                transform: translateY(-2px);
-                            }
-
-                            .language-option i {
-                                font-size: 1.25rem;
-                                margin-bottom: 4px; /* مسافة أصغر بين الأيقونة والنص */
-                            }
-
-                        /* 📱 Mobile Responsive */
-                        @@media (max-width: 768px) {
+                        <small class="text-muted d-block mt-4">@L.GetValue("LanguagesHint")</small>
+                        <style>
+                            /* 🌿 Modern Language Selector - Custom Green Accent */
                             .languages-container {
-                                gap: 10px;
+                                display: flex;
+                                flex-wrap: wrap;
+                                gap: 12px; /* مسافة أصغر بين البطاقات */
+                                margin-top: 10px;
                             }
 
                             .language-option {
-                                width: calc(50% - 6px);
+                                position: relative;
+                                width: 120px;
+                                height: 96px; /* أصغر قليلاً */
+                                cursor: pointer;
                             }
-                        }
 
-                        @@media (max-width: 480px) {
-                            .language-option {
-                                width: 100%;
-                                height: 90px;
+                                .language-option input[type="checkbox"] {
+                                    position: absolute;
+                                    opacity: 0;
+                                    pointer-events: none;
+                                }
+
+                                .language-option label {
+                                    display: flex;
+                                    flex-direction: column;
+                                    align-items: center;
+                                    justify-content: center;
+                                    width: 100%;
+                                    height: 100%;
+                                    background: #fff;
+                                    border: 2px solid #dee2e6;
+                                    border-radius: 12px; /* زوايا أنعم قليلاً */
+                                    padding: 8px; /* padding أصغر */
+                                    font-weight: 600;
+                                    color: #495057;
+                                    text-align: center;
+                                    transition: all 0.2s ease;
+                                    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+                                    font-size: 0.92rem;
+                                }
+
+                                .language-option:hover label {
+                                    border-color: #2E8B57; /* لون أخضر داكن للتحويم */
+                                    background-color: #f8fdfa;
+                                    transform: translateY(-2px);
+                                    box-shadow: 0 4px 8px rgba(46, 139, 87, 0.12);
+                                }
+
+                                .language-option input[type="checkbox"]:checked + label {
+                                    background-color: #DCFCE7; /* ✅ لونك المطلوب */
+                                    color: #166534; /* نص أخضر داكن للقراءة الواضحة */
+                                    border-color: #A7F3D0; /* حدود فاتحة تتناسق مع الخلفية */
+                                    box-shadow: 0 3px 8px rgba(46, 139, 87, 0.18);
+                                    transform: translateY(-2px);
+                                }
+
+                                .language-option i {
+                                    font-size: 1.25rem;
+                                    margin-bottom: 4px; /* مسافة أصغر بين الأيقونة والنص */
+                                }
+
+                            /* 📱 Mobile Responsive */
+                            @@media (max-width: 768px) {
+                                .languages-container {
+                                    gap: 10px;
+                                }
+
+                                .language-option {
+                                    width: calc(50% - 6px);
+                                }
                             }
-                        }
-                    </style>
 
-                    <!-- Bootstrap Icons (رابط نظيف) -->
-                    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
-                    <!-- Department -->
-                    <div class="mb-3">
-                        <label asp-for="NewRequest.Department" class="form-label fw-bold">Department</label>
-                        <input asp-for="NewRequest.Department" class="form-select" />
+                            @@media (max-width: 480px) {
+                                .language-option {
+                                    width: 100%;
+                                    height: 90px;
+                                }
+                            }
+                        </style>
 
                     </div>
 
-                    <!-- Urgency Level -->
                     <div class="mb-3">
-                        <label asp-for="NewRequest.UrgencyLevel" class="form-label fw-bold">Urgency Level</label>
+                        <label asp-for="NewRequest.Department" class="form-label fw-bold">@L.GetValue("Department")</label>
+                        <input asp-for="NewRequest.Department" placeholder="@L.GetValue("Department")" class="form-select" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="NewRequest.UrgencyLevel" class="form-label fw-bold">@L.GetValue("UrgencyLevel")</label>
                         <select asp-for="NewRequest.UrgencyLevel" class="form-select">
-                            <option value="">-- Select Urgency --</option>
-                            <option>High</option>
-                            <option>Medium</option>
-                            <option>Low</option>
+                            <option value="">-- @L.GetValue("SelectUrgency") --</option>
+                            <option>@L.GetValue("High")</option>
+                            <option>@L.GetValue("Medium")</option>
+                            <option>@L.GetValue("Low")</option>
                         </select>
                     </div>
 
-                    <!-- Expected Start Date -->
                     <div class="mb-3">
-                        <label asp-for="NewRequest.ExpectedStartDate" class="form-label fw-bold">Expected Start Date</label>
+                        <label asp-for="NewRequest.ExpectedStartDate" class="form-label fw-bold">@L.GetValue("ExpectedStartDate")</label>
                         <input asp-for="NewRequest.ExpectedStartDate" type="date" class="form-control" />
                     </div>
 
-                    <!-- Requirements -->
                     <div class="mb-3">
-                        <label asp-for="NewRequest.Requirements" class="form-label fw-bold">Requirements</label>
+                        <label asp-for="NewRequest.Requirements" class="form-label fw-bold">@L.GetValue("Requirements")</label>
                         <textarea asp-for="NewRequest.Requirements" class="form-control" rows="3"
-                                  placeholder="List key skills, experience, and qualifications..."></textarea>
+                                  placeholder="@L.GetValue("PlaceholderRequirements")"></textarea>
                     </div>
 
-                    <!-- Job Description -->
                     <div class="mb-3">
-                        <label asp-for="NewRequest.JobDescription" class="form-label fw-bold">Job Description</label>
+                        <label asp-for="NewRequest.JobDescription" class="form-label fw-bold">@L.GetValue("JobDescription")</label>
                         <textarea asp-for="NewRequest.JobDescription" class="form-control" rows="4"
-                                  placeholder="Detailed description of responsibilities..."></textarea>
+                                  placeholder="@L.GetValue("PlaceholderJobDescription")"></textarea>
                     </div>
 
-                    <!-- Submit Button -->
                     <div class="text-center">
-                        <button type="submit" class="btn w-100" style="background-color:#12A994; color:#fff">Submit Request</button>
+                        <button type="submit" class="btn w-100" style="background-color:#12A994; color:#fff">
+                            @L.GetValue("SubmitRequest")
+                        </button>
                     </div>
                 </form>
             </div>
         </div>
+
     </div>
 
 
