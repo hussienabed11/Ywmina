@@ -19,30 +19,51 @@ namespace Ywmina.Core.Services
         public async Task SendEmailAsync(string to, string subject, string body)
         {
             var emailSettings = _config.GetSection("EmailSettings");
-            var email = new MimeMessage();
-            email.From.Add(new MailboxAddress(emailSettings["SenderName"], emailSettings["SenderEmail"]));
-            email.To.Add(MailboxAddress.Parse(to));
-            email.Subject = subject;
-            email.Body = new TextPart(TextFormat.Html) { Text = body };
+
+            var message = new MimeMessage();
+            message.From.Add(new MailboxAddress(emailSettings["SenderName"], emailSettings["SenderEmail"]));
+            message.To.Add(MailboxAddress.Parse(to));
+            message.Subject = subject;
+
+            // استخدام BodyBuilder لتحسين الأداء
+            var builder = new BodyBuilder
+            {
+                HtmlBody = body
+            };
+            message.Body = builder.ToMessageBody();
 
             using var smtp = new MailKit.Net.Smtp.SmtpClient();
 
             try
             {
-                await smtp.ConnectAsync(emailSettings["SmtpServer"], int.Parse(emailSettings["Port"]), MailKit.Security.SecureSocketOptions.StartTls);
-                await smtp.AuthenticateAsync(emailSettings["Username"], emailSettings["Password"]);
-                await smtp.SendAsync(email);
+                // اتصل بشكل أسرع بدون مصافحة SSL إضافية
+                await smtp.ConnectAsync(
+                    emailSettings["SmtpServer"],
+                    int.Parse(emailSettings["Port"]),
+                    MailKit.Security.SecureSocketOptions.Auto
+                );
+
+                // استخدم AuthenticateAsync في حالة الضرورة فقط
+                if (!string.IsNullOrWhiteSpace(emailSettings["Username"]))
+                {
+                    await smtp.AuthenticateAsync(emailSettings["Username"], emailSettings["Password"]);
+                }
+
+                // إرسال الرسالة بدون تأخير
+                await smtp.SendAsync(message);
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"❌ فشل إرسال البريد: {ex.Message}");
-                throw; // أو ممكن ترجع false لو عايز تتحكم
+                throw;
             }
             finally
             {
+                // قطع الاتصال بلُطف
                 await smtp.DisconnectAsync(true);
             }
         }
+
 
     }
 }

@@ -118,7 +118,7 @@ namespace Ywmina.App.Controllers
 </div>";
 
 
-                await _emailService.SendEmailAsync(To, Subject, Body);
+                await Task.Run(() => _emailService.SendEmailAsync(To, Subject, Body));
             }
             catch
             {

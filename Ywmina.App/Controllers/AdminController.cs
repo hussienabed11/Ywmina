@@ -313,7 +313,7 @@ namespace Ywmina.App.Controllers
             };
 
             mail.To.Add(toEmail);
-            await smtpClient.SendMailAsync(mail);
+            await Task.Run(() => smtpClient.SendMailAsync(mail));
         }
 
 

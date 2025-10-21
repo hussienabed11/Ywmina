@@ -185,7 +185,7 @@ namespace Ywmina.App.Controllers
     </div>
 </div>";
 
-                await _emailService.SendEmailAsync(user.Email, "Confirm your YWMINA account", emailBody);
+                await Task.Run(() => _emailService.SendEmailAsync(user.Email, "Confirm your YWMINA account", emailBody));
                 return View(dto);
             }
 
@@ -293,7 +293,7 @@ namespace Ywmina.App.Controllers
 </div>";
 
 
-            await _emailService.SendEmailAsync(user.Email, "Confirm your YWMINA account", emailBody);
+            await Task.Run(() => _emailService.SendEmailAsync(user.Email, "Confirm your YWMINA account", emailBody));
 
             // إعادة النتيجة
             return Ok(new
@@ -363,7 +363,7 @@ namespace Ywmina.App.Controllers
     </div>
 </div>";
 
-            await _emailService.SendEmailAsync(user.Email, "Confirm your YWMINA account", emailBody);
+            await Task.Run(() => _emailService.SendEmailAsync(user.Email, "Confirm your YWMINA account", emailBody));
 
             return Ok(new
             {
@@ -452,7 +452,7 @@ namespace Ywmina.App.Controllers
             var user = await _userManager.FindByEmailAsync(email);
             if (user == null || !(await _userManager.IsEmailConfirmedAsync(user)))
             {
-                TempData["Message"] = "If this email exists, a reset link will be sent.";
+                TempData["Message"] = "this email not exists !";
                 return RedirectToAction("ForgotPassword");
             }
 
@@ -465,7 +465,7 @@ namespace Ywmina.App.Controllers
             // إرسال الإيميل
             await SendResetEmailAsync(user, resetLink);
 
-            TempData["Message"] = "If this email exists, a reset link will be sent.";
+            TempData["Message"] = "a reset link will be sent.";
             return RedirectToAction("ForgotPassword");
         }
         private async Task SendResetEmailAsync(AppUser user, string resetLink)
